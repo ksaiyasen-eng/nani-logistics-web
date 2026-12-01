@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RsyVj9Ozn0SFW8N7iJ8P4qJOPaXfbS4auTU21oEg9O4=' 'sha256-zLWEU7BjJ5uQy6YqitQ0bxylJFvrEEgqQg9x2/AUzxo=' 'sha256-maSJSVknR44TbIl9ekZCLB34K3QAwXXaZtUN3djbzG0=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="badeabb81876"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RsyVj9Ozn0SFW8N7iJ8P4qJOPaXfbS4auTU21oEg9O4=' 'sha256-zLWEU7BjJ5uQy6YqitQ0bxylJFvrEEgqQg9x2/AUzxo=' 'sha256-39lr4x3BD4nZjC8Sdlq9IgEabl7bpDtAZmXkgS14dgk=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="7ff0d2c1aead"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -757,7 +757,7 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
 
 <div id="page-plan" data-pg hidden>
   <header class="top"><div><h1>ແຜນຂົນສົ່ງປະຈຳວັນ</h1><p class="sub">ຕົວເລກສຳຄັນ ແລະ ພາບລວມທຸກຄັນຢູ່ດ້ານເທິງ (ກົດແຖວລົດເພື່ອໄປການ໌ດຂອງຄັນນັ້ນ) · ຈັດແຜນຄັ້ງດຽວ → ລະບົບແຍກເປັນການ໌ດສັ້ນຂອງແຕ່ລະຄັນ (ບໍ່ສະແດງລາຄາ ສະແດງແຕ່ເງິນທີ່ຕ້ອງເກັບ) → ສົ່ງທາງ WhatsApp / Telegram</p></div>
-    <div class="actions"><input type="date" id="plDate" aria-label="ວັນທີ"><button class="btn" type="button" id="plPrint">🖨 ພິມແຜນ / ເຊັນ</button><button class="btn" type="button" id="plCopyY">ຄັດລອກແຜນມື້ວານ</button><button class="btn" type="button" id="plCopyW"></button><button class="btn primary" type="button" id="plImpBtn">📥 ນຳເຂົ້າຈາກຂໍ້ຄວາມ</button></div></header>
+    <div class="actions"><input type="date" id="plDate" aria-label="ວັນທີ"><button class="btn" type="button" id="plPrint">🖨 ພິມແຜນ / ເຊັນ</button><button class="btn" type="button" id="plCopyY">ຄັດລອກແຜນມື້ວານ</button><button class="btn" type="button" id="plCopyW"></button><button class="btn primary" type="button" id="plImpBtn">📥 ນຳເຂົ້າຈາກຂໍ້ຄວາມ</button><button class="btn" type="button" id="plTgPost" hidden>📤 ສົ່ງແຜນເຂົ້າກຸ່ມ</button><small class="sub" id="plTgLast" aria-live="polite"></small></div></header>
   <div class="kpis" id="planKpis"></div>
   <div id="planAlerts" style="margin:-4px 0 12px"></div>
   <div class="panel" style="margin-bottom:14px"><h3>🚛 ພາບລວມລົດມື້ນີ້ <small class="sub" id="planOverSub"></small></h3><div class="tbl-wrap"><table class="tbl" id="planOver"></table></div></div>
@@ -1649,8 +1649,8 @@ function sanitizeFin(o){
   c.hqSet=vArr(o.hqSet,x=>({period:/^\d{4}-\d{2}$/.test(x.period)?x.period:'2000-01',status:x.status==='paid'?'paid':'confirmed',snap:x.snap&&typeof x.snap==='object'?JSON.parse(JSON.stringify(x.snap,(k,v)=>typeof v==='string'?v.slice(0,200):v)):{},at:vStr(x.at,'',40),by:vStr(x.by,'',64),paidAt:vStr(x.paidAt,'',40)}),200);
   if(o.coInfo&&typeof o.coInfo==='object') c.coInfo={phone:vStr(o.coInfo.phone,'',60),taxId:vStr(o.coInfo.taxId,'',40),bank:vStr(o.coInfo.bank,'',120)};
   c.plan=vArr(o.plan,x=>{ const date=vDate(x.date,null)||bd, A=x.att&&typeof x.att==='object'?x.att:{}, arr=(v,n)=>(Array.isArray(v)?v:[]).filter(y=>y&&typeof y==='object').slice(0,n);
-    return {id:+date.replace(/-/g,''),date,note:vStr(x.note,'',200),...(vSigs(x.sigs)?{sigs:vSigs(x.sigs)}:{}),att:Object.fromEntries(['absent','leave','sick','personal','standby'].map(k=>[k,vStr(A[k],'',120)])),
-      trucks:arr(x.trucks,40).map(t=>({truck:vStr(t.truck,'',60),crew:vStr(t.crew,'',120),route:vStr(t.route,'',80),status:['work','off','standby'].includes(t.status)?t.status:'work',note:vStr(t.note,'',200),sent:vStr(t.sent,'',20),
+    return {id:+date.replace(/-/g,''),date,note:vStr(x.note,'',200),...(vSigs(x.sigs)?{sigs:vSigs(x.sigs)}:{}),...(x.tgSum?{tgSum:vStr(x.tgSum,'',20)}:{}),...(x.tgAt?{tgAt:vStr(x.tgAt,'',30)}:{}),att:Object.fromEntries(['absent','leave','sick','personal','standby'].map(k=>[k,vStr(A[k],'',120)])),
+      trucks:arr(x.trucks,40).map(t=>({truck:vStr(t.truck,'',60),crew:vStr(t.crew,'',120),route:vStr(t.route,'',80),status:['work','off','standby'].includes(t.status)?t.status:'work',note:vStr(t.note,'',200),sent:vStr(t.sent,'',20),...(t.tg?{tg:vStr(t.tg,'',20)}:{}),
         rounds:arr(t.rounds,6).map(r=>({name:vStr(r.name,'',30),stops:arr(r.stops,40).map(p=>({c:vStr(p.c,'',100),...(p.cid?{cid:vStr(p.cid,'',40)}:{}),...(p.oid?{oid:vInt(p.oid,0,1)}:{}),...(pmOk(p.pm)?{pm:p.pm}:{}),...(p.vil?{vil:vStr(p.vil,'',60)}:{}),...(p.dist?{dist:vStr(p.dist,'',60)}:{}),...(p.tel?{tel:vStr(p.tel,'',30)}:{}),collect:vNum(p.collect,0,0,1e11),note:vStr(p.note,'',120),items:arr(p.items,10).map(i=>({pid:vStr(i.pid,'',12),q:vNum(i.q,0,0,1e6),free:vNum(i.free,0,0,1e6)}))}))}))}))}; });
   c.fdoc=vArr(o.fdoc,x=>({id:vInt(x.id,0,1),type:['inv','pv','po','adv'].includes(x.type)?x.type:'inv',no:vStr(x.no,'',30),date:vDate(x.date,bd),due:x.due?vDate(x.due,''):'',party:vStr(x.party,'',120),info:vStr(x.info,'',200),ref:vStr(x.ref,'',60),
     lines:(Array.isArray(x.lines)?x.lines:[]).filter(l=>l&&typeof l==='object').slice(0,60).map(l=>({d:vStr(l.d,'',160),q:vNum(l.q,0,0,1e9),u:vStr(l.u,'',20),p:vNum(l.p,0,0,1e12)})),disc:vNum(x.disc,0,0,1e13),vat:[0,10].includes(+x.vat)?+x.vat:0,note:vStr(x.note,'',200),
@@ -3703,7 +3703,7 @@ function renderPlan(force){ if(!plDate) plDate=bizDate;
   $('#plDate').value=plDate; const P=planOf(plDate)||planNew(plDate), prevW=addDays(plDate,-7);
   $('#plCopyW').textContent='ຄັດລອກແຜນ'+wdOf(prevW)+'ກ່ອນ'; $('#plCopyW').disabled=!planOf(prevW); $('#plCopyY').disabled=!planOf(addDays(plDate,-1));
   if(!$('#page-plan').querySelector('.form input:focus')){ document.querySelectorAll('[data-att]').forEach(i=>{ i.value=(P.att||{})[i.dataset.att]||''; }); $('#plNoteAll').value=P.note||''; }
-  $('#plSumBtns').innerHTML=shareBtns(planSummary(P),'sum'); applyPlanSecs(); plOverview(P);
+  $('#plTgPost').hidden=!plTgCan(); plTgLast(P); $('#plSumBtns').innerHTML=shareBtns(planSummary(P),'sum'); applyPlanSecs(); plOverview(P);
   $('#plTruckList').innerHTML=fleet.filter(f=>!P.trucks.some(t=>t.truck===f.truck)).map(f=>`<option value="${esc(f.truck)}">`).join('');
   $('#plCust').innerHTML=[...new Set(planDays.flatMap(p=>p.trucks.flatMap(t=>t.rounds.flatMap(r=>r.stops.map(s=>s.c)))).concat(branches.map(b=>'ສາຂາ '+b.name)).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
   const pOpt=products.filter(p=>p.active).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
@@ -3735,7 +3735,7 @@ function plOverview(P){ const tp=tankPids(), R=P.trucks.map((T,ti)=>{ const card
 $('#page-plan').addEventListener('click',e=>{ const g=e.target.closest('[data-plgo]'); if(g){ e.preventDefault(); if(g.dataset.plgo==='orders'){ $('#odDate').value=plDate; showPage('orders'); } return; }
   const j=e.target.closest('[data-pljump]'); if(!j||e.target.closest('#plTrucks')) return; e.preventDefault(); applyPlanSecs.show('cards'); const c=document.querySelector(`#plTrucks [data-pt="${j.dataset.pljump}"]`); if(c){ c.scrollIntoView({block:'start'}); c.style.outline='2px solid var(--accent)'; setTimeout(()=>{ c.style.outline=''; },1600); } });
 function planEdit(fn,rerender){ if(!isAdminUser) return; const P=planGet(plDate); fn(P); save(); if(rerender) renderPlan(true); else planRefreshCard(P); }
-function planRefreshCard(P){ document.querySelectorAll('#plTrucks [data-pt]').forEach(el=>{ const ti=+el.dataset.pt, T=P.trucks[ti], c=planCard(P,T); const pre=el.querySelector('[data-pcard]'); if(pre) pre.textContent=c; el.querySelector('[data-pshare]').innerHTML=shareBtns(c,'t'+ti); }); $('#plSumBtns').innerHTML=shareBtns(planSummary(P),'sum'); plOverview(P); }
+function planRefreshCard(P){ document.querySelectorAll('#plTrucks [data-pt]').forEach(el=>{ const ti=+el.dataset.pt, T=P.trucks[ti], c=planCard(P,T); const pre=el.querySelector('[data-pcard]'); if(pre) pre.textContent=c; el.querySelector('[data-pshare]').innerHTML=shareBtns(c,'t'+ti); }); $('#plSumBtns').innerHTML=shareBtns(planSummary(P),'sum'); plTgLast(P); plOverview(P); }
 const plNum=v=>{ const n=Number(String(v).replace(/,/g,'')); return Number.isFinite(n)&&n>=0?n:0; };
 $('#plTrucks').addEventListener('input',e=>{ const el=e.target, box=el.closest('[data-pt]'); if(!box) return; const ti=+box.dataset.pt;
   if(el.dataset.pf&&el.tagName==='INPUT') planEdit(P=>{ P.trucks[ti][el.dataset.pf]=el.value.slice(0,el.dataset.pf==='note'?200:120); });
@@ -3763,7 +3763,31 @@ document.querySelectorAll('[data-att]').forEach(i=>i.addEventListener('input',()
 $('#plNoteAll').addEventListener('input',e=>planEdit(P=>{ P.note=e.target.value.slice(0,200); }));
 $('#plDate').addEventListener('change',e=>{ plDate=e.target.value||bizDate; renderPlan(true); });
 function planCopyFrom(src){ const S=planOf(src); if(!S||!isAdminUser) return; const P=planGet(plDate), C=JSON.parse(JSON.stringify(S));
-  P.trucks=C.trucks.map(t=>Object.assign(t,{sent:''})); P.note=C.note; delete P.sigs; save(); renderPlan(true); note('trip','ຄັດລອກແຜນຂົນສົ່ງ '+dmOf(src)+' → '+dmOf(plDate)); }
+  P.trucks=C.trucks.map(t=>Object.assign(t,{sent:'',tg:''})); delete P.tgSum; delete P.tgAt; P.note=C.note; delete P.sigs; save(); renderPlan(true); note('trip','ຄັດລອກແຜນຂົນສົ່ງ '+dmOf(src)+' → '+dmOf(plDate)); }
+// ສົ່ງແຜນເຂົ້າກຸ່ມ Telegram ທີມຂົນສົ່ງ ຜ່ານບອທ (lgx-tg plan_post): ຄັ້ງທຳອິດ ສະຫຼຸບ + ການ໌ດທຸກຄັນທີ່ອອກງານ · ກົດຊ້ຳ = ສົ່ງສະເພາະທີ່ປ່ຽນ (🔄)
+const plTgCan=()=>!!(window.LGX&&window.LGX.sb)&&['admin','txadmin','txmgr'].includes(myRole);
+const PL_TG_LBL='📤 ສົ່ງແຜນເຂົ້າກຸ່ມ'; let plTgArm=0, plTgTimer=0;
+function plTgItems(P){ const L=[], sum=planSummary(P), sh=planHash(sum), d=P.date; // done() ຊອກແຜນຄືນຫຼັງສົ່ງ (ຂໍ້ມູນອາດໂຫຼດໃໝ່ລະຫວ່າງລໍ)
+  if(P.tgSum!==sh) L.push({t:(P.tgSum?'🔄 ອັບເດດແຜນ\n':'')+sum, done:()=>{ const Q=planOf(d); if(Q) Q.tgSum=sh; }});
+  P.trucks.forEach(T=>{ if(T.status==='off'||!T.rounds.some(r=>r.stops.length)) return; const c=planCard(P,T), h=planHash(c); if(T.tg===h) return; const tk=T.truck; L.push({t:(T.tg?'🔄 ແຜນປ່ຽນແປງ\n':'')+c, done:()=>{ const X=(planOf(d)||{trucks:[]}).trucks.find(x=>x.truck===tk); if(X){ X.tg=h; X.sent=h; } }}); });
+  return L; }
+// ບອກວ່າສົ່ງເຂົ້າກຸ່ມລ່າສຸດເມື່ອໃດ + ມີຂໍ້ຄວາມໃໝ່ລໍສົ່ງບໍ
+function plTgLast(P){ const el=$('#plTgLast'); if(!el) return; if(!plTgCan()||!P){ el.textContent=''; return; }
+  const n=plTgItems(P).length, t=P.tgAt?new Date(P.tgAt):null, ok=t&&!isNaN(t);
+  el.textContent=ok?'ສົ່ງເຂົ້າກຸ່ມລ່າສຸດ '+(dateToKey(t)!==dateToKey(new Date())?dmOf(dateToKey(t))+' ':'')+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+(n?' · ມີ '+n+' ຂໍ້ຄວາມໃໝ່ລໍສົ່ງ':' · ຄົບແລ້ວ'):'ຍັງບໍ່ໄດ້ສົ່ງເຂົ້າກຸ່ມ'; }
+$('#plTgPost').onclick=async()=>{ const b=$('#plTgPost'), P=planOf(plDate); if(!P){ toast('ຍັງບໍ່ມີແຜນຂອງມື້ນີ້'); return; }
+  const L=plTgItems(P); if(!L.length){ toast('ສົ່ງເຂົ້າກຸ່ມຄົບແລ້ວ · ບໍ່ມີການປ່ຽນແປງ'); return; }
+  if(plTgArm!==L.length){ plTgArm=L.length; // ເຕືອນກ່ອນຢືນຢັນ: ລົດອອກງານທີ່ຍັງບໍ່ມີຮ້ານ · ແຜນບໍ່ແມ່ນມື້ນີ້
+    const E=P.trucks.filter(T=>T.status==='work'&&!T.rounds.some(r=>r.stops.length)).length, other=P.date!==dateToKey(new Date());
+    const W=[E?'⚠ '+E+' ຄັນຍັງບໍ່ມີຮ້ານ':'', other?'📅 ແຜນ '+wdOf(P.date)+' '+dmOf(P.date):''].filter(Boolean);
+    b.textContent=(W.length?W.join(' · ')+' · ':'')+'ກົດອີກຄັ້ງ: ສົ່ງ '+L.length+' ຂໍ້ຄວາມເຂົ້າກຸ່ມ'; clearTimeout(plTgTimer); plTgTimer=setTimeout(()=>{ plTgArm=0; b.textContent=PL_TG_LBL; },W.length?8000:5000); return; }
+  plTgArm=0; clearTimeout(plTgTimer); b.disabled=true; b.textContent='ກຳລັງສົ່ງ… (~'+L.length+' ວິ)'; let n=0, msg='';
+  try{ const {data,error}=await window.LGX.sb.functions.invoke('lgx-tg',{body:{action:'plan_post',texts:L.map(x=>x.t)}});
+    if(error){ msg=error.message; try{ const j=await error.context.json(); msg=j.message||j.error||msg; n=+j.sent||0; }catch(_){} } else n=+(data&&data.sent)||0;
+  }catch(e){ msg=String(e&&e.message||e); }
+  L.slice(0,n).forEach(x=>x.done()); if(n){ const Q=planOf(P.date); if(Q) Q.tgAt=new Date().toISOString(); save(); note('trip','ສົ່ງແຜນ '+fmtKey(P.date)+' ເຂົ້າກຸ່ມ Telegram '+n+' ຂໍ້ຄວາມ'); } const part=!msg&&n<L.length;
+  b.disabled=false; b.textContent=PL_TG_LBL; renderPlan(true);
+  toast(part?'ສົ່ງໄດ້ '+n+'/'+L.length+' · ກົດອີກຄັ້ງເພື່ອສົ່ງສ່ວນທີ່ເຫຼືອ':msg?(n?'ສົ່ງໄດ້ '+n+'/'+L.length+' · ':'')+'⚠ ສົ່ງບໍ່ສຳເລັດ: '+msg:'✓ ສົ່ງແຜນເຂົ້າກຸ່ມແລ້ວ '+n+' ຂໍ້ຄວາມ'); };
 $('#plCopyY').onclick=()=>planCopyFrom(addDays(plDate,-1)); $('#plCopyW').onclick=()=>planCopyFrom(addDays(plDate,-7));
 
 /* ===== ນຳເຂົ້າແຜນຈາກຂໍ້ຄວາມ + ເພີ່ມລົດ ===== */
