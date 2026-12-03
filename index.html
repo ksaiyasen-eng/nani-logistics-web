@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RsyVj9Ozn0SFW8N7iJ8P4qJOPaXfbS4auTU21oEg9O4=' 'sha256-zLWEU7BjJ5uQy6YqitQ0bxylJFvrEEgqQg9x2/AUzxo=' 'sha256-FLID/HYdtIINhV12H1p9Jgvv6aCFmwSlLDDCrPHn+kw=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="18610f03ba77"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NCQgoZxKPPkrlGVlP/xoxprpy/N3eDTxZGAiLz1aaWo=' 'sha256-zLWEU7BjJ5uQy6YqitQ0bxylJFvrEEgqQg9x2/AUzxo=' 'sha256-QVZv/glIGEhvjdCraU9oxMIOvd6n5IZ9XSOQtvUL1wQ=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="bbbbbdb60ba5"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -10,9 +10,9 @@ window.LGX={scoped:null};
 const SB_URL='https://sfwsedtxdlummiqblufq.supabase.co', SB_KEY='sb_publishable_6Tae24RIQ2Ir_-zHedIG2A_Ez7cXlUF', STAFF_DOMAIN='staff.nani-logistics.local';
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 // ແອັດມິນຂົນສົ່ງ / ການເງິນ: ໃຊ້ໜ້າຈໍແບບແອັດມິນ ແຕ່ຂຽນໄດ້ສະເພາະສ່ວນງານ (ຕົງກັບ RLS ໃນຖານຂໍ້ມູນ)
-const SCOPED={txadmin:new Set(['meta','products','drivers','trips','stock','fleet','board','exps','log','mv','fac','km','ord','fuel','plan']),finadmin:new Set(['meta','branches','drivers','trips','fleet','board','ar','exps','payments','log','brd','sd','prm','fdoc','dfl','fuel','plan','ord'])};
-SCOPED.txmgr=SCOPED.txadmin; // ຜູ້ຈັດການຂົນສົ່ງ: ຂຽນເທົ່າແອັດມິນຂົນສົ່ງ (ໜ້າລົດຮ່ວມ ເບິ່ງຢ່າງດຽວ ໃນ addon)
-SCOPED.director=new Set(['meta','products','branches','drivers','trips','stock','fleet','board','ar','exps','payments','log','brd','mv','fac','km','ord','dfl','fuel','prm','fdoc','plan','sd']); // ຜູ້ອຳນວຍການ: ທຸກສ່ວນ ຍົກເວັ້ນ roles (ສິດພະນັກງານ)
+const SCOPED={txadmin:new Set(['meta','products','drivers','trips','stock','fleet','board','exps','log','mv','fac','km','ord','fuel','plan']),finadmin:new Set(['meta','bdebt','branches','drivers','trips','fleet','board','ar','exps','payments','log','brd','sd','prm','fdoc','dfl','fuel','plan','ord'])};
+SCOPED.txmgr=new Set([...SCOPED.txadmin,'bdebt']); // ຜູ້ຈັດການຂົນສົ່ງ: ຂຽນເທົ່າແອັດມິນຂົນສົ່ງ (ໜ້າລົດຮ່ວມ ເບິ່ງຢ່າງດຽວ ໃນ addon)
+SCOPED.director=new Set(['meta','bonus','bdebt','products','branches','drivers','trips','stock','fleet','board','ar','exps','payments','log','brd','mv','fac','km','ord','dfl','fuel','prm','fdoc','plan','sd']); // ຜູ້ອຳນວຍການ: ທຸກສ່ວນ ຍົກເວັ້ນ roles (ສິດພະນັກງານ)
 const NEVER=new Promise(()=>{}), esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toEmail=u=>{ u=u.trim().toLowerCase(); return u.includes('@')?u:u+'@'+STAFF_DOMAIN; };
 
@@ -53,6 +53,7 @@ const hasK=(x,k)=>isObj(x)&&x[k]!=null&&x[k]!=='', keyOf=(...arrs)=>['id','pid',
 const reKey=(v,used)=>{ const m=/^([A-Za-z]*)(\d+)$/.exec(v); if(!m) return v+'-2'; let n=+m[2]; const w=m[2].length; let nv; do{ n++; if(w<=3&&n>999) n=100; nv=m[1]+String(n).padStart(w,'0'); }while(used.has(nv)); return nv; }; // ເລກ 3 ຫຼັກ (ສາຂາ/ສິນຄ້າ) ບໍ່ເກີນ 999
 let renamed=[]; const COUNTERS=new Set(['qty']); // ຍອດສະຕັອກ: ບວກການປ່ຽນຂອງທັງສອງເຄື່ອງ (ງວດເງິນກູ້ຈ່າຍຕາມລຳດັບ ບໍ່ບວກ)
 function merge3(b,l,r,ctr,k){ if(same(l,b)) return r; if(same(r,b)||same(l,r)) return l;
+  if(k==='bnRule') return l; // ກົດໂບນັດ: ໃຊ້ທັງຊຸດຂອງຜູ້ບັນທຶກຫຼ້າສຸດ ບໍ່ປະສົມຊ່ວງ
   if(ctr&&COUNTERS.has(k)&&typeof l==='number'&&typeof r==='number'&&typeof b==='number') return r+(l-b);
   if(isObj(l)&&isObj(r)){ const B=isObj(b)?b:{}, o={}; new Set([...Object.keys(l),...Object.keys(r)]).forEach(x=>{ const v=merge3(B[x],l[x],r[x],ctr,x); if(v!==undefined) o[x]=v; }); return o; }
   if(Array.isArray(l)&&Array.isArray(r)){ const B=Array.isArray(b)?b:[], kk=keyOf(l,r,B);
@@ -757,7 +758,25 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
     <div class="form"><label class="fl"><span>ຮອບ</span><select id="bvPer"></select></label><a class="btn" id="bvGo" href="#branches">ບັນທຶກຍອດສັ່ງ</a></div>
     <p class="sub" id="bvSum" aria-live="polite" style="margin:0 0 8px"></p>
     <div class="tbl-wrap"><table class="tbl" id="bvTbl"></table></div>
-    <p class="sub" id="bvNote" style="font-size:12px;margin-top:10px"></p></div>
+    <div class="banner" id="bvWarn" role="note" style="display:block;margin-top:10px" hidden></div>
+    <p class="sub" id="bvNote" style="font-size:12px;margin-top:10px"></p>
+    <details id="bnBox"><summary style="cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box">ຕັ້ງເປົ້າ ແລະ ໂບນັດ</summary>
+    <form class="form" id="bnForm" novalidate>
+      <label class="fl"><span>ເປົ້າ (ຖັງ/ເດືອນ)</span><input id="bnTarget" inputmode="numeric"></label><label class="fl"><span>ເລີ່ມໃຊ້ເດືອນ</span><input id="bnFrom" type="month"></label>
+      <label class="fl"><span>ຊ່ວງ 1: ເລີ່ມຖັງທີ</span><input id="bnS0" inputmode="numeric"></label><label class="fl"><span>ຊ່ວງ 1: ກີບ/ຖັງ</span><input id="bnR0" inputmode="numeric"></label>
+      <label class="fl"><span>ຊ່ວງ 2: ເລີ່ມຖັງທີ</span><input id="bnS1" inputmode="numeric"></label><label class="fl"><span>ຊ່ວງ 2: ກີບ/ຖັງ</span><input id="bnR1" inputmode="numeric"></label>
+      <label class="fl"><span>ຊ່ວງ 3: ເລີ່ມຖັງທີ</span><input id="bnS2" inputmode="numeric"></label><label class="fl"><span>ຊ່ວງ 3: ກີບ/ຖັງ</span><input id="bnR2" inputmode="numeric"></label>
+      <button class="btn" type="submit">ບັນທຶກເປົ້າ ແລະ ໂບນັດ</button></form><p id="bnErr" role="alert" class="miss" style="margin:6px 0 0"></p></details></div>
+  <div class="panel" id="bdtBox" style="margin-bottom:14px" hidden><h3>💳 ໜີ້ລູກຄ້າຂອງສາຂາ <small class="sub">ບິນທີ່ຍັງບໍ່ທັນຊຳລະ</small></h3>
+    <p class="sub" id="bdtSum" style="margin:0 0 8px"></p>
+    <div class="tbl-wrap"><table class="tbl" id="bdtTbl"></table></div>
+    <p class="sub" id="bdtNote" style="font-size:12px;margin:8px 0"></p>
+    <div id="bdtPick"><div class="form"><label class="fl"><span>ເບິ່ງລູກຄ້າຂອງສາຂາ</span><select id="bdtBr"></select></label></div>
+    <div class="tbl-wrap"><table class="tbl" id="bdtCust"></table></div>
+    <div class="form" style="margin-top:10px"><button class="btn" type="button" id="bdtCopy">ຄັດລອກຂໍ້ຄວາມແຈ້ງສາຂາ</button><a class="btn" id="bdtWa" target="_blank" rel="noopener noreferrer">ສົ່ງທາງ WhatsApp</a><small class="sub" id="bdtHint"></small></div>
+    <details id="bdtBills"><summary style="cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box">ລາຍບິນ ແລະ ຕັດຍອດ</summary><div class="tbl-wrap"><table class="tbl" id="bdtList"></table></div>
+      <div class="form" id="bdtAct" style="margin-top:8px"><button class="btn" type="button" id="bdtMark" disabled></button></div></details></div>
+    <details id="bdtDone" hidden><summary style="cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box" id="bdtDoneSum"></summary><div class="tbl-wrap"><table class="tbl" id="bdtDoneTbl"></table></div></details></div>
   <div id="psMsg" aria-live="polite"></div>
   <div class="kpis" id="psKpis"></div>
   <div class="panel" id="psDayBox" style="margin-bottom:14px" hidden><h3>📅 ແຕ່ລະມື້</h3><div class="tbl-wrap"><table class="tbl" id="psDays"></table></div></div>
@@ -1477,6 +1496,8 @@ let fdocs=[]; // ເອກະສານການເງິນ {id,type:inv|pv|po,n
 let coInfo={phone:"",taxId:"",bank:""};
 let hqLog=[], hqSet=[]; // ມອບເງິນ/ປັບຍອດກັບ ສນງ. {id,date,kind,amt,note,by,at} · ຕັດຍອດ {period,status,snap,at,by,paidAt}
 let creditCT=['ບໍລິສັດ']; // ປະເພດລູກຄ້າເຄຣດິດ/ໂອນ: ບິນຄ້າງ = ລູກໜີ້ ສນງ. (ຕິດຕາມແຍກ) · ປະເພດອື່ນ ບິນຄ້າງ = ເງິນສົດທີ່ຂົນສົ່ງຕ້ອງເກັບ
+let bdPaid=null; // ໜີ້ສາຂາທີ່ໝາຍວ່າເກັບແລ້ວ {'ວັນທີ ເລກບິນ':{amt,at,by,key:ສາຂາ}}
+let bnRule=null; // ເປົ້າ/ໂບນັດປະລິມານສາຂາ {target,from:'YYYY-MM',tiers:[[ເລີ່ມຖັງທີ,ກີບ/ຖັງ]…]}
 let extCount={}; // ລົດອື່ນຂອງ ສນງ. ທີ່ເບີກຈາກສາງເຮົາ {ຊື່ລົດໃນໄຟລ໌: {pid:true}}
 let hqRates={}; // ເລດຜົນຕອບແທນຈາກສຳນັກງານໃຫຍ່ {pid: ກີບ/ໜ່ວຍ}
 let partners=null; // ພາດເນີ {id,truck,owner,phone,since,rates:{pid:ກີບ/ໜ່ວຍ},pct,perDay,holdDebt,payDays,active}
@@ -1499,6 +1520,9 @@ let fcEditId=null, fuEditId=null; // ລາຍການທີ່ກຳລັງ�
 const FAC_WH='ສາງພະຂາວ'; // ຈຸດລົງ = ສາງພະຂາວ (ສາງຂອງທີມຂົນສົ່ງ) → ເພີ່ມ/ຕັດສະຕັອກສາງ · ຈຸດອື່ນ (ສາຂາ/ລູກຄ້າ) ບໍ່ແຕະສາງ
 // ການຢືນຢັນຮັບຂອງສາຂາ (ຕິດກັບບັນທຶກຕົ້ນທາງ): {q:{pid:n} | n, at, by, note}
 function vRcv(c){ const b=vCf(c); if(!b) return null; const bad={}; if(c.bad&&typeof c.bad==='object') Object.entries(c.bad).slice(0,60).forEach(([k,v])=>{ const n=vInt(v,0,0,1e7); if(n>0) bad[vStr(k,'',12)]=n; }); return {...b,...(Object.keys(bad).length?{bad}:{})}; }
+function vBdPaid(o){ if(!o||typeof o!=='object'||Array.isArray(o)) return null; const r={}; Object.entries(o).forEach(([k,v])=>{ if(/^\d{4}-\d{2}-\d{2} ./.test(k)&&v&&typeof v==='object') r[k.slice(0,60)]={amt:vNum(v.amt,0,-1e12,1e12),at:vStr(v.at,'',40),by:vStr(v.by,'',64),key:vStr(v.key,'',80)}; }); return r; }
+function vBn(r){ if(!r||typeof r!=='object'||!Array.isArray(r.tiers)) return null; const t=r.tiers.slice(0,6).map(x=>[vInt(x&&x[0],0,1,1e6),vInt(x&&x[1],0,0,1e6)]), target=vInt(r.target,0,0,1e6);
+  return target>0&&t.length&&t.every((x,i)=>x[0]>0&&x[1]>0&&(!i||x[0]>t[i-1][0]))&&/^\d{4}-(0[1-9]|1[0-2])$/.test(r.from)?{target,from:r.from,tiers:t}:null; }
 function vCf(c){ if(!c||typeof c!=='object'||!c.at) return null; const q={}; if(c.q&&typeof c.q==='object') Object.entries(c.q).slice(0,60).forEach(([k,v])=>{ q[vStr(k,'',12)]=vInt(v,0,0,1e7); });
   return {...(Object.keys(q).length?{q}:{}),...(c.n!=null?{n:vInt(c.n,0,0,1e7)}:{}),at:vStr(c.at,'',40),by:vStr(c.by,'',64),note:vStr(c.note,'',120)}; }
 const FAC_KINDS=[['load_full','ລົດອອກ — ໂຫຼດນ້ຳເຕັມ'],['recv_empty','ລົດມາຮອດ — ຮັບຖັງ/ລັງເປົ່າ']];
@@ -1628,7 +1652,7 @@ const budgetUsed=t=>{const m=bizDate.slice(0,7);return (budgetBase.month===m?(bu
 
 /* ===== ບັນທຶກ / ໂຫຼດ (ໃນເຄື່ອງ) ===== */
 const LS='logisticsnext.v3';
-function finState(){return {dfl:dfiles,driveFolder,tankOpen,ord:orders,creditCT,hqLog,hqSet,plan:planDays,fdoc:fdocs,coInfo,extCount,hqRates,partners,psettle,prm:pRemits,bills,execs,vdues,fuel:fuelLog,fuelCards,fuelTopups,loans,sd:saleDays,km:kmLog,fac:facLog,mv:stockMoves,brd:brDaily,fleetFlags,log:actLog,branches,products,prodFlags,live:liveMode,stockVer:STOCK_VER,bizDate,ar,arId,exps,expId,payments,budgets,budgetBase,drivers,trips:TRIPS,stock,fleet,closed,settings};}
+function finState(){return {dfl:dfiles,driveFolder,tankOpen,ord:orders,creditCT,hqLog,hqSet,plan:planDays,fdoc:fdocs,coInfo,bnRule,bdPaid,extCount,hqRates,partners,psettle,prm:pRemits,bills,execs,vdues,fuel:fuelLog,fuelCards,fuelTopups,loans,sd:saleDays,km:kmLog,fac:facLog,mv:stockMoves,brd:brDaily,fleetFlags,log:actLog,branches,products,prodFlags,live:liveMode,stockVer:STOCK_VER,bizDate,ar,arId,exps,expId,payments,budgets,budgetBase,drivers,trips:TRIPS,stock,fleet,closed,settings};}
 function boardState(){return {live:liveMode,tasks:tasks.map(t=>({id:t.id,status:t.status,sub:t.sub})),auto:tasks.filter(t=>t.auto).map(t=>{const o=Object.assign({},t); if(o.due===undefined) delete o.due; if(!o.once) delete o.once; return o;})};}
 /* ===== ກວດຮູບແບບຂໍ້ມູນກ່ອນໂຫຼດ (ຂໍ້ມູນທີ່ຊິງຄ໌ມາຈາກຄົນອື່ນຖືວ່າບໍ່ໜ້າເຊື່ອຖື) ===== */
 const vNum=(v,d=0,min=-Infinity,max=Infinity)=>{const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):d;};
@@ -1672,6 +1696,7 @@ function sanitizeFin(o){
     ...(x.clr&&typeof x.clr==='object'?{clr:{lines:(Array.isArray(x.clr.lines)?x.clr.lines:[]).filter(l=>l&&typeof l==='object').slice(0,60).map(l=>({date:vDate(l.date,bd),d:vStr(l.d,'',160),expT:EXP_TYPES.includes(l.expT)?l.expT:'ອື່ນໆ',truck:vStr(l.truck,'',60),amt:vNum(l.amt,0,0,1e12),rc:vStr(l.rc,'',80)})),act:vNum(x.clr.act,0,0,1e13),ret:vNum(x.clr.ret,0,0,1e13),extra:vNum(x.clr.extra,0,0,1e13),...(x.clr.extraOff?{extraOff:vNum(x.clr.extraOff,0,0,1e13)}:{}),retOk:!!x.clr.retOk,note:vStr(x.clr.note,'',200),at:vStr(x.clr.at,'',40),by:vStr(x.clr.by,'',64)}}:{}),by:vStr(x.by,'',64),at:vStr(x.at,'',40),
     hist:(Array.isArray(x.hist)?x.hist:[]).filter(h=>h&&typeof h==='object').slice(-30).map(h=>({s:vStr(h.s,'',20),at:vStr(h.at,'',40),by:vStr(h.by,'',64)})),sigs:vSigs(x.sigs)}));
   if(Array.isArray(o.creditCT)) c.creditCT=o.creditCT.slice(0,40).map(x=>vStr(x,'',60)).filter(Boolean);
+  c.bnRule=vBn(o.bnRule); c.bdPaid=vBdPaid(o.bdPaid);
   if(o.extCount&&typeof o.extCount==='object'){ c.extCount={}; Object.entries(o.extCount).slice(0,30).forEach(([t,v])=>{ if(!v||typeof v!=='object') return; const o2={}; Object.keys(v).slice(0,60).forEach(k=>{ if(v[k]===true) o2[vStr(k,'',12)]=true; }); c.extCount[vStr(t,'',80)]=o2; }); }
   if(o.hqRates&&typeof o.hqRates==='object'){ c.hqRates={}; Object.entries(o.hqRates).slice(0,60).forEach(([k,v])=>{const n=Number(v); if(v!==null&&v!==''&&Number.isFinite(n)&&n>=0) c.hqRates[vStr(k,'',12)]=n;}); }
   c.partners=Array.isArray(o.partners)?o.partners.filter(x=>x&&typeof x==='object').slice(0,20).map((x,i)=>{const rates={}; Object.entries(x.rates&&typeof x.rates==='object'?x.rates:{}).slice(0,60).forEach(([k,v])=>{const n=Number(v); if(v!==null&&v!==''&&Number.isFinite(n)&&n>=0) rates[vStr(k,'',12)]=n;});
@@ -1733,7 +1758,7 @@ function applyFin(o){
   const c=sanitizeFin(o);
   if(c.ar) ar=c.ar; if(c.exps) exps=c.exps; if(c.bizDate) bizDate=c.bizDate; if(c.arId!=null) arId=c.arId; if(c.payments) payments=c.payments; if(c.budgetBase) budgetBase=c.budgetBase;
   if(c.expId!=null) expId=c.expId; if(c.budgets) budgets=c.budgets; if(c.drivers) drivers=c.drivers;
-  if(c.plan) planDays=c.plan; if(c.fdoc) fdocs=c.fdoc.map(d=>{ if(d.sigs===undefined) delete d.sigs; return d; }); if(c.coInfo) coInfo=c.coInfo; if(c.hqLog) hqLog=c.hqLog; if(c.hqSet) hqSet=c.hqSet; if(c.extCount) extCount=c.extCount; if(c.creditCT) creditCT=c.creditCT; if(c.hqRates) hqRates=c.hqRates; if(c.partners) partners=c.partners; if(c.psettle) psettle=c.psettle.filter(x=>x.id).map(x=>{ if(x.snap===undefined) delete x.snap; if(x.expId===undefined) delete x.expId; return x; }); if(c.prm) pRemits=c.prm;
+  if(c.plan) planDays=c.plan; if(c.fdoc) fdocs=c.fdoc.map(d=>{ if(d.sigs===undefined) delete d.sigs; return d; }); if(c.coInfo) coInfo=c.coInfo; if(c.hqLog) hqLog=c.hqLog; if(c.hqSet) hqSet=c.hqSet; if(c.bnRule) bnRule=c.bnRule; if(c.bdPaid) bdPaid=c.bdPaid; if(c.extCount) extCount=c.extCount; if(c.creditCT) creditCT=c.creditCT; if(c.hqRates) hqRates=c.hqRates; if(c.partners) partners=c.partners; if(c.psettle) psettle=c.psettle.filter(x=>x.id).map(x=>{ if(x.snap===undefined) delete x.snap; if(x.expId===undefined) delete x.expId; return x; }); if(c.prm) pRemits=c.prm;
   if(c.bills) bills=c.bills.filter(x=>x.id); if(c.execs) execs=c.execs.filter(x=>x.id); if(c.vdues) vdues=c.vdues; if(c.fuel) fuelLog=c.fuel; if(c.fuelCards) fuelCards=c.fuelCards.filter(x=>x.id); if(c.fuelTopups) fuelTopups=c.fuelTopups; if(c.exps) exps.forEach(e=>{ if(e.fuel===undefined) delete e.fuel; if(e.ptPay===undefined) delete e.ptPay; });
   if(c.loans) loans=c.loans.map(L=>{Object.keys(L).forEach(k=>L[k]===undefined&&delete L[k]); L.log.forEach(x=>{if(x.undo===undefined) delete x.undo;}); return L;}); if(c.sd) saleDays=c.sd; if(c.km) kmLog=c.km; if(c.ord) orders=c.ord; if(c.dfl) dfiles=c.dfl; if(c.driveFolder!=null) driveFolder=c.driveFolder; if(c.tankOpen) tankOpen=c.tankOpen; if(c.fac) facLog=c.fac; if(c.mv) stockMoves=c.mv.map(m=>{ if(m.sigs===undefined) delete m.sigs; if(m.cause===undefined) delete m.cause; if(m.onTruck===undefined) delete m.onTruck; return m; }); if(c.brd) brDaily=c.brd; if(c.log) actLog=c.log; if(c.branches) branches=c.branches; if(c.products){ products=c.products; prodFlags=c.prodFlags||{w18:false,tiers1:false}; ensureProducts(); applyRefPrices(); } if('live' in o) liveMode=c.live; if(c.trips) TRIPS=c.trips; if(c.stock) stock=c.stockVer>=STOCK_VER?c.stock:defaultStock(!liveMode); if(c.fleet){ fleet=c.fleet.map(f=>{Object.keys(f).forEach(k=>f[k]===undefined&&delete f[k]);return f;}); fleetFlags={v1942:!!(o.fleetFlags&&o.fleetFlags.v1942)}; ensureFleet(); } if(c.closed) closed=c.closed;
   if(c.settings) settings=Object.assign({},DEF_SETTINGS,c.settings);
@@ -5354,32 +5379,93 @@ async function loadPlans(){ if(psLoading) return; psLoading=true; psErr=''; rend
 // ຈັບຊື່ສາຂາແບບເຂັ້ມ: ຊື່ເຕັມ ຫຼື ສ່ວນໃດສ່ວນໜຶ່ງຂອງ "A - B" (brMatch ເດົາຊື່ຄ້າຍ → ອາດໃສ່ຜິດສາຂາ)
 const bvKey=t=>slNorm(brNorm(t)).replace(/ໍ([່-໋])/g,'$1ໍ').replace(/ໍາ/g,'ຳ');
 function bvMatch(t){ const k=bvKey(String(t||'').trim().replace(/^ສາຂາ\s*/,'')); if(!k) return null; const L=branches.filter(b=>bvKey(b.name)===k), P=L.length?L:branches.filter(b=>b.name.split(/\s*-\s*/).some(x=>bvKey(x)===k)); return P.length===1?P[0]:null; }
-function bvRows(from,to){ const tp=tankPids(), days=saleDays.filter(x=>x.date>=from&&x.date<=to), asOf=days.reduce((a,x)=>x.date>a?x.date:a,''), S={}, unk={};
-  days.forEach(x=>x.lines.forEach(l=>{ if(!isBrLine(l)||!tp.includes(slProd(l.p))) return; const b=bvMatch(l.b); if(b) S[b.id]=(S[b.id]||0)+l.q; else unk[l.b]=(unk[l.b]||0)+l.q; }));
+// ໂບນັດປະລິມານ (ແບບ A): ຄິດທີລະຊ່ວງ ບໍ່ແມ່ນອັດຕາສູງສຸດ × ທຸກຖັງ
+const bnAmt=(n,R)=>R.tiers.reduce((a,[st,rate],i)=>a+Math.max(0,Math.min(n,i+1<R.tiers.length?R.tiers[i+1][0]-1:Infinity)-st+1)*rate,0);
+const BV_PAY=new Set(['ໂອນທະນາຄານ','ເງິນສົດ','QR','OnePay'].map(slNorm)), BV_NOPAY=new Set([SL_UNPAID,'ສະຫນັບສະຫນຸນ'].map(slNorm)); // ປະເພດຊຳລະອື່ນ = ບໍ່ນັບ ແລະ ແຈ້ງເຕືອນ
+function bvRows(from,to){ const tp=tankPids(), days=saleDays.filter(x=>x.date>=from&&x.date<=to), asOf=days.reduce((a,x)=>x.date>a?x.date:a,''), S={}, E={}, unk={}; let oddPay=0;
+  days.forEach(x=>x.lines.forEach(l=>{ if(!isBrLine(l)||!tp.includes(slProd(l.p))) return; const b=bvMatch(l.b); if(b){ S[b.id]=(S[b.id]||0)+l.q; const py=slNorm(l.pay); if(BV_PAY.has(py)) E[b.id]=(E[b.id]||0)+l.q; else if(!BV_NOPAY.has(py)) oddPay+=l.q; } else unk[l.b]=(unk[l.b]||0)+l.q; }));
   const O={}; let later=0, lost=0; brDaily.forEach(r=>{ if(r.date<from||r.date>to||!(r.orders>0)) return; if(r.date>asOf){ later+=r.orders; return; }
     if(!branchOf(r.bid)){ lost+=r.orders; return; } const o=O[r.bid]=O[r.bid]||{n:0,days:0,last:''}; o.n+=r.orders; o.days++; if(r.date>o.last) o.last=r.date; });
-  const rows=branches.filter(b=>S[b.id]||O[b.id]).map(b=>{ const o=O[b.id], sold=S[b.id]||0; return {b,sold,ord:o?o.n:null,last:o?o.last:'',days:o?o.days:0,diff:o?o.n-sold:null,st:!o?'none':o.n<sold?'over':'ok'}; });
+  const rows=branches.filter(b=>S[b.id]||O[b.id]).map(b=>{ const o=O[b.id], sold=S[b.id]||0; return {b,sold,paid:E[b.id]||0,ord:o?o.n:null,last:o?o.last:'',days:o?o.days:0,diff:o?o.n-sold:null,st:!o?'none':o.n<sold?'over':'ok'}; });
   const rk={over:0,none:1,ok:2}; rows.sort((x,y)=>rk[x.st]-rk[y.st]||(x.diff||0)-(y.diff||0)||x.b.no-y.b.no);
-  return {rows,asOf,later,lost,unk,billDays:days.length}; }
+  return {rows,asOf,later,lost,oddPay,unk,billDays:days.length}; }
 function renderBv(){ const on=hubAllowed()&&['admin','finadmin','director','txmgr'].includes(myRole); $('#bvBox').hidden=!on; $('#bvGo').hidden=myRole==='txmgr'; // ຕຳແໜ່ງອື່ນອ່ານຍອດສັ່ງ/ຍອດຂາຍ ບໍ່ໄດ້
-  if(!on){ $('#bvTbl').innerHTML=''; $('#bvSum').textContent=''; $('#bvNote').textContent=''; return; }
+  if(!on){ $('#bvTbl').innerHTML=''; $('#bvSum').textContent=''; $('#bvNote').textContent=''; $('#bvWarn').hidden=true; $('#bvWarn').textContent=''; $('#bnForm').reset(); $('#bnBox').hidden=true; return; }
   const ds=[...new Set([bizDate,...saleDays.map(x=>x.date),...brDaily.map(x=>x.date)])].sort().reverse(), M={}, sel=$('#bvPer'), cur=sel.dataset.user?sel.value:'';
   ds.forEach(d=>{ const p=ptPeriodOf(d); M['c'+p.id]=[p.start,p.end]; }); const cut=Object.keys(M).slice(0,6), mon=[...new Set(ds.map(d=>d.slice(0,7)))].slice(0,6);
   mon.forEach(m=>{ M['m'+m]=[m+'-01',m+'-31']; });
   sel.innerHTML='<optgroup label="ຮອບ 21 – 20">'+cut.map(k=>`<option value="${k}">${fmtKey(M[k][0])} – ${fmtKey(M[k][1])}</option>`).join('')+'</optgroup><optgroup label="ເດືອນ 1 – ທ້າຍເດືອນ">'+mon.map(m=>`<option value="m${m}">${fmtMonth(m)}</option>`).join('')+'</optgroup>';
-  const lastSale=saleDays.reduce((a,x)=>x.date>a?x.date:a,''), def='c'+ptPeriodOf(lastSale||bizDate).id;
-  sel.value=[...cut,...mon.map(m=>'m'+m)].includes(cur)?cur:cut.includes(def)?def:cut[0];
-  const {rows,asOf,later,lost,unk,billDays}=bvRows(...M[sel.value]), n=k=>rows.filter(r=>r.st===k).length, U=Object.entries(unk);
+  const lastSale=saleDays.reduce((a,x)=>x.date>a?x.date:a,''), def=bnRule?'m'+(lastSale||bizDate).slice(0,7):'c'+ptPeriodOf(lastSale||bizDate).id;
+  const keys=[...cut,...mon.map(m=>'m'+m)]; sel.value=keys.includes(cur)?cur:keys.includes(def)?def:cut[0];
+  const bn=bnRule&&sel.value[0]==='m'&&sel.value.slice(1)>=bnRule.from?bnRule:null; bnFill();
+  const {rows,asOf,later,lost,oddPay,unk,billDays}=bvRows(...M[sel.value]), n=k=>rows.filter(r=>r.st===k).length, U=Object.entries(unk);
   $('#bvSum').textContent=rows.length?`ບິນຂາຍ ${billDays} ວັນ ຮອດ ${fmtKey(asOf)} · ຂາຍເກີນ ${n('over')} ສາຂາ · ບໍ່ມີຍອດສັ່ງ ${n('none')} ສາຂາ · ບໍ່ເກີນ ${n('ok')} ສາຂາ`:'';
   const T={over:'<span class="tag high">ຂາຍເກີນ · ຕ້ອງກວດ</span>',none:'<span class="tag wait">ບໍ່ມີຍອດສັ່ງ</span>',ok:'<span class="tag low">ບໍ່ເກີນ</span>'};
   $('#bvTbl').innerHTML=!rows.length&&!U.length?'<tr><td><div class="empty">ຍັງບໍ່ມີບິນຂາຍຂອງສາຂາໃນຮອບນີ້ — ເລືອກຮອບອື່ນ</div></td></tr>'
-    :'<tr><th>ສາຂາ</th><th>ສະຖານະ</th><th class="r">ສັ່ງ − ຂາຍ</th><th class="r">ຍອດສັ່ງ</th><th class="r">ຍອດຂາຍ (ບິນ)</th><th>ບັນທຶກສັ່ງ</th></tr>'
-    +U.map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td><span class="tag high">ບໍ່ພົບຊື່ສາຂາ</span></td><td class="r">–</td><td class="r">–</td><td class="r">${fmt(v)}</td><td>–</td></tr>`).join('')
-    +rows.map(r=>`<tr><td><b>${esc(r.b.name)}</b></td><td>${T[r.st]}</td><td class="r${r.st==='over'?' miss':''}">${r.diff==null?'–':fmt(r.diff)}</td><td class="r">${r.ord==null?'–':fmt(r.ord)}</td><td class="r">${fmt(r.sold)}</td><td>${r.last?r.days+' ວັນ · ຮອດ '+fmtKey(r.last):'–'}</td></tr>`).join('');
-  $('#bvNote').textContent='ນັບຮອດວັນບິນຂາຍລ່າສຸດເທົ່ານັ້ນ · ຍັງບໍ່ລວມນ້ຳເຫຼືອຕົ້ນຮອບ ແລະ ນ້ຳທີ່ສາຂາຮັບເອງທີ່ບໍ່ໄດ້ບັນທຶກເປັນຍອດສັ່ງ · ກວດວ່າບັນທຶກຍອດສັ່ງຄົບກ່ອນຕັດສິນ · ເປົ້າ ແລະ ໂບນັດ: ຍັງບໍ່ໄດ້ກຳນົດ · ບໍ່ນັບຖັງແຖມຟຣີ · ຍອດສັ່ງຕ້ອງເປັນຖັງ 18L ເທົ່ານັ້ນ'
-    +(later?` · ຍອດສັ່ງຫຼັງວັນບິນລ່າສຸດ ${fmt(later)} ຖັງ ຍັງບໍ່ນັບ`:'')+(lost?` · ⚠ ຍອດສັ່ງຂອງສາຂາທີ່ຖືກລົບ ${fmt(lost)} ຖັງ ບໍ່ໄດ້ນັບ`:''); }
+    :'<tr><th>ສາຂາ</th><th>ສະຖານະ</th><th class="r">ສັ່ງ − ຂາຍ</th><th class="r">ຍອດສັ່ງ</th><th class="r">ຍອດຂາຍ (ບິນ)</th>'+(bn?'<th class="r">ເກັບເງິນແລ້ວ</th><th class="r">ເປົ້າ '+fmt(bn.target)+'</th><th class="r">ໂບນັດ (ຄາດຄະເນ)</th>':'')+'<th>ບັນທຶກສັ່ງ</th></tr>'
+    +U.map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td><span class="tag high">ບໍ່ພົບຊື່ສາຂາ</span></td><td class="r">–</td><td class="r">–</td><td class="r">${fmt(v)}</td>${bn?'<td class="r">–</td><td class="r">–</td><td class="r">–</td>':''}<td>–</td></tr>`).join('')
+    +rows.map(r=>`<tr><td><b>${esc(r.b.name)}</b></td><td>${T[r.st]}</td><td class="r${r.st==='over'?' miss':''}">${r.diff==null?'–':fmt(r.diff)}</td><td class="r">${r.ord==null?'–':fmt(r.ord)}</td><td class="r">${fmt(r.sold)}</td>${bn?`<td class="r">${fmt(r.paid)}</td><td class="r">${Math.floor(r.paid/bn.target*100)}%</td><td class="r"><b>${fmt(bnAmt(r.paid,bn))}</b>${r.st==='ok'||!bnAmt(r.paid,bn)?'':'<br><span class="tag wait">ລໍຖ້າກວດ</span>'}</td>`:''}<td>${r.last?r.days+' ວັນ · ຮອດ '+(bn?psD(r.last):fmtKey(r.last)):'–'}</td></tr>`).join('');
+  $('#bvNote').textContent='ນັບຮອດວັນບິນລ່າສຸດ · ສະເພາະຖັງ 18L ບໍ່ນັບຖັງແຖມ · ບໍ່ລວມນ້ຳເຫຼືອຕົ້ນຮອບ ແລະ ນ້ຳທີ່ສາຂາຮັບເອງແຕ່ບໍ່ໄດ້ບັນທຶກ'+(bn?' · ໂບນັດບໍ່ລວມ: ຊຳລະລ່ວງໜ້າ, ສະຖິຕິໃໝ່':bnRule?' · ໂບນັດສະແດງສະເພາະ ເດືອນ 1 – ທ້າຍເດືອນ ນັບແຕ່ '+fmtMonth(bnRule.from):' · ເປົ້າ ແລະ ໂບນັດ: ຍັງບໍ່ໄດ້ຕັ້ງ');
+  const W=[...(bn?['ໂບນັດເປັນຄ່າຄາດຄະເນ ຍັງບໍ່ແມ່ນຍອດຈ່າຍ — ຍັງບໍ່ໄດ້ຫັກລູກຄ້າອົງກອນ ແລະ ບໍ່ໄດ້ກວດເງື່ອນໄຂ']:[]),...(n('over')||n('none')?['ກວດວ່າບັນທຶກຍອດສັ່ງຄົບ ກ່ອນຕັດສິນສາຂາ']:[]),...(bn&&oddPay?['ປະເພດຊຳລະບໍ່ຮູ້ຈັກ '+fmt(oddPay)+' ຖັງ ບໍ່ໄດ້ນັບໂບນັດ']:[]),...(later?['ຍອດສັ່ງຫຼັງວັນບິນລ່າສຸດ '+fmt(later)+' ຖັງ ຍັງບໍ່ນັບ']:[]),...(lost?['ຍອດສັ່ງຂອງສາຂາທີ່ຖືກລົບ '+fmt(lost)+' ຖັງ ບໍ່ໄດ້ນັບ']:[])];
+  $('#bvWarn').hidden=!W.length; $('#bvWarn').innerHTML=W.length?'<ul style="margin:0 0 0 18px;padding:0">'+W.map(x=>'<li>'+x+'</li>').join('')+'</ul>':''; }
+const bnCan=()=>hubAllowed()&&['admin','director'].includes(myRole);
+function bnFill(){ const f=$('#bnForm'); $('#bnBox').hidden=!bnCan(); if(!bnCan()){ f.reset(); return; } if(f.dataset.dirty||f.contains(document.activeElement)) return; const R=bnRule;
+  $('#bnTarget').value=R?R.target:''; $('#bnFrom').value=R?R.from:''; [0,1,2].forEach(i=>{ $('#bnS'+i).value=R&&R.tiers[i]?R.tiers[i][0]:''; $('#bnR'+i).value=R&&R.tiers[i]?R.tiers[i][1]:''; }); }
+$('#bnBox').addEventListener('toggle',e=>{ if(!e.target.open){ delete $('#bnForm').dataset.dirty; $('#bnErr').textContent=''; bnFill(); } });
+$('#bnForm').addEventListener('input',()=>{ $('#bnForm').dataset.dirty='1'; $('#bnErr').textContent=''; });
+$('#bnForm').addEventListener('submit',e=>{ e.preventDefault(); if(!bnCan()) return; const n=id=>{ const v=$(id).value.replace(/[,\s]/g,''); return /^\d+$/.test(v)?+v:0; };
+  const R=vBn({target:n('#bnTarget'),from:$('#bnFrom').value,tiers:[0,1,2].map(i=>[n('#bnS'+i),n('#bnR'+i)])});
+  if(!R){ $('#bnErr').textContent='ໃສ່ຕົວເລກໃຫ້ຄົບທຸກຊ່ອງ (ຫຼາຍກວ່າ 0) ແລະ ຖັງເລີ່ມຂອງແຕ່ລະຊ່ວງຕ້ອງສູງຂຶ້ນ ແລ້ວກົດບັນທຶກອີກຄັ້ງ'; return; }
+  bnRule=R; delete e.target.dataset.dirty; document.activeElement&&document.activeElement.blur(); renderFin(); renderBv(); note('branch','ຕັ້ງເປົ້າ ແລະ ໂບນັດສາຂາ: ເປົ້າ '+fmt(R.target)+' ຖັງ/ເດືອນ'); });
 $('#bvPer').addEventListener('change',e=>{ e.target.dataset.user='1'; renderBv(); });
-function renderPlans(e){ if(!e) renderBv(); const P=psData, msg=$('#psMsg'), retry=' <button class="btn sm" type="button" data-psretry>ລອງໃໝ່</button>';
+/* ໜີ້ລູກຄ້າຂອງສາຂາ: ຍອດສາຂາ = ລາຍການຂາຍທີ່ຄ້າງ (ມີຊື່ສາຂາ) · ລາຍລູກຄ້າ = ບິນ (bx) ສະເພາະ ວັນ+ລົດ ທີ່ຍອດບິນກົງກັບລາຍການ ແລະ ມີສາຂາດຽວ · ບໍ່ກົງ = ບໍ່ເດົາລູກຄ້າ */
+function bdtRows(today){ const B={}, done=[], chk={}, owed=new Set(), BX={}, names=new Map(), seen=new Map(), dup={n:0,amt:0}, odd={n:0,amt:0}; let bad=0;
+  const who1=b=>{ if(!names.has(b)){ const m=bvMatch(b); names.set(b,m?{key:m.id,name:m.name}:{key:b,name:b}); } return names.get(b); };
+  saleDays.forEach(x=>{ const T=Object.create(null); let has=false;
+    x.lines.forEach(l=>{ const br=isBrLine(l); if(slNorm(l.pay)===slNorm(SL_UNPAID)){ const t=T[l.t]=T[l.t]||{sum:0,G:{},hq:false}; t.sum+=l.amt; if(!br){ t.hq=true; return; } has=true; const w=who1(l.b), g=t.G[w.key]=t.G[w.key]||{w,amt:0,n:0}; g.amt+=l.amt; g.n+=l.n; }
+      else if(br){ const p=slNorm(l.pay); if(!BV_PAY.has(p)&&!BV_NOPAY.has(p)){ odd.n+=l.n; odd.amt+=l.amt; } } });
+    if(x.bx) BX[x.date]=new Map(x.bx.map(a=>[a[0],a])); if(!has) return; const X=Object.create(null); if(x.bx&&x.bx.length&&x.bx[0].length>=6) x.bx.forEach(a=>{ if(a[5]) (X[a[2]]=X[a[2]]||[]).push(a); });
+    const age=Math.round((keyToDate(today)-keyToDate(x.date))/864e5), at=x.src&&x.src.at&&!isNaN(new Date(x.src.at))?dateToKey(new Date(x.src.at)):'';
+    Object.entries(T).forEach(([t,v])=>{ const gs=Object.values(v.G); if(!gs.length) return; const L=X[t]||[], mk=(d,bill)=>{ const id=d+' '+bill; return bill&&bdPaid&&Object.prototype.hasOwnProperty.call(bdPaid,id)?bdPaid[id]:null; }, ok=gs.length===1&&!v.hq&&Math.abs(L.reduce((a,b)=>a+b[4],0)-v.sum)<1;
+      if(!ok) L.forEach(([bill,cid,,q,amt])=>{ const p=mk(x.date,bill); if(!p) return; done.push({id:x.date+' '+bill,bill,cid:cid||'–',d:x.date,age,q,amt:p.amt,key:p.key||'',at:p.at,by:p.by,chk:true}); new Set([p.key||'',...gs.map(g=>g.w.key)]).forEach(k=>{ if(k) chk[k]=(chk[k]||0)+p.amt; }); }); // ບໍ່ຫັກອັດຕະໂນມັດ: ໃຫ້ຄົນກວດ
+      gs.forEach(g=>{ const get=()=>B[g.w.key]=B[g.w.key]||{key:g.w.key,name:g.w.name,n:0,amt:0,late:0,unk:0,first:x.date,at:'',C:{},L:[]};
+        const add=(amt,n)=>{ const o=get(); owed.add(x.date+'|'+g.w.key); o.amt+=amt; o.n+=n; if(age>30) o.late+=amt; if(x.date<o.first) o.first=x.date; if(at&&(!o.at||at<o.at)) o.at=at; return o; };
+        if(!ok){ add(g.amt,g.n).unk+=g.amt; bad++; return; }
+        L.forEach(([bill,cid,,q,amt])=>{ const id=x.date+' '+bill, ck=cid||'–', row={id,bill,cid:ck,d:x.date,age,q,amt,key:g.w.key}, p=mk(x.date,bill);
+          if(p&&Math.abs(p.amt-amt)<1){ done.push({...row,at:p.at,by:p.by}); return; } // ຍອດບິນປ່ຽນຫຼັງໝາຍ = ກັບມາເປັນໜີ້
+          if(bill){ if(seen.has(bill)){ dup.n++; dup.amt+=amt; } seen.set(bill,1); } const o=add(amt,1), c=o.C[ck]=o.C[ck]||{cid:ck,n:0,amt:0,first:x.date,last:x.date}; o.L.push(row); c.n++; c.amt+=amt; if(x.date<c.first) c.first=x.date; if(x.date>c.last) c.last=x.date; }); }); }); });
+  // ໝາຍແລ້ວ ແຕ່ຫາບິນບໍ່ພົບແບບເດີມ (ປ່ຽນລົດ/ເລກບິນ/ຍອດ ຫຼື ບໍ່ມີລາຍລະອຽດ) ແລະ ສາຂານັ້ນຍັງມີໜີ້ໃນວັນນັ້ນ = ຕ້ອງກວດ · ໄຟລ໌ບອກວ່າຈ່າຍແລ້ວ = ຈົບ
+  const seenDone=new Set(done.map(x=>x.id)); Object.entries(bdPaid||{}).forEach(([id,p])=>{ const d=id.slice(0,10), bill=id.slice(11), a=BX[d]&&BX[d].get(bill); if(seenDone.has(id)||!p.key||!owed.has(d+'|'+p.key)||(a&&a.length>=6&&!a[5])) return;
+    done.push({id,bill,cid:a&&a[1]||'–',d,age:0,q:0,amt:p.amt,key:p.key,at:p.at,by:p.by,chk:true}); chk[p.key]=(chk[p.key]||0)+p.amt; });
+  return {rows:Object.values(B).sort((a,b)=>b.amt-a.amt),dup,odd,bad,done,chk}; }
+let bdSel=new Map(), bdMsg='';
+const bdCan=()=>hubAllowed()&&['admin','director','finadmin','txmgr'].includes(myRole); // ຕ້ອງກົງກັບ lgx_can_write (app/bdebt)
+function bdtText(r,D,age){ return ['ແຈ້ງຕິດຕາມໜີ້ລູກຄ້າ — ສາຂາ '+r.name,'ວັນທີແຈ້ງ: '+fmtKey(bizDate),'ຂໍ້ມູນເກົ່າສຸດ ນຳເຂົ້າ: '+D(r.at),'',...Object.values(r.C).sort((a,b)=>b.amt-a.amt).map((c,i)=>`${i+1}) ${c.cid}: ${fmt(c.amt)} ກີບ · ${fmt(c.n)} ບິນ · ຄ້າງ ${fmt(age(c.first))} ວັນ`),...(r.unk?['ບິນທີ່ຍັງແຍກລູກຄ້າບໍ່ໄດ້: '+fmt(r.unk)+' ກີບ']:[]),'','ລວມ: '+fmt(r.amt)+' ກີບ (ລວມຄ່າມັດຈຳຖັງ)','ກະລຸນາກວດກັບ LOO ກ່ອນຕິດຕາມ. ຖ້າລູກຄ້າຈ່າຍແລ້ວ ໃຫ້ແຈ້ງກັບພ້ອມຫຼັກຖານ.'].join('\n'); }
+function renderBdt(){ const on=hubAllowed()&&['admin','finadmin','director','txmgr'].includes(myRole); $('#bdtBox').hidden=!on;
+  if(!on){ ['#bdtTbl','#bdtCust','#bdtBr','#bdtList','#bdtDoneTbl'].forEach(k=>{ $(k).innerHTML=''; }); bdSel.clear(); bdMsg=''; $('#bdtWa').removeAttribute('href'); ['#bdtDoneSum','#bdtMark','#bdtHint'].forEach(k=>{ $(k).textContent=''; }); ['#bdtSum','#bdtNote'].forEach(k=>{ $(k).textContent=''; }); return; }
+  const {rows,dup,odd,bad,done,chk}=bdtRows(bizDate), S=k=>rows.reduce((a,r)=>a+r[k],0), age=d=>Math.round((keyToDate(bizDate)-keyToDate(d))/864e5), D=d=>d?fmtKey(d):'–';
+  $('#bdtSum').textContent=rows.length?`ລວມ ${fmt(S('amt'))} ກີບ · ${fmt(S('n'))} ບິນ · ເກີນ 30 ວັນ ${fmt(S('late'))} ກີບ`:'';
+  $('#bdtTbl').innerHTML=!rows.length?`<tr><td><div class="empty">${!saleDays.length?'ຍັງບໍ່ມີຂໍ້ມູນບິນຂາຍ':odd.n||odd.amt?'ບໍ່ພົບບິນຄ້າງ ແຕ່ມີບິນທີ່ບໍ່ຮູ້ປະເພດຊຳລະ — ກວດກ່ອນ':'ບໍ່ມີບິນຄ້າງຊຳລະຂອງສາຂາ'}</div></td></tr>`
+    :'<tr><th>ສາຂາ</th><th class="r">ຍອດຄ້າງ (ກີບ)</th><th class="r">ເກີນ 30 ວັນ</th><th class="r">ລູກຄ້າ</th><th class="r">ບິນ</th><th>ຄ້າງດົນສຸດ</th><th>ຂໍ້ມູນເກົ່າສຸດ ນຳເຂົ້າ</th></tr>'
+    +rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td class="r"><b>${fmt(r.amt)}</b></td><td class="r${r.late?' miss':''}">${r.late?fmt(r.late):'–'}</td><td class="r">${fmt(Object.keys(r.C).length)}</td><td class="r">${fmt(r.n)}</td><td>${fmt(age(r.first))} ວັນ</td><td>${D(r.at)}</td></tr>`).join('');
+  $('#bdtNote').textContent='ຍອດລວມຄ່າມັດຈຳຖັງ · ສະຖານະຕາມໄຟລ໌ຂາຍທີ່ນຳເຂົ້າ: ບິນທີ່ຈ່າຍພາຍຫຼັງ ຍັງສະແດງເປັນໜີ້ ຈົນກວ່ານຳເຂົ້າໄຟລ໌ໃໝ່ — ກວດກັບ LOO ກ່ອນທວງ'+(bad?` · ⚠ ຍັງແຍກລູກຄ້າບໍ່ໄດ້ ${fmt(S('unk'))} ກີບ (ຍອດບິນບໍ່ກົງ ຫຼື ລົດດຽວຫຼາຍສາຂາ) — ຍອດລວມສາຂານັບແລ້ວ`:'')+(Object.keys(chk).length?` · ⚠ ບິນທີ່ຕັດຍອດແລ້ວ ${fmt(done.filter(x=>x.chk).reduce((a,x)=>a+x.amt,0))} ກີບ ໄຟລ໌ໃໝ່ບໍ່ກົງ ຕ້ອງກວດ — ປິດການແຈ້ງສາຂານັ້ນໄວ້ກ່ອນ`:'')+' · ຕັດຍອດຢູ່ນີ້ ບໍ່ປ່ຽນ LOO ແລະ ໜ້າອື່ນ'+(odd.n||odd.amt?` · ⚠ ປະເພດຊຳລະບໍ່ຮູ້ຈັກ ${fmt(odd.amt)} ກີບ ບໍ່ໄດ້ນັບເປັນໜີ້`:'')+(dup.n?` · ⚠ ເລກບິນຊ້ຳ ${fmt(dup.n)} ບິນ ${fmt(dup.amt)} ກີບ — ກວດວ່ານັບຊ້ຳ`:'');
+  const sel=$('#bdtBr'), cur=sel.value; $('#bdtPick').hidden=!rows.length; sel.innerHTML=rows.map(r=>`<option value="${esc(r.key)}">${esc(r.name)}</option>`).join(''); if(rows.some(r=>r.key===cur)) sel.value=cur;
+  const r=rows.find(x=>x.key===sel.value);
+  $('#bdtCust').innerHTML=r?'<tr><th>ລະຫັດລູກຄ້າ</th><th class="r">ຍອດຄ້າງ (ກີບ)</th><th class="r">ບິນ</th><th>ບິນເກົ່າສຸດ</th><th>ບິນລ່າສຸດ</th><th class="r">ຄ້າງມາ</th></tr>'
+    +Object.values(r.C).sort((a,b)=>b.amt-a.amt).map(c=>`<tr><td>${esc(c.cid)}</td><td class="r"><b>${fmt(c.amt)}</b></td><td class="r">${fmt(c.n)}</td><td>${D(c.first)}</td><td>${D(c.last)}</td><td class="r${age(c.first)>30?' miss':''}">${fmt(age(c.first))} ວັນ</td></tr>`).join('')+(r.unk?`<tr><td><span class="tag wait">ແຍກລູກຄ້າບໍ່ໄດ້</span></td><td class="r"><b>${fmt(r.unk)}</b></td><td class="r">–</td><td>–</td><td>–</td><td class="r">–</td></tr>`:''):'';
+  bdMsg=r&&r.amt&&!chk[r.key]?bdtText(r,D,age):''; $('#bdtCopy').disabled=!bdMsg; const wa=bdMsg?'https://api.whatsapp.com/send?text='+encodeURIComponent(waSafe(bdMsg)):''; $('#bdtWa').hidden=!wa||wa.length>8000; $('#bdtHint').textContent=wa.length>8000?'ຂໍ້ຄວາມຍາວ — ໃຊ້ປຸ່ມຄັດລອກ':r&&chk[r.key]?'ມີບິນຕ້ອງກວດ — ກວດກ່ອນຈຶ່ງແຈ້ງສາຂາໄດ້':''; if($('#bdtWa').hidden) $('#bdtWa').removeAttribute('href'); else $('#bdtWa').href=wa; // shortcut: ລິ້ງຍາວເກີນ 8000 = ຄັດລອກເອງ
+  const can=bdCan(); $('#bdtAct').hidden=!can;
+  $('#bdtList').innerHTML=r&&r.L.length?`<tr>${can?'<th>ເກັບແລ້ວ</th>':''}<th>ລະຫັດລູກຄ້າ</th><th>ເລກບິນ</th><th>ວັນທີ</th><th class="r">ຈຳນວນ</th><th class="r">ຍອດຄ້າງ (ກີບ)</th><th class="r">ຄ້າງມາ</th></tr>`+r.L.slice().sort((a,b)=>a.cid.localeCompare(b.cid)||a.d.localeCompare(b.d)).map(x=>`<tr>${can?`<td>${x.bill?`<input type="checkbox" style="width:44px;height:44px" data-bdid="${esc(x.id)}" data-bdamt="${x.amt}"${bdSel.get(x.id)===x.amt?' checked':''} aria-label="ເກັບເງິນແລ້ວ ບິນ ${esc(x.bill)}">`:'–'}</td>`:''}<td>${esc(x.cid)}</td><td>${esc(x.bill||'–')}</td><td>${D(x.d)}</td><td class="r">${fmt(x.q)}</td><td class="r"><b>${fmt(x.amt)}</b></td><td class="r${x.age>30?' miss':''}">${fmt(x.age)} ວັນ</td></tr>`).join(''):'<tr><td class="sub">ບໍ່ມີບິນທີ່ແຍກໄດ້</td></tr>'; bdtBtn();
+  $('#bdtDone').hidden=!done.length; const ok=done.filter(x=>!x.chk), ck=done.filter(x=>x.chk), T=L=>fmt(L.length)+' ບິນ · '+fmt(L.reduce((a,x)=>a+x.amt,0))+' ກີບ'; $('#bdtDoneSum').textContent='ຕັດຍອດແລ້ວ '+T(ok)+(ck.length?' · ຕ້ອງກວດ '+T(ck):'');
+  $('#bdtDoneTbl').innerHTML=done.length?'<tr><th>ສາຂາ</th><th>ລະຫັດລູກຄ້າ</th><th>ເລກບິນ</th><th class="r">ກີບ</th><th>ໝາຍເມື່ອ</th><th></th></tr>'+done.slice().sort((a,b)=>b.at.localeCompare(a.at)).map(x=>`<tr><td>${esc((branchOf(x.key)||{name:x.key}).name)}</td><td>${esc(x.cid)}</td><td>${esc(x.bill)}${x.chk?' <span class="tag high">ຕ້ອງກວດ</span>':''}</td><td class="r">${fmt(x.amt)}</td><td>${esc(fmtStamp(x.at))}${x.by?' · '+esc(who(x.by)):''}</td><td>${can?`<button class="btn sm" type="button" data-bdun="${esc(x.id)}">ຍົກເລີກ</button>`:''}</td></tr>`).join(''):''; }
+$('#bdtBr').addEventListener('change',()=>{ bdSel.clear(); renderBdt(); });
+$('#bdtCopy').onclick=()=>{ if(bdMsg) copyText(bdMsg,'ຄັດລອກຂໍ້ຄວາມແຈ້ງສາຂາແລ້ວ'); };
+$('#bdtList').addEventListener('change',e=>{ const c=e.target.closest('[data-bdid]'); if(!c) return; c.checked?bdSel.set(c.dataset.bdid,+c.dataset.bdamt):bdSel.delete(c.dataset.bdid); bdtBtn(); });
+function bdtBtn(){ let n=0, amt=0; document.querySelectorAll('#bdtList [data-bdid]:checked').forEach(c=>{ n++; amt+=+c.dataset.bdamt; }); $('#bdtMark').disabled=!n; $('#bdtMark').textContent=n?`ຕັດຍອດ: ເກັບເງິນແລ້ວ ${fmt(n)} ບິນ · ${fmt(amt)} ກີບ`:'ເລືອກບິນທີ່ເກັບເງິນແລ້ວ'; }
+$('#bdtMark').onclick=()=>{ if(!bdCan()) return; const L=bdtRows(bizDate).rows.flatMap(r=>r.key===$('#bdtBr').value?r.L:[]).filter(x=>x.bill&&bdSel.get(x.id)===x.amt); bdSel.clear(); if(!L.length){ renderBdt(); return; }
+  bdPaid=Object.assign({},bdPaid); L.forEach(x=>{ bdPaid[x.id]={amt:x.amt,at:stamp(),by:me.id||'',key:x.key}; }); renderFin(); renderBdt(); note('branch','ຕັດຍອດໜີ້ສາຂາ (ເກັບເງິນແລ້ວ) '+L.length+' ບິນ',L.reduce((a,x)=>a+x.amt,0)); };
+$('#bdtDoneTbl').addEventListener('click',e=>{ const b=e.target.closest('[data-bdun]'); if(!b||!bdCan()||!bdPaid||!Object.prototype.hasOwnProperty.call(bdPaid,b.dataset.bdun)) return; const v=bdPaid[b.dataset.bdun]; bdPaid=Object.assign({},bdPaid); delete bdPaid[b.dataset.bdun]; renderFin(); renderBdt(); note('branch','ຍົກເລີກຕັດຍອດໜີ້ສາຂາ ບິນ '+b.dataset.bdun,-v.amt); });
+function renderPlans(e){ if(!e){ renderBv(); renderBdt(); } const P=psData, msg=$('#psMsg'), retry=' <button class="btn sm" type="button" data-psretry>ລອງໃໝ່</button>';
   msg.innerHTML=psErr?`<div class="banner" role="alert"><span>⚠ ${esc(psErr)}${P?' · ສະແດງຂໍ້ມູນທີ່ໂຫຼດໄວ້ກ່ອນໜ້າ':''}</span>${retry}</div>`
     :psLoading&&!psLoaded?'<div class="empty">ກຳລັງໂຫຼດ...</div>'
     :psLoaded&&!P?`<div class="empty"><p style="margin:0 0 10px">ຍັງບໍ່ມີຂໍ້ມູນແຜນສົ່ງ. ສຳນັກງານໃຫຍ່ສົ່ງຈາກແອັບແຜນຈັດສົ່ງ (CRM) → ຕັ້ງຄ່າ → ຂໍ້ມູນ → ສົ່ງຂຶ້ນ Nani</p><a class="btn primary" href="${PS_CRM}" target="_blank" rel="noopener noreferrer">ເປີດແອັບແຜນຈັດສົ່ງ</a></div>`:'';
@@ -5492,7 +5578,9 @@ const canon=o=>Array.isArray(o)?'['+o.map(v=>v===undefined?'null':canon(v)).join
 const DOC_SECTIONS={
   meta:()=>({live:liveMode,bizDate,arId,expId,budgets,budgetBase,closed,settings,loans,fuelTopups,vdues,bills,execs,partners,psettle,hqRates,extCount,creditCT,driveFolder,tankOpen,coInfo,hqLog,hqSet}),
   products:()=>({products,prodFlags}), branches:()=>({branches}), drivers:()=>({drivers}), trips:()=>({trips:TRIPS}), stock:()=>({stock,stockVer:STOCK_VER}), fleet:()=>({fleet,fleetFlags,fuelCards}),
-  board:()=>boardState(), roles:()=>({roles})
+  board:()=>boardState(), roles:()=>({roles}),
+  bdebt:()=>({bdPaid}),
+  bonus:()=>({bnRule}) // ແຍກຈາກ meta: ແທັບລຸ້ນເກົ່າທີ່ບໍ່ຮູ້ຈັກຄ່ານີ້ ຈະບໍ່ລຶບທິ້ງ
 };
 const NONADMIN_WRITE=new Set(['stock','mv','fac','km','fuel','ord']); // ນາຍສາງ/ໂຮງງານ ຂຽນໄດ້ສະເພາະສະຕັອກ ປະຫວັດເຄື່ອນໄຫວ ແລະ ບັນທຶກໂຮງງານ (ກົດຖານຂໍ້ມູນກັນສ່ວນອື່ນ)
 const COLL_SECTIONS={ar:{path:'ar_items',get:()=>ar}, exps:{path:'exp_items',get:()=>exps}, payments:{path:'pay_items',get:()=>payments}, log:{path:'log_items',get:()=>actLog}, brd:{path:'brd_items',get:()=>brDaily}, mv:{path:'mv_items',get:()=>stockMoves}, fac:{path:'fac_items',get:()=>facLog}, km:{path:'km_items',get:()=>kmLog}, ord:{path:'ord_items',get:()=>orders}, dfl:{path:'dfl_items',get:()=>dfiles}, fuel:{path:'fuel_items',get:()=>fuelLog}, prm:{path:'prm_items',get:()=>pRemits}, fdoc:{path:'fdoc_items',get:()=>fdocs}, plan:{path:'plan_days',get:()=>planDays}, sd:{path:'sale_days',get:()=>saleDays}};
@@ -5501,7 +5589,9 @@ var sync={db:null,ready:false,seeding:false,applying:false,writable:true,last:{}
   run(key,fn){ // ຂຽນເທື່ອລະຄັ້ງຕໍ່ເອກະສານ
     this.chain[key]=(this.chain[key]||Promise.resolve()).then(async()=>{
       try{ await fn(); delete this.cRetry[key]; delete this.pending[key]; this.status('ຊິງຄ໌ແລ້ວ','ok'); }
-      catch(e){ if(e&&e.code==='conflict'){ this.pending[key]=1; this.status('ກຳລັງລວມຂໍ້ມູນກັບເຄື່ອງອື່ນ…','warn'); this.cRetry[key]=(this.cRetry[key]||0)+1; if(this.cRetry[key]===4) toast('⚠ ມີຫຼາຍເຄື່ອງບັນທຶກພ້ອມກັນ — ຍັງບັນທຶກບໍ່ສຳເລັດ ລະບົບກຳລັງລອງຊ້ຳ (ຢ່າປິດໜ້າ)'); /* ລໍລອງໃໝ່: ຂໍ້ມູນເຄື່ອງອື່ນຕ້ອງບໍ່ທັບການແກ້ */ setTimeout(()=>this.pushAll(),2000+Math.random()*3000); return; } // ຊົນກັນຫຼາຍເທື່ອ: ລອງໃໝ່ (ການແກ້ຍັງຢູ່ໃນເຄື່ອງ)
+      catch(e){ if(key==='app/bdebt'&&e&&(e.code==='invalid_argument'||(e.code==='conflict'&&(this.cRetry[key]||0)>=2))){ // ບັນທຶກຕັດຍອດບໍ່ໄດ້: ຖອນການແກ້ໃນເຄື່ອງ ບໍ່ຢຸດການບັນທຶກສ່ວນອື່ນ
+          delete this.pending[key]; delete this.cRetry[key]; delete this.skipped[key]; const a=this.applied[key]; bdPaid=a&&a.d?vBdPaid(a.d.bdPaid):null; this.last.bdebt=canon({bdPaid}); applyRemote(()=>{}); toast('⚠ ຕັດຍອດບໍ່ໄດ້ບັນທຶກ — ບໍ່ມີສິດ ຫຼື ມີຄົນບັນທຶກພ້ອມກັນ ກວດແລ້ວລອງໃໝ່'); this.db.doc(key).get().then(sn=>onDocSnap('bdebt',sn)).catch(()=>{}); return; }
+        if(e&&e.code==='conflict'){ this.pending[key]=1; this.status('ກຳລັງລວມຂໍ້ມູນກັບເຄື່ອງອື່ນ…','warn'); this.cRetry[key]=(this.cRetry[key]||0)+1; if(this.cRetry[key]===4) toast('⚠ ມີຫຼາຍເຄື່ອງບັນທຶກພ້ອມກັນ — ຍັງບັນທຶກບໍ່ສຳເລັດ ລະບົບກຳລັງລອງຊ້ຳ (ຢ່າປິດໜ້າ)'); /* ລໍລອງໃໝ່: ຂໍ້ມູນເຄື່ອງອື່ນຕ້ອງບໍ່ທັບການແກ້ */ setTimeout(()=>this.pushAll(),2000+Math.random()*3000); return; } // ຊົນກັນຫຼາຍເທື່ອ: ລອງໃໝ່ (ການແກ້ຍັງຢູ່ໃນເຄື່ອງ)
         if(e&&e.code==='invalid_argument'){ if(isAdminUser){this.writable=false; this.pending={};} this.status(isAdminUser?'ອ່ານຢ່າງດຽວ':'ບາງສ່ວນບໍ່ມີສິດຂຽນ','warn');} else this.status('ຊິງຄ໌ບໍ່ສຳເລັດ','warn'); throw e; }
     }).catch(()=>{});
   },
@@ -5517,12 +5607,13 @@ var sync={db:null,ready:false,seeding:false,applying:false,writable:true,last:{}
     if(!this.db||!this.ready||this.applying||!this.writable) return;
     Object.entries(DOC_SECTIONS).forEach(([name,get])=>{
       if(window.LGX.scoped?!window.LGX.canPush(name):(!isAdminUser&&!NONADMIN_WRITE.has(name))) return;
+      if((name==='bonus'&&!bnRule)||(name==='bdebt'&&!bdPaid)) return; // ຄ່າວ່າງ ຫ້າມທັບຂອງແທ້
       if(!firstSeen.has('d:'+name)) return;
       const data=get(), s=canon(data); if(s===this.last[name]) return;
       this.last[name]=s; clearTimeout(this.timers[name]);
       this.timers[name]=setTimeout(()=>{delete this.timers[name]; const key='app/'+name; this.inflight[key]=(this.inflight[key]||0)+1;
         this.run(key,async()=>{
-          try{ delete this.pending[key]; const sent=JSON.parse(JSON.stringify(get())); this.last[name]=canon(sent); // ສົ່ງສະພາບລ່າສຸດ (ບໍ່ແມ່ນຕອນຈັດຄິວ)
+          try{ delete this.pending[key]; if((name==='bonus'&&!bnRule)||(name==='bdebt'&&!bdPaid)) return; const sent=JSON.parse(JSON.stringify(get())); this.last[name]=canon(sent); // ສົ່ງສະພາບລ່າສຸດ (ບໍ່ແມ່ນຕອນຈັດຄິວ)
             const r=await this.db.doc(key).set(sent,this.wopt(key)); this.afterWrite(key,sent,r,()=>get(),nl=>{ this.last[name]=canon(r.data); applyRemote(()=>{ if(name==='roles'){ roles=Object.assign({},(nl&&nl.roles)||{}); applyRole(); } else if(name==='board') applyBoard(nl); else applyFin(nl); }); }); }
           catch(e){ this.last[name]=null; if(e&&e.code==='conflict') delete this.skipped[key]; throw e; } // ຊົນກັນ: ບໍ່ເອົາຂໍ້ມູນເຄື່ອງອື່ນມາທັບການແກ້ທີ່ຍັງບໍ່ໄດ້ສົ່ງ (ຮອບໜ້າຈະລວມ)
           finally{ if(!--this.inflight[key]) delete this.inflight[key]; if(!this.inflight[key]&&!this.pending[key]&&this.skipped[key]){ delete this.skipped[key]; this.db.doc(key).get().then(sn=>onDocSnap(name,sn)).catch(()=>{}); } } }); },500);
@@ -5606,7 +5697,7 @@ function onCollRemote(name){
     }
     sync.seeding=!meta.exists;
     const err=()=>sync.status('ຊິງຄ໌ບໍ່ສຳເລັດ','warn');
-    const adminOnly=new Set(['d:meta','d:trips','d:drivers','c:ar','c:exps','c:payments','c:log','c:brd','c:sd','c:prm','c:fdoc','c:dfl']), skip=k=>!isAdminUser&&adminOnly.has(k)&&(markFirst(k),true); // ຕາມ rules ຂອງຖານຂໍ້ມູນ
+    const adminOnly=new Set(['d:meta','d:bonus','d:bdebt','d:trips','d:drivers','c:ar','c:exps','c:payments','c:log','c:brd','c:sd','c:prm','c:fdoc','c:dfl']), skip=k=>!isAdminUser&&adminOnly.has(k)&&(markFirst(k),true); // ຕາມ rules ຂອງຖານຂໍ້ມູນ
     Object.keys(DOC_SECTIONS).forEach(n=>{ if(!skip('d:'+n)) db.doc('app/'+n).onSnapshot(onDocRemote(n),err); });
     Object.entries(COLL_SECTIONS).forEach(([n,{path}])=>{ if(!skip('c:'+n)) db.collection(path).onSnapshot(onCollRemote(n),err); });
     setTimeout(goReady,6000); // ສຳຮອງ ຖ້າບາງສ່ວນຕອບຊ້າ
