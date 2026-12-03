@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NCQgoZxKPPkrlGVlP/xoxprpy/N3eDTxZGAiLz1aaWo=' 'sha256-zLWEU7BjJ5uQy6YqitQ0bxylJFvrEEgqQg9x2/AUzxo=' 'sha256-QVZv/glIGEhvjdCraU9oxMIOvd6n5IZ9XSOQtvUL1wQ=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="bbbbbdb60ba5"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NCQgoZxKPPkrlGVlP/xoxprpy/N3eDTxZGAiLz1aaWo=' 'sha256-zLWEU7BjJ5uQy6YqitQ0bxylJFvrEEgqQg9x2/AUzxo=' 'sha256-LSdrVI8RpIEC4lafZvuPA/K5h0yEHouY/rQnZXsJjMA=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="e6b629a41faa"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -1076,6 +1076,7 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
         <input type="date" id="tlDate" aria-label="ວັນທີ">
         <select id="tlTruck" aria-label="ລົດ"></select>
         <select id="tlDest" aria-label="ສາຂາປາຍທາງ"></select>
+        <input id="tlPlate" maxlength="30" placeholder="ທະບຽນລົດສາຂາ (ບໍ່ບັງຄັບ)" aria-label="ທະບຽນລົດສາຂາ" style="width:190px" hidden>
         <select id="tlMode" aria-label="ປະເພດ">
           <option value="out">ເບີກອອກໃຫ້ລົດ — ສົ່ງລູກຄ້າ (1 ຮອບ)</option><option value="back">ຮັບຄືນຈາກລົດ (ເຕັມ + ເປົ່າ)</option>
           
@@ -3373,7 +3374,7 @@ function slipHTML(ref,paper){
   const xd=m=>k!=='damage'&&m.reason==='damage', rcv=['factory_in','truck_back_full','truck_back_empty','in'].includes(k), D=M.filter(xd), dq=D.reduce((a,m)=>a-m.qty,0);
   const rows=M.map((m,i)=>{ const st=stockOf(m.pid)||{}; return `<tr><td class="r">${i+1}</td><td>${xd(m)?'⚠ ເສຍຫາຍ: ':''}${esc(pName(m.pid))}${m.cause?' <small>('+esc(causeLabel(m.cause))+')</small>':''}</td><td>${esc(st.unit||'')}</td><td class="r"><b>${fmt(Math.abs(m.qty))}</b></td><td style="width:22%">${xd(m)?(rcv?'<small>ລວມໃນຈຳນວນຮັບແລ້ວ</small>':'<small>ບໍ່ໄດ້ເບີກ · ຕັດຈາກສາງ</small>'):''}</td></tr>`; }).join('');
   const tot=M.filter(m=>!xd(m)).reduce((a,m)=>a+Math.abs(m.qty),0), names={'ຜູ້ຮັບ (ຄົນຂັບ)':f&&f.driver,'ຜູ້ສົ່ງຄືນ (ຄົນຂັບ)':f&&f.driver,'ຄົນຂັບ':f&&f.driver};
-  const meta=[['ວັນທີ',fmtKey(M[0].date)+(at?' · '+fmtTime(at):'')],M[0].truck?['ລົດ',M[0].truck+(f&&f.type?' ('+f.type+')':'')]:null,f?['ຄົນຂັບ / ຜູ້ຊ່ວຍ',(f.driver||'–')+(f.assistant?' / '+f.assistant:'')]:null,M[0].dest?['ປາຍທາງ / ສາຂາ',M[0].dest]:null,M[0].plate?['ທະບຽນລົດ',M[0].plate]:null,M[0].src?[whoOut(M[0])?'ສົ່ງໄປ':'ມາຈາກ',M[0].src]:null,['ຜູ້ບັນທຶກ',who(M[0].by)]].filter(Boolean);
+  const meta=[['ວັນທີ',fmtKey(M[0].date)+(at?' · '+fmtTime(at):'')],M[0].truck?['ລົດ',M[0].truck+(f&&f.type?' ('+f.type+')':'')]:null,!M[0].truck&&M[0].bid?['ຜູ້ມາເບີກ','ສາຂາມາເອງ']:null,f?['ຄົນຂັບ / ຜູ້ຊ່ວຍ',(f.driver||'–')+(f.assistant?' / '+f.assistant:'')]:null,M[0].dest?['ປາຍທາງ / ສາຂາ',M[0].dest]:null,M[0].plate?['ທະບຽນລົດ',M[0].plate]:null,M[0].src?[whoOut(M[0])?'ສົ່ງໄປ':'ມາຈາກ',M[0].src]:null,['ຜູ້ບັນທຶກ',who(M[0].by)]].filter(Boolean);
   const one=copy=>`<div class="slp${paper==='r80'?' w80':''}">
     <div class="hd">${logo?`<img src="${logo}" alt="">`:''}<div class="co"><b>${CO.lo}</b><small>${CO.en}</small><small>${CO.addr}</small></div></div>
     <div class="ttl"><h2>${esc(K.t)}${copy?`<span class="copy">${copy}</span>`:''}</h2><div class="no">ເລກທີ <b>${no}</b></div></div>
@@ -3791,7 +3792,7 @@ $('#plTrucks').addEventListener('click',e=>{ const b=e.target.closest('button,a'
   else if(d.psdel){ const [ri,si]=d.psdel.split('.'); planEdit(P=>{ P.trucks[ti].rounds[+ri].stops.splice(+si,1); },true); }
   else if(d.pradd!=null) planEdit(P=>{ const R=P.trucks[ti].rounds; R.push({name:PL_ROUNDS[R.length]||'ຮອບ '+(R.length+1),stops:[]}); },true);
   else if(d.prdel) planEdit(P=>{ P.trucks[ti].rounds.splice(+d.prdel,1); },true);
-  else if(d.pload){ const P=planGet(plDate), T=P.trucks[ti], ld=roundLoad(T.rounds[+d.pload]); showPage('stock'); setTimeout(()=>{ $('#tlMode').value='out'; $('#tlMode').dispatchEvent(new Event('change')); if(fleetOf(T.truck)){ $('#tlTruck').value=T.truck; $('#tlTruck').dispatchEvent(new Event('change')); } $('#tlDate').value=plDate;
+  else if(d.pload){ const P=planGet(plDate), T=P.trucks[ti], ld=roundLoad(T.rounds[+d.pload]); showPage('stock'); setTimeout(()=>{ $('#tlMode').value='out'; $('#tlMode').dispatchEvent(new Event('change')); if(fleetOf(T.truck)||$('#tlTruck').value===TL_SELF){ if(fleetOf(T.truck)) $('#tlTruck').value=T.truck; else $('#tlTruck').selectedIndex=0; $('#tlTruck').dispatchEvent(new Event('change')); } /* ບໍ່ໃຫ້ແຜນລົດ ຖືກບັນທຶກເປັນ ສາຂາມາເບີກເອງ */ $('#tlDate').value=plDate;
       Object.entries(ld).forEach(([pid,q])=>{ const i=document.querySelector('#tlGrid [data-tl="'+pid+'"]'); if(i){ i.value=q; i.dispatchEvent(new Event('input',{bubbles:true})); } }); $('#tlNote').value=(T.route||'')+' '+T.rounds[+d.pload].name; toast('ໃສ່ຈຳນວນເບີກໃຫ້ແລ້ວ — ກວດ ແລ້ວກົດ ບັນທຶກ'); },60); } });
 // ກົດສົ່ງ/ຄັດລອກ → ຈື່ວ່າການ໌ດນີ້ສົ່ງແລ້ວ (ຖ້າແກ້ທີຫຼັງ ຈະຂຶ້ນ 🔄)
 document.getElementById('page-plan').addEventListener('click',async e=>{ const a=e.target.closest('[data-plsent],[data-plcopy],[data-plshare]'); if(!a) return; const key=a.dataset.plsent||a.dataset.plcopy||a.dataset.plshare, P=planGet(plDate);
@@ -4443,21 +4444,23 @@ const mvIsFullBack=m=>m.reason==='truck_back_full'||m.reason==='trip_full_back';
 const mvIsEmptyBack=m=>m.reason==='truck_back_empty'||m.reason==='trip_empty_back';
 const mvIsTruckDmg=m=>m.reason==='damage'&&m.onTruck;
 const baseOf=pid=>isEmptyPid(pid)?String(pid).slice(2):pid;
+const TL_SELF='@br'; // ສາຂາເອົາລົດຕົນເອງມາເບີກ/ຄືນ ທີ່ສາງ: ບັນທຶກ truck='' + bid → ຖັງຄ້າງຢູ່ບັນຊີສາຂາ ບໍ່ແມ່ນລົດບໍລິສັດ
 function renderTruckLoad(){
   if(!$('#tlDate').value) $('#tlDate').value=bizDate;
-  const ts=fleet.map(f=>f.truck), tc=$('#tlTruck').value; $('#tlTruck').innerHTML=ts.map(t=>`<option>${esc(t)}</option>`).join(''); if(ts.includes(tc)) $('#tlTruck').value=tc;
+  const ts=fleet.map(f=>f.truck), tc=$('#tlTruck').value; $('#tlTruck').innerHTML=ts.map(t=>`<option>${esc(t)}</option>`).join('')+`<option value="${TL_SELF}">🏪 ສາຂາມາເບີກເອງ (ລົດສາຂາ)</option>`; if(ts.includes(tc)||tc===TL_SELF) $('#tlTruck').value=tc;
   const td=$('#tlDest'), tdc=td.value; td.innerHTML='<option value="">— ບໍ່ລະບຸສາຂາ —</option>'+branches.map(b=>`<option value="${esc(b.id)}">${b.no}. ${esc(b.name)}</option>`).join(''); if(branches.some(b=>b.id===tdc)) td.value=tdc;
   if(!tdc&&chOf($('#tlTruck').value)!=='franchise') td.value='';
-  const truck=$('#tlTruck').value, mode=$('#tlMode').value, date=$('#tlDate').value, f=fleetOf(truck)||{cap:[]};
-  const dayM=stockMoves.filter(m=>m.truck===truck&&m.date===date);
+  const self=$('#tlTruck').value===TL_SELF, sb=self?branchOf(td.value):null, truck=self?'':$('#tlTruck').value, mode=$('#tlMode').value, date=$('#tlDate').value, f=fleetOf(truck)||{cap:[]};
+  $('#tlPlate').hidden=!self;
+  const dayM=stockMoves.filter(m=>m.date===date&&(self?!m.truck&&!!sb&&m.bid===sb.id:m.truck===truck));
   const rounds=new Set(dayM.filter(m=>m.reason==='truck_out').map(m=>m.ref)).size;
   const sumK=(pids)=>{const o=dayM.filter(m=>mvIsOut(m)&&pids.includes(m.pid)).reduce((a,m)=>a-m.qty,0), b=dayM.filter(m=>mvIsFullBack(m)&&pids.includes(m.pid)).reduce((a,m)=>a+m.qty,0), e=dayM.filter(m=>mvIsEmptyBack(m)&&pids.some(p=>m.pid==='E:'+p)).reduce((a,m)=>a+m.qty,0), d=dayM.filter(m=>mvIsTruckDmg(m)&&pids.includes(baseOf(m.pid))).reduce((a,m)=>a-m.qty,0); return {o,b,e,d,owe:o-b-e-d};};
   const T=sumK(tankPids()), G=sumK(glassPids());
-  $('#tlHint').innerHTML=`ລົດ <b>${esc(truck)}</b> (${esc(driverOf(truck))}) · ${fmtKey(date)}: ເບີກແລ້ວ <b>${rounds}</b> ຮອບ · ຖັງ: ເບີກ ${fmt(T.o)} · ຄືນເຕັມ ${fmt(T.b)} · ຄືນເປົ່າ ${fmt(T.e)} · ຄ້າງ <b>${fmt(T.owe)}</b>`+
+  $('#tlHint').innerHTML=`${self?(sb?'ສາຂາ <b>'+esc(sb.name)+'</b> ມາເບີກເອງ':'<b style="color:var(--danger)">ເລືອກສາຂາທີ່ມາເບີກກ່ອນ</b>'):'ລົດ <b>'+esc(truck)+'</b> ('+esc(driverOf(truck))+')'} · ${fmtKey(date)}: ເບີກແລ້ວ <b>${rounds}</b> ຮອບ · ຖັງ: ເບີກ ${fmt(T.o)} · ຄືນເຕັມ ${fmt(T.b)} · ຄືນເປົ່າ ${fmt(T.e)} · ຄ້າງ <b>${fmt(T.owe)}</b>`+
     (G.o||G.e?` · ລັງຂວດແກ້ວ: ເບີກ ${fmt(G.o)} · ຄືນເຕັມ ${fmt(G.b)} · ຄືນເປົ່າ ${fmt(G.e)} · ຄ້າງ <b>${fmt(G.owe)}</b>`:'');
   const isF=mode==='factory_in'||mode==='factory_out', isD=mode==='damage';
   if(!$('#tlCause').options.length) $('#tlCause').innerHTML=DMG_CAUSES.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
-  $('#tlCause').hidden=!isD; $('#tlLoc').hidden=!isD; $('#tlDmgBox').hidden=isD; if(isD) $('#tlDmg').checked=false; $('#tlForm').classList.toggle('withdmg',$('#tlDmg').checked); dmgCauseOpts('#tlDmgCause',mode); $('#tlDest').hidden=isF||(isD&&$('#tlLoc').value==='stock');
+  if(self&&isD) $('#tlLoc').value='stock'; $('#tlCause').hidden=!isD; $('#tlLoc').hidden=!isD||self; $('#tlDmgBox').hidden=isD; if(isD) $('#tlDmg').checked=false; $('#tlForm').classList.toggle('withdmg',$('#tlDmg').checked); dmgCauseOpts('#tlDmgCause',mode); $('#tlDest').hidden=isF||(isD&&$('#tlLoc').value==='stock');
   if(isF){ const fb=factoryBal(), fk=mode==='factory_in'?'load_full':'recv_empty', FL=facLog.filter(x=>x.date===date&&x.truck===truck&&x.kind===fk), agg={}; FL.forEach(x=>Object.entries(x.q).forEach(([p,n])=>agg[p]=(agg[p]||0)+n));
     window.__facAgg=agg; $('#tlHint').innerHTML=(FL.length?`<span class="tag mid">ໂຮງງານບັນທຶກແລ້ວ: ${Object.entries(agg).map(([p,n])=>esc(pName(p))+' '+fmt(n)).join(', ')}</span> <button type="button" class="btn sm" id="tlUseFac">ໃຊ້ຍອດຂອງໂຮງງານ</button><br>`:'<span class="sub">ໂຮງງານຍັງບໍ່ໄດ້ບັນທຶກລົດຄັນນີ້ໃນວັນນີ້</span><br>')+`<b>${mode==='factory_in'?'ຮັບນ້ຳຈາກໂຮງງານ':'ສົ່ງເປົ່າໄປໂຮງງານ'}</b> ດ້ວຍລົດ <b>${esc(truck)}</b> · ${fmtKey(date)} · ຍອດສະສົມທີ່ໂຮງງານ: ຖັງ ${fmt(fb.t)} · ລັງ ${fmt(fb.g)} <small>(ສົ່ງເປົ່າ − ຮັບເຕັມ)</small>`; }
   if(isD){ const mm=date.slice(0,7), dm=stockMoves.filter(m=>m.reason==='damage'&&m.date.slice(0,7)===mm).reduce((a,m)=>a-m.qty,0); $('#tlHint').innerHTML=`<b>ບັນທຶກເສຍຫາຍ</b> · ${$('#tlLoc').value==='truck'?'ຢູ່ໃນລົດ '+esc(truck)+' (ບໍ່ຕັດສາງ ແຕ່ຫຼຸດຍອດຄ້າງຂອງລົດ)':'ໃນສາງ (ຕັດສະຕັອກ)'} · ເສຍຫາຍເດືອນນີ້ລວມ ${fmt(dm)}`; }
@@ -4484,22 +4487,25 @@ function tlCheck(){
     const over=rows.filter(r=>!r.bad&&r.n>((stockOf(r.pid)||{}).qty||0));
     if(over.length) html+=`<div class="banner" style="margin:8px 0">⚠ ເບີກເກີນຍອດໃນສາງ: ${over.map(r=>esc(pName(r.pid))).join(', ')} (ຍັງບັນທຶກໄດ້ ແຕ່ສະຕັອກຈະຕິດລົບ ກະລຸນາກວດນັບ)</div>`;
     let used=0; rows.forEach(r=>{const j=products.findIndex(p=>p.id===r.pid), c=j>=0?f.cap[j]||0:0; if(!r.bad) used+=c?r.n/c:Infinity;});
-    if(rows.length) html+=`<p class="sub" style="margin:6px 0 0">ໃຊ້ຄວາມຈຸລົດ <b style="color:${used>1?'var(--danger)':'inherit'}">${used===Infinity?'∞':Math.round(used*100)+'%'}</b>${used>1?' <span class="tag high">ເກີນຄວາມຈຸ</span>':''}</p>`;
+    if(rows.length&&truck!==TL_SELF) html+=`<p class="sub" style="margin:6px 0 0">ໃຊ້ຄວາມຈຸລົດ <b style="color:${used>1?'var(--danger)':'inherit'}">${used===Infinity?'∞':Math.round(used*100)+'%'}</b>${used>1?' <span class="tag high">ເກີນຄວາມຈຸ</span>':''}</p>`;
   }
   $('#tlAlerts').innerHTML=html;
   const n=rows.filter(r=>!r.bad).reduce((a,r)=>a+r.n+(r.d||0),0), nd=rows.reduce((a,r)=>a+(r.d||0),0);
-  $('#tlSave').disabled=!n||rows.some(r=>r.bad);
+  $('#tlSave').disabled=!n||rows.some(r=>r.bad)||(truck===TL_SELF&&mode!=='damage'&&!branchOf($('#tlDest').value));
   $('#tlSave').textContent=({out:'ບັນທຶກການເບີກອອກ',back:'ບັນທຶກການຮັບຄືນ',factory_in:'ບັນທຶກຮັບຈາກໂຮງງານ',factory_out:'ບັນທຶກສົ່ງເປົ່າໄປໂຮງງານ',damage:'ບັນທຶກເສຍຫາຍ'}[mode])+(n?' · '+fmt(n-nd)+' ຫົວໜ່ວຍ':'')+(nd?' · ເສຍ '+fmt(nd):'');
 }
 $('#tlDmg').addEventListener('change',()=>{ $('#tlForm').classList.toggle('withdmg',$('#tlDmg').checked); tlCheck(); });
 $('#tlGrid').addEventListener('input',tlCheck);
 $('#tlHint').addEventListener('click',e=>{ if(e.target.id!=='tlUseFac') return; const agg=window.__facAgg||{}; document.querySelectorAll('#tlGrid [data-tl]').forEach(i=>{ i.value=agg[i.dataset.tl]||''; }); tlCheck(); });
+$('#tlTruck').addEventListener('change',e=>{ const was=e.target.dataset.was; e.target.dataset.was=e.target.value; if(was===TL_SELF&&e.target.value!==TL_SELF){ $('#tlDest').value=''; $('#tlPlate').value=''; } }); // ອອກຈາກ ສາຂາມາເບີກເອງ: ລ້າງສາຂາ ບໍ່ໃຫ້ຖັງໄປລົງບັນຊີສາຂາຜິດ
 ['#tlDate','#tlTruck','#tlMode','#tlDest','#tlLoc'].forEach(sel=>$(sel).addEventListener('change',()=>{document.activeElement&&document.activeElement.blur&&document.activeElement.blur(); renderTruckLoad();}));
 $('#tlForm').addEventListener('submit',e=>{
-  e.preventDefault(); const rows=tlRows().filter(r=>!r.bad), mode=$('#tlMode').value, truck=$('#tlTruck').value, date=$('#tlDate').value, noteTxt=$('#tlNote').value.trim().slice(0,200);
+  e.preventDefault(); const rows=tlRows().filter(r=>!r.bad), mode=$('#tlMode').value, self=$('#tlTruck').value===TL_SELF, truck=self?'':$('#tlTruck').value, date=$('#tlDate').value, noteTxt=$('#tlNote').value.trim().slice(0,200), plate=self?$('#tlPlate').value.trim().slice(0,30):'';
   if(!rows.length||!vDate(date,null)) return;
-  const isF=mode==='factory_in'||mode==='factory_out', onTruck=mode==='damage'&&$('#tlLoc').value==='truck', cause=$('#tlCause').value;
-  const br=isF||(mode==='damage'&&!onTruck)?null:branchOf($('#tlDest').value), ref=(mode==='out'?'load:':mode==='back'?'ret:':mode+':')+newId(), x={ref,truck,date,note:noteTxt,dest:br?br.name:(isF?'ໂຮງງານ':''),bid:br?br.id:''};
+  if(self&&(mode==='factory_in'||mode==='factory_out')) return;
+  if(self&&mode!=='damage'&&!branchOf($('#tlDest').value)){ toast('ເລືອກສາຂາທີ່ມາເບີກກ່ອນ'); return; }
+  const isF=mode==='factory_in'||mode==='factory_out', onTruck=mode==='damage'&&!self&&$('#tlLoc').value==='truck', cause=$('#tlCause').value;
+  const br=isF||(mode==='damage'&&!onTruck)?null:branchOf($('#tlDest').value), ref=(mode==='out'?'load:':mode==='back'?'ret:':mode+':')+newId(), x={ref,truck,date,note:noteTxt,dest:br?br.name:(isF?'ໂຮງງານ':''),bid:br?br.id:'',...(plate?{plate}:{})};
   const dc=$('#tlDmgCause').value||DMG_DEF[mode]||'other';
   rows.forEach(r=>{ if(r.d&&mode!=='damage') r.dm=true;
     if(!r.n){}
@@ -4510,11 +4516,11 @@ $('#tlForm').addEventListener('submit',e=>{
     else moveStock(r.pid,-r.n,'damage',Object.assign({},x,{cause,onTruck:onTruck||undefined,noStock:onTruck,truck:onTruck?truck:''}));
   });
   rows.filter(r=>r.dm).forEach(r=>moveStock(r.pid,-r.d,'damage',Object.assign({},x,{stg:mode,cause:dc,note:('ພົບເສຍຫາຍຕອນ'+{out:'ເບີກ',back:'ຮັບຄືນ',factory_in:'ຮັບຈາກໂຮງງານ',factory_out:'ສົ່ງເປົ່າ'}[mode]+(noteTxt?' · '+noteTxt:'')).slice(0,200)})));
-  document.querySelectorAll('#tlGrid input').forEach(i=>i.value=''); $('#tlNote').value=''; $('#tlDmg').checked=false; $('#tlForm').classList.remove('withdmg'); delete $('#tlDmgCause').dataset.touched;
+  document.querySelectorAll('#tlGrid input').forEach(i=>i.value=''); $('#tlNote').value=''; $('#tlPlate').value=''; $('#tlDmg').checked=false; $('#tlForm').classList.remove('withdmg'); delete $('#tlDmgCause').dataset.touched;
   document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
-  const rounds=new Set(stockMoves.filter(m=>m.truck===truck&&m.date===date&&m.reason==='truck_out').map(m=>m.ref)).size;
+  const rounds=new Set(stockMoves.filter(m=>m.truck===truck&&(!self||m.bid===x.bid)&&m.date===date&&m.reason==='truck_out').map(m=>m.ref)).size;
   renderFin();
-  const head={out:'ເບີກອອກໃຫ້ລົດ '+truck+' ຮອບທີ '+rounds,back:'ຮັບຄືນຈາກລົດ '+truck,factory_in:'ຮັບນ້ຳຈາກໂຮງງານ (ລົດ '+truck+')',factory_out:'ສົ່ງເປົ່າໄປໂຮງງານ (ລົດ '+truck+')',damage:'ເສຍຫາຍ – '+causeLabel(cause)+(onTruck?' (ຢູ່ລົດ '+truck+')':' (ໃນສາງ)')}[mode];
+  const head={out:self?'ສາຂາມາເບີກເອງ'+(plate?' (ລົດ '+plate+')':'')+' ຮອບທີ '+rounds:'ເບີກອອກໃຫ້ລົດ '+truck+' ຮອບທີ '+rounds,back:self?'ຮັບຄືນຈາກສາຂາ (ມາເອງ)'+(plate?' (ລົດ '+plate+')':''):'ຮັບຄືນຈາກລົດ '+truck,factory_in:'ຮັບນ້ຳຈາກໂຮງງານ (ລົດ '+truck+')',factory_out:'ສົ່ງເປົ່າໄປໂຮງງານ (ລົດ '+truck+')',damage:'ເສຍຫາຍ – '+causeLabel(cause)+(onTruck?' (ຢູ່ລົດ '+truck+')':' (ໃນສາງ)')}[mode];
   const dv=(mode==='damage'?rows.filter(r=>tankPids().includes(baseOf(r.pid))).reduce((a,r)=>a+r.n,0):rows.filter(r=>r.dm&&tankPids().includes(baseOf(r.pid))).reduce((a,r)=>a+r.d,0))*settings.tankPrice, DM=rows.filter(r=>r.dm);
   note('stock',head+(br?' · ສາຂາ '+br.name:'')+' ('+fmtKey(date)+'): '+rows.filter(r=>r.n).map(r=>pName(r.pid)+' '+fmt(r.n)).join(', ')+(DM.length?' · ⚠ ເສຍຫາຍ ('+causeLabel(dc)+'): '+DM.map(r=>pName(r.pid)+' '+fmt(r.d)).join(', '):'')+(dv?' · ມູນຄ່າ '+fmt(dv)+' ກີບ':''),dv?-dv:null);
   if(uiPref('slipAuto',true)) openSlip(ref);
@@ -4646,7 +4652,7 @@ function renderTanks(){
   $('#mvDay').innerHTML=[['ເຕັມເບີກໃຫ້ລົດ',sumR('truck_out',isT)+sumR('trip_out',isT)],['ເຕັມຄືນ',sumR('truck_back_full',isT)+sumR('trip_full_back',isT)],['ເປົ່າຄືນ',sumR('truck_back_empty',()=>true)+sumR('trip_empty_back',()=>true)],['ບັນຈຸ',sumR('fill',isT)],['ຮັບຈາກໂຮງງານ',sumR('factory_in',()=>true)],['ສົ່ງເປົ່າໄປໂຮງງານ',sumR('factory_out',()=>true)],['ເສຍຫາຍ',sumR('damage',()=>true)],['ຮັບເຂົ້າສາງ (ທຸກລາຍການ)',sumR('in',()=>true)],['ເບີກອອກສາງ',sumR('out',()=>true)]]
     .map(([l,v])=>`<div class="kpi"><div class="label">${l}</div><div class="val" style="font-size:18px">${fmt(v)}</div><div class="hint">${fmtKey(day)}</div></div>`).join('');
   $('#mvTbl').innerHTML='<tr><th>ເວລາ</th><th>ລາຍການ</th><th>ປະເພດ</th><th class="r">ຈຳນວນ</th><th>ລົດ / ປາຍທາງ</th><th>ໝາຍເຫດ</th><th>ຜູ້ບັນທຶກ</th><th></th></tr>'+
-    (list.length?list.map((m,i)=>`<tr><td>${fmtTime(m.at)}</td><td>${esc(pName(m.pid))}</td><td><span class="tag">${esc(mvLabel(m.reason))}</span></td><td class="r" style="font-weight:700;color:${m.qty<0?'var(--danger)':'var(--ok)'}">${m.qty>0?'+':''}${fmt(m.qty)}</td><td>${esc([m.truck,m.dest].filter(Boolean).join(' → ')||whoTxt(m))}</td><td>${m.cause?'<span class="tag wait">'+esc(causeLabel(m.cause))+'</span> ':''}${m.onTruck?'<small>(ຢູ່ລົດ)</small> ':''}${esc(m.note)}</td><td>${esc(who(m.by))}</td><td>${m.ref&&SLIP_KIND[m.reason]&&(i===0||list[i-1].ref!==m.ref)?`<button class="btn sm" type="button" data-slip="${esc(m.ref)}" title="ພິມເອກະສານເຊັນຮັບ">🖨 ພິມ</button>`:''}</td></tr>`).join('')
+    (list.length?list.map((m,i)=>`<tr><td>${fmtTime(m.at)}</td><td>${esc(pName(m.pid))}</td><td><span class="tag">${esc(mvLabel(m.reason))}</span></td><td class="r" style="font-weight:700;color:${m.qty<0?'var(--danger)':'var(--ok)'}">${m.qty>0?'+':''}${fmt(m.qty)}</td><td>${esc([m.truck||(m.bid&&m.plate),m.dest].filter(Boolean).join(' → ')||whoTxt(m))}${!m.truck&&m.bid&&(mvIsOut(m)||mvIsFullBack(m)||mvIsEmptyBack(m))?' <span class="tag">ສາຂາມາເອງ</span>':''}</td><td>${m.cause?'<span class="tag wait">'+esc(causeLabel(m.cause))+'</span> ':''}${m.onTruck?'<small>(ຢູ່ລົດ)</small> ':''}${esc(m.note)}</td><td>${esc(who(m.by))}</td><td>${m.ref&&SLIP_KIND[m.reason]&&(i===0||list[i-1].ref!==m.ref)?`<button class="btn sm" type="button" data-slip="${esc(m.ref)}" title="ພິມເອກະສານເຊັນຮັບ">🖨 ພິມ</button>`:''}</td></tr>`).join('')
       :'<tr><td colspan="8" class="sub">ບໍ່ມີການເຄື່ອນໄຫວໃນວັນນີ້</td></tr>');
 }
 $('#mvReason').addEventListener('change',()=>{ const r=$('#mvReason').value, on=r==='in'||r==='out'; $('#mvPlate').closest('label').hidden=$('#mvSrc').closest('label').hidden=!on; $('#mvSrcL').textContent=r==='out'?'ສົ່ງໄປໃສ *':'ມາຈາກໃສ *'; $('#mvSrc').placeholder=r==='out'?'ເຊັ່ນ ສາຂາ, ລູກຄ້າ':'ເຊັ່ນ ໂຮງງານ'; $('#mvDmg').hidden=!on; $('#mvDmgCause').hidden=!on; dmgCauseOpts('#mvDmgCause',r); renderTanks(); });
@@ -4705,7 +4711,7 @@ function brcRows(d0,d1){ const R=[], inR=d=>d>=d0&&d<=d1;
   facLog.filter(x=>inR(x.date)&&(x.bid||tkIsBranch(x.dest))).forEach(x=>{ const b=x.bid?branchOf(x.bid):branches.find(b=>'ສາຂາ '+b.name===String(x.dest).trim());
     R.push({key:'f'+x.id,date:x.date,src:'ໂຮງງານ',x,b,name:b?b.name:String(x.dest).replace(/^ສາຂາ\s*/,''),truck:x.truck,kind:x.kind,q:x.q,cf:x.cf||null}); });
   const G={}; stockMoves.filter(m=>inR(m.date)&&m.bid&&(m.reason==='truck_out'||m.reason==='truck_back_empty')).forEach(m=>{ const k='m'+(m.ref||m.id)+':'+m.reason;
-    const g=G[k]=G[k]||{key:k,date:m.date,src:'ສາງພະຂາວ',ms:[],b:branchOf(m.bid),truck:m.truck,kind:m.reason==='truck_out'?'load_full':'recv_empty',q:{}}; g.ms.push(m); g.q[m.pid]=(g.q[m.pid]||0)+Math.abs(m.qty); });
+    const g=G[k]=G[k]||{key:k,date:m.date,src:'ສາງພະຂາວ',ms:[],b:branchOf(m.bid),truck:m.truck||m.plate||'ສາຂາມາເອງ',kind:m.reason==='truck_out'?'load_full':'recv_empty',q:{}}; g.ms.push(m); g.q[m.pid]=(g.q[m.pid]||0)+Math.abs(m.qty); });
   Object.values(G).forEach(g=>{ g.name=g.b?g.b.name:'?'; const c=g.ms.every(m=>m.cf)?g.ms[0].cf:null; g.cf=c?{q:Object.fromEntries(g.ms.map(m=>[m.pid,m.cf.n])),at:c.at,by:c.by,note:c.note}:null; R.push(g); });
   return R.sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name)||(a.kind===b.kind?0:a.kind==='load_full'?-1:1)); }
 function renderBrRecv(){ if(!$('#brcDate').value) $('#brcDate').value=bizDate; if($('#brcTbl').contains(document.activeElement)) return; const day=$('#brcDate').value, R=brcRows(day,day), can=brcCan();
@@ -5071,7 +5077,7 @@ function tanksOutside(){ // ຕໍ່ ລົດ/ປາຍທາງ: ຖັງ (1
   const by={}, tp=tankPids(), gp=glassPids();
   stockMoves.forEach(m=>{ if(!(mvIsOut(m)||mvIsFullBack(m)||mvIsEmptyBack(m)||mvIsTruckDmg(m))) return;
     const base=baseOf(m.pid), kind=tp.includes(base)?'t':gp.includes(base)?'g':null; if(!kind) return;
-    const k='ລົດ '+(m.truck||'?')+(m.dest?' → '+m.dest:''), o=by[k]=by[k]||{t:{out:0,fullBack:0,emptyBack:0,dmg:0},g:{out:0,fullBack:0,emptyBack:0,dmg:0}}, x=o[kind];
+    const k=!m.truck&&m.bid&&m.dest?'ສາຂາ '+m.dest+' (ມາເບີກເອງ)':'ລົດ '+(m.truck||'?')+(m.dest?' → '+m.dest:''), o=by[k]=by[k]||{t:{out:0,fullBack:0,emptyBack:0,dmg:0},g:{out:0,fullBack:0,emptyBack:0,dmg:0}}, x=o[kind];
     if(mvIsOut(m)) x.out+=-m.qty; else if(mvIsFullBack(m)) x.fullBack+=m.qty; else if(mvIsTruckDmg(m)) x.dmg+=-m.qty; else x.emptyBack+=m.qty; });
   return Object.entries(by).map(([k,o])=>({dest:k,...o.t,owe:o.t.out-o.t.fullBack-o.t.emptyBack-o.t.dmg,g:{...o.g,owe:o.g.out-o.g.fullBack-o.g.emptyBack-o.g.dmg}})).sort((a,b)=>(b.owe+b.g.owe)-(a.owe+a.g.owe));
 }
@@ -5385,8 +5391,12 @@ const BV_PAY=new Set(['ໂອນທະນາຄານ','ເງິນສົດ','
 function bvRows(from,to){ const tp=tankPids(), days=saleDays.filter(x=>x.date>=from&&x.date<=to), asOf=days.reduce((a,x)=>x.date>a?x.date:a,''), S={}, E={}, unk={}; let oddPay=0;
   days.forEach(x=>x.lines.forEach(l=>{ if(!isBrLine(l)||!tp.includes(slProd(l.p))) return; const b=bvMatch(l.b); if(b){ S[b.id]=(S[b.id]||0)+l.q; const py=slNorm(l.pay); if(BV_PAY.has(py)) E[b.id]=(E[b.id]||0)+l.q; else if(!BV_NOPAY.has(py)) oddPay+=l.q; } else unk[l.b]=(unk[l.b]||0)+l.q; }));
   const O={}; let later=0, lost=0; brDaily.forEach(r=>{ if(r.date<from||r.date>to||!(r.orders>0)) return; if(r.date>asOf){ later+=r.orders; return; }
-    if(!branchOf(r.bid)){ lost+=r.orders; return; } const o=O[r.bid]=O[r.bid]||{n:0,days:0,last:''}; o.n+=r.orders; o.days++; if(r.date>o.last) o.last=r.date; });
-  const rows=branches.filter(b=>S[b.id]||O[b.id]).map(b=>{ const o=O[b.id], sold=S[b.id]||0; return {b,sold,paid:E[b.id]||0,ord:o?o.n:null,last:o?o.last:'',days:o?o.days:0,diff:o?o.n-sold:null,st:!o?'none':o.n<sold?'over':'ok'}; });
+    if(!branchOf(r.bid)){ lost+=r.orders; return; } const o=O[r.bid]=O[r.bid]||{n:0,rc:0,open:0,D:new Set(),last:''}; o.n+=r.orders; o.D.add(r.date); if(r.date>o.last) o.last=r.date; });
+  // ນ້ຳຖັງ 18L ທີ່ສາຂາຮັບແທ້ (ມາເບີກເອງ / ລົດບໍລິສັດສົ່ງ / ໂຮງງານສົ່ງກົງ) ນັບເປັນຍອດສັ່ງ: ໃຊ້ຈຳນວນທີ່ແອັດມິນຢືນຢັນ ຖ້າຍັງບໍ່ຢືນຢັນ ໃຊ້ຈຳນວນທີ່ບັນທຶກ
+  // shortcut: ບໍ່ຫັກນ້ຳເຕັມທີ່ສາຂາສົ່ງຄືນ, ຖ້າມີການຄືນເຕັມເລື້ອຍໆ ໃຫ້ຫັກ truck_back_full ທີ່ມີ bid
+  brcRows(from,to).forEach(r=>{ if(!r.b||r.kind!=='load_full') return; const n=Object.entries(r.cf&&r.cf.q?r.cf.q:r.q).reduce((a,[pid,v])=>a+(tp.includes(pid)?+v||0:0),0); if(!n) return; if(r.date>asOf){ later+=n; return; }
+    const o=O[r.b.id]=O[r.b.id]||{n:0,rc:0,open:0,D:new Set(),last:''}; o.n+=n; o.rc+=n; if(!r.cf) o.open++; o.D.add(r.date); if(r.date>o.last) o.last=r.date; });
+  const rows=branches.filter(b=>S[b.id]||O[b.id]).map(b=>{ const o=O[b.id], sold=S[b.id]||0; return {b,sold,paid:E[b.id]||0,ord:o?o.n:null,rc:o?o.rc:0,open:o?o.open:0,last:o?o.last:'',days:o?o.D.size:0,diff:o?o.n-sold:null,st:!o?'none':o.n<sold?'over':'ok'}; });
   const rk={over:0,none:1,ok:2}; rows.sort((x,y)=>rk[x.st]-rk[y.st]||(x.diff||0)-(y.diff||0)||x.b.no-y.b.no);
   return {rows,asOf,later,lost,oddPay,unk,billDays:days.length}; }
 function renderBv(){ const on=hubAllowed()&&['admin','finadmin','director','txmgr'].includes(myRole); $('#bvBox').hidden=!on; $('#bvGo').hidden=myRole==='txmgr'; // ຕຳແໜ່ງອື່ນອ່ານຍອດສັ່ງ/ຍອດຂາຍ ບໍ່ໄດ້
@@ -5404,8 +5414,8 @@ function renderBv(){ const on=hubAllowed()&&['admin','finadmin','director','txmg
   $('#bvTbl').innerHTML=!rows.length&&!U.length?'<tr><td><div class="empty">ຍັງບໍ່ມີບິນຂາຍຂອງສາຂາໃນຮອບນີ້ — ເລືອກຮອບອື່ນ</div></td></tr>'
     :'<tr><th>ສາຂາ</th><th>ສະຖານະ</th><th class="r">ສັ່ງ − ຂາຍ</th><th class="r">ຍອດສັ່ງ</th><th class="r">ຍອດຂາຍ (ບິນ)</th>'+(bn?'<th class="r">ເກັບເງິນແລ້ວ</th><th class="r">ເປົ້າ '+fmt(bn.target)+'</th><th class="r">ໂບນັດ (ຄາດຄະເນ)</th>':'')+'<th>ບັນທຶກສັ່ງ</th></tr>'
     +U.map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td><span class="tag high">ບໍ່ພົບຊື່ສາຂາ</span></td><td class="r">–</td><td class="r">–</td><td class="r">${fmt(v)}</td>${bn?'<td class="r">–</td><td class="r">–</td><td class="r">–</td>':''}<td>–</td></tr>`).join('')
-    +rows.map(r=>`<tr><td><b>${esc(r.b.name)}</b></td><td>${T[r.st]}</td><td class="r${r.st==='over'?' miss':''}">${r.diff==null?'–':fmt(r.diff)}</td><td class="r">${r.ord==null?'–':fmt(r.ord)}</td><td class="r">${fmt(r.sold)}</td>${bn?`<td class="r">${fmt(r.paid)}</td><td class="r">${Math.floor(r.paid/bn.target*100)}%</td><td class="r"><b>${fmt(bnAmt(r.paid,bn))}</b>${r.st==='ok'||!bnAmt(r.paid,bn)?'':'<br><span class="tag wait">ລໍຖ້າກວດ</span>'}</td>`:''}<td>${r.last?r.days+' ວັນ · ຮອດ '+(bn?psD(r.last):fmtKey(r.last)):'–'}</td></tr>`).join('');
-  $('#bvNote').textContent='ນັບຮອດວັນບິນລ່າສຸດ · ສະເພາະຖັງ 18L ບໍ່ນັບຖັງແຖມ · ບໍ່ລວມນ້ຳເຫຼືອຕົ້ນຮອບ ແລະ ນ້ຳທີ່ສາຂາຮັບເອງແຕ່ບໍ່ໄດ້ບັນທຶກ'+(bn?' · ໂບນັດບໍ່ລວມ: ຊຳລະລ່ວງໜ້າ, ສະຖິຕິໃໝ່':bnRule?' · ໂບນັດສະແດງສະເພາະ ເດືອນ 1 – ທ້າຍເດືອນ ນັບແຕ່ '+fmtMonth(bnRule.from):' · ເປົ້າ ແລະ ໂບນັດ: ຍັງບໍ່ໄດ້ຕັ້ງ');
+    +rows.map(r=>`<tr><td><b>${esc(r.b.name)}</b></td><td>${T[r.st]}</td><td class="r${r.st==='over'?' miss':''}">${r.diff==null?'–':fmt(r.diff)}</td><td class="r">${r.ord==null?'–':fmt(r.ord)}${r.rc?`<br><small>ພິມ ${fmt(r.ord-r.rc)} · ຮັບແທ້ ${fmt(r.rc)}</small>`:''}${r.open?`<br><span class="tag wait">ລໍຢືນຢັນ ${fmt(r.open)}</span>`:''}</td><td class="r">${fmt(r.sold)}</td>${bn?`<td class="r">${fmt(r.paid)}</td><td class="r">${Math.floor(r.paid/bn.target*100)}%</td><td class="r"><b>${fmt(bnAmt(r.paid,bn))}</b>${r.st==='ok'||!bnAmt(r.paid,bn)?'':'<br><span class="tag wait">ລໍຖ້າກວດ</span>'}</td>`:''}<td>${r.last?r.days+' ວັນ · ຮອດ '+(bn?psD(r.last):fmtKey(r.last)):'–'}</td></tr>`).join('');
+  $('#bvNote').textContent='ຍອດສັ່ງ = ທີມບັນທຶກ + ນ້ຳທີ່ສາຂາຮັບແທ້ຈາກສາງ/ໂຮງງານ (ຢ່າບັນທຶກຊ້ຳ) · ນັບຮອດວັນບິນລ່າສຸດ · ສະເພາະຖັງ 18L ບໍ່ນັບຖັງແຖມ · ບໍ່ລວມນ້ຳເຫຼືອຕົ້ນຮອບ ແລະ ນ້ຳທີ່ສາຂາຮັບແຕ່ບໍ່ມີໃຜບັນທຶກ'+(bn?' · ໂບນັດບໍ່ລວມ: ຊຳລະລ່ວງໜ້າ, ສະຖິຕິໃໝ່':bnRule?' · ໂບນັດສະແດງສະເພາະ ເດືອນ 1 – ທ້າຍເດືອນ ນັບແຕ່ '+fmtMonth(bnRule.from):' · ເປົ້າ ແລະ ໂບນັດ: ຍັງບໍ່ໄດ້ຕັ້ງ');
   const W=[...(bn?['ໂບນັດເປັນຄ່າຄາດຄະເນ ຍັງບໍ່ແມ່ນຍອດຈ່າຍ — ຍັງບໍ່ໄດ້ຫັກລູກຄ້າອົງກອນ ແລະ ບໍ່ໄດ້ກວດເງື່ອນໄຂ']:[]),...(n('over')||n('none')?['ກວດວ່າບັນທຶກຍອດສັ່ງຄົບ ກ່ອນຕັດສິນສາຂາ']:[]),...(bn&&oddPay?['ປະເພດຊຳລະບໍ່ຮູ້ຈັກ '+fmt(oddPay)+' ຖັງ ບໍ່ໄດ້ນັບໂບນັດ']:[]),...(later?['ຍອດສັ່ງຫຼັງວັນບິນລ່າສຸດ '+fmt(later)+' ຖັງ ຍັງບໍ່ນັບ']:[]),...(lost?['ຍອດສັ່ງຂອງສາຂາທີ່ຖືກລົບ '+fmt(lost)+' ຖັງ ບໍ່ໄດ້ນັບ']:[])];
   $('#bvWarn').hidden=!W.length; $('#bvWarn').innerHTML=W.length?'<ul style="margin:0 0 0 18px;padding:0">'+W.map(x=>'<li>'+x+'</li>').join('')+'</ul>':''; }
 const bnCan=()=>hubAllowed()&&['admin','director'].includes(myRole);
