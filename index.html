@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RsyVj9Ozn0SFW8N7iJ8P4qJOPaXfbS4auTU21oEg9O4=' 'sha256-zLWEU7BjJ5uQy6YqitQ0bxylJFvrEEgqQg9x2/AUzxo=' 'sha256-wXVQKg0dRbYK4Q4sp6EF2TvuLs6Be7l7c3Yiwe63Wk8=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="800f0f131db4"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RsyVj9Ozn0SFW8N7iJ8P4qJOPaXfbS4auTU21oEg9O4=' 'sha256-zLWEU7BjJ5uQy6YqitQ0bxylJFvrEEgqQg9x2/AUzxo=' 'sha256-FLID/HYdtIINhV12H1p9Jgvv6aCFmwSlLDDCrPHn+kw=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="18610f03ba77"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -753,6 +753,11 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
 <div id="page-plans" data-pg hidden>
   <header class="top"><div><h1>ແຜນສົ່ງ ທຽບຍອດຂາຍ</h1><p class="sub" id="psSub" aria-live="polite">ສະຫຼຸບຕົວເລກຈາກແອັບແຜນຈັດສົ່ງ (CRM) · ເບິ່ງຢ່າງດຽວ</p></div>
     <div class="actions"><button class="btn" type="button" id="psRefresh">↻ ໂຫຼດໃໝ່</button><a class="btn" href="../vari-transport-crm/" target="_blank" rel="noopener noreferrer">ເປີດແອັບແຜນຈັດສົ່ງ</a></div></header>
+  <div class="panel" id="bvBox" style="margin-bottom:14px" hidden><h3>🏪 ຍອດສັ່ງ ທຽບ ຍອດຂາຍ ຂອງສາຂາ <small class="sub">ນ້ຳຖັງ 18L</small></h3>
+    <div class="form"><label class="fl"><span>ຮອບ</span><select id="bvPer"></select></label><a class="btn" id="bvGo" href="#branches">ບັນທຶກຍອດສັ່ງ</a></div>
+    <p class="sub" id="bvSum" aria-live="polite" style="margin:0 0 8px"></p>
+    <div class="tbl-wrap"><table class="tbl" id="bvTbl"></table></div>
+    <p class="sub" id="bvNote" style="font-size:12px;margin-top:10px"></p></div>
   <div id="psMsg" aria-live="polite"></div>
   <div class="kpis" id="psKpis"></div>
   <div class="panel" id="psDayBox" style="margin-bottom:14px" hidden><h3>📅 ແຕ່ລະມື້</h3><div class="tbl-wrap"><table class="tbl" id="psDays"></table></div></div>
@@ -1159,7 +1164,7 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
   <div class="panel" style="margin-bottom:14px">
     <h3>ບັນທຶກຍອດປະຈຳວັນ
       <label style="display:flex;gap:6px;align-items:center;font-weight:400;font-size:14px">ວັນທີ <input type="date" id="bdDate" aria-label="ວັນທີ"></label></h3>
-    <p class="sub" style="margin:0 0 8px;font-size:13px">ໃສ່ຍອດສັ່ງນ້ຳ ແລະ ຍອດຂາຍຂອງແຕ່ລະສາຂາໃນວັນທີ່ເລືອກ · ຊ່ອງວ່າງ = ບໍ່ມີຍອດ · ເລືອກວັນທີ່ບັນທຶກແລ້ວ ເພື່ອແກ້ໄຂໄດ້</p>
+    <p class="sub" style="margin:0 0 8px;font-size:13px">ໃສ່ຍອດສັ່ງນ້ຳຖັງ 18L ຂອງແຕ່ລະສາຂາໃນວັນທີ່ເລືອກ (ໜ້າ ແຜນສົ່ງ ທຽບຍອດຂາຍ ເອົາຍອດຂາຍຈາກບິນ ບໍ່ໃຊ້ຊ່ອງຍອດຂາຍນີ້) · ຊ່ອງວ່າງ = ບໍ່ມີຍອດ · ເລືອກວັນທີ່ບັນທຶກແລ້ວ ເພື່ອແກ້ໄຂໄດ້</p>
     <form id="bdForm" novalidate>
       <div class="tbl-wrap"><table class="tbl" id="bdTbl"></table></div>
       <div class="actions" style="margin-top:10px"><button class="btn primary" type="submit" id="bdSave">ບັນທຶກຍອດ</button></div>
@@ -5345,7 +5350,36 @@ async function loadPlans(){ if(psLoading) return; psLoading=true; psErr=''; rend
     if(!r.ok||!j||!j.ok) throw new Error((j&&j.error)||r.status); psData=j.data&&typeof j.data==='object'?j.data:null; psLoaded=true; }
   catch(e){ psErr='ໂຫຼດຂໍ້ມູນແຜນສົ່ງບໍ່ໄດ້ — ກວດອິນເຕີເນັດແລ້ວກົດລອງໃໝ່'; }
   psLoading=false; if(curPage()==='plans') refreshViews(); }
-function renderPlans(){ const P=psData, msg=$('#psMsg'), retry=' <button class="btn sm" type="button" data-psretry>ລອງໃໝ່</button>';
+/* ຍອດສັ່ງ (ທີມງານບັນທຶກ) ທຽບ ຍອດຂາຍ (ບິນ) ຂອງສາຂາ · ບໍ່ມີຍອດສັ່ງ = ຍັງບໍ່ຕັດສິນ */
+// ຈັບຊື່ສາຂາແບບເຂັ້ມ: ຊື່ເຕັມ ຫຼື ສ່ວນໃດສ່ວນໜຶ່ງຂອງ "A - B" (brMatch ເດົາຊື່ຄ້າຍ → ອາດໃສ່ຜິດສາຂາ)
+const bvKey=t=>slNorm(brNorm(t)).replace(/ໍ([່-໋])/g,'$1ໍ').replace(/ໍາ/g,'ຳ');
+function bvMatch(t){ const k=bvKey(String(t||'').trim().replace(/^ສາຂາ\s*/,'')); if(!k) return null; const L=branches.filter(b=>bvKey(b.name)===k), P=L.length?L:branches.filter(b=>b.name.split(/\s*-\s*/).some(x=>bvKey(x)===k)); return P.length===1?P[0]:null; }
+function bvRows(from,to){ const tp=tankPids(), days=saleDays.filter(x=>x.date>=from&&x.date<=to), asOf=days.reduce((a,x)=>x.date>a?x.date:a,''), S={}, unk={};
+  days.forEach(x=>x.lines.forEach(l=>{ if(!isBrLine(l)||!tp.includes(slProd(l.p))) return; const b=bvMatch(l.b); if(b) S[b.id]=(S[b.id]||0)+l.q; else unk[l.b]=(unk[l.b]||0)+l.q; }));
+  const O={}; let later=0, lost=0; brDaily.forEach(r=>{ if(r.date<from||r.date>to||!(r.orders>0)) return; if(r.date>asOf){ later+=r.orders; return; }
+    if(!branchOf(r.bid)){ lost+=r.orders; return; } const o=O[r.bid]=O[r.bid]||{n:0,days:0,last:''}; o.n+=r.orders; o.days++; if(r.date>o.last) o.last=r.date; });
+  const rows=branches.filter(b=>S[b.id]||O[b.id]).map(b=>{ const o=O[b.id], sold=S[b.id]||0; return {b,sold,ord:o?o.n:null,last:o?o.last:'',days:o?o.days:0,diff:o?o.n-sold:null,st:!o?'none':o.n<sold?'over':'ok'}; });
+  const rk={over:0,none:1,ok:2}; rows.sort((x,y)=>rk[x.st]-rk[y.st]||(x.diff||0)-(y.diff||0)||x.b.no-y.b.no);
+  return {rows,asOf,later,lost,unk,billDays:days.length}; }
+function renderBv(){ const on=hubAllowed()&&['admin','finadmin','director','txmgr'].includes(myRole); $('#bvBox').hidden=!on; $('#bvGo').hidden=myRole==='txmgr'; // ຕຳແໜ່ງອື່ນອ່ານຍອດສັ່ງ/ຍອດຂາຍ ບໍ່ໄດ້
+  if(!on){ $('#bvTbl').innerHTML=''; $('#bvSum').textContent=''; $('#bvNote').textContent=''; return; }
+  const ds=[...new Set([bizDate,...saleDays.map(x=>x.date),...brDaily.map(x=>x.date)])].sort().reverse(), M={}, sel=$('#bvPer'), cur=sel.dataset.user?sel.value:'';
+  ds.forEach(d=>{ const p=ptPeriodOf(d); M['c'+p.id]=[p.start,p.end]; }); const cut=Object.keys(M).slice(0,6), mon=[...new Set(ds.map(d=>d.slice(0,7)))].slice(0,6);
+  mon.forEach(m=>{ M['m'+m]=[m+'-01',m+'-31']; });
+  sel.innerHTML='<optgroup label="ຮອບ 21 – 20">'+cut.map(k=>`<option value="${k}">${fmtKey(M[k][0])} – ${fmtKey(M[k][1])}</option>`).join('')+'</optgroup><optgroup label="ເດືອນ 1 – ທ້າຍເດືອນ">'+mon.map(m=>`<option value="m${m}">${fmtMonth(m)}</option>`).join('')+'</optgroup>';
+  const lastSale=saleDays.reduce((a,x)=>x.date>a?x.date:a,''), def='c'+ptPeriodOf(lastSale||bizDate).id;
+  sel.value=[...cut,...mon.map(m=>'m'+m)].includes(cur)?cur:cut.includes(def)?def:cut[0];
+  const {rows,asOf,later,lost,unk,billDays}=bvRows(...M[sel.value]), n=k=>rows.filter(r=>r.st===k).length, U=Object.entries(unk);
+  $('#bvSum').textContent=rows.length?`ບິນຂາຍ ${billDays} ວັນ ຮອດ ${fmtKey(asOf)} · ຂາຍເກີນ ${n('over')} ສາຂາ · ບໍ່ມີຍອດສັ່ງ ${n('none')} ສາຂາ · ບໍ່ເກີນ ${n('ok')} ສາຂາ`:'';
+  const T={over:'<span class="tag high">ຂາຍເກີນ · ຕ້ອງກວດ</span>',none:'<span class="tag wait">ບໍ່ມີຍອດສັ່ງ</span>',ok:'<span class="tag low">ບໍ່ເກີນ</span>'};
+  $('#bvTbl').innerHTML=!rows.length&&!U.length?'<tr><td><div class="empty">ຍັງບໍ່ມີບິນຂາຍຂອງສາຂາໃນຮອບນີ້ — ເລືອກຮອບອື່ນ</div></td></tr>'
+    :'<tr><th>ສາຂາ</th><th>ສະຖານະ</th><th class="r">ສັ່ງ − ຂາຍ</th><th class="r">ຍອດສັ່ງ</th><th class="r">ຍອດຂາຍ (ບິນ)</th><th>ບັນທຶກສັ່ງ</th></tr>'
+    +U.map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td><span class="tag high">ບໍ່ພົບຊື່ສາຂາ</span></td><td class="r">–</td><td class="r">–</td><td class="r">${fmt(v)}</td><td>–</td></tr>`).join('')
+    +rows.map(r=>`<tr><td><b>${esc(r.b.name)}</b></td><td>${T[r.st]}</td><td class="r${r.st==='over'?' miss':''}">${r.diff==null?'–':fmt(r.diff)}</td><td class="r">${r.ord==null?'–':fmt(r.ord)}</td><td class="r">${fmt(r.sold)}</td><td>${r.last?r.days+' ວັນ · ຮອດ '+fmtKey(r.last):'–'}</td></tr>`).join('');
+  $('#bvNote').textContent='ນັບຮອດວັນບິນຂາຍລ່າສຸດເທົ່ານັ້ນ · ຍັງບໍ່ລວມນ້ຳເຫຼືອຕົ້ນຮອບ ແລະ ນ້ຳທີ່ສາຂາຮັບເອງທີ່ບໍ່ໄດ້ບັນທຶກເປັນຍອດສັ່ງ · ກວດວ່າບັນທຶກຍອດສັ່ງຄົບກ່ອນຕັດສິນ · ເປົ້າ ແລະ ໂບນັດ: ຍັງບໍ່ໄດ້ກຳນົດ · ບໍ່ນັບຖັງແຖມຟຣີ · ຍອດສັ່ງຕ້ອງເປັນຖັງ 18L ເທົ່ານັ້ນ'
+    +(later?` · ຍອດສັ່ງຫຼັງວັນບິນລ່າສຸດ ${fmt(later)} ຖັງ ຍັງບໍ່ນັບ`:'')+(lost?` · ⚠ ຍອດສັ່ງຂອງສາຂາທີ່ຖືກລົບ ${fmt(lost)} ຖັງ ບໍ່ໄດ້ນັບ`:''); }
+$('#bvPer').addEventListener('change',e=>{ e.target.dataset.user='1'; renderBv(); });
+function renderPlans(e){ if(!e) renderBv(); const P=psData, msg=$('#psMsg'), retry=' <button class="btn sm" type="button" data-psretry>ລອງໃໝ່</button>';
   msg.innerHTML=psErr?`<div class="banner" role="alert"><span>⚠ ${esc(psErr)}${P?' · ສະແດງຂໍ້ມູນທີ່ໂຫຼດໄວ້ກ່ອນໜ້າ':''}</span>${retry}</div>`
     :psLoading&&!psLoaded?'<div class="empty">ກຳລັງໂຫຼດ...</div>'
     :psLoaded&&!P?`<div class="empty"><p style="margin:0 0 10px">ຍັງບໍ່ມີຂໍ້ມູນແຜນສົ່ງ. ສຳນັກງານໃຫຍ່ສົ່ງຈາກແອັບແຜນຈັດສົ່ງ (CRM) → ຕັ້ງຄ່າ → ຂໍ້ມູນ → ສົ່ງຂຶ້ນ Nani</p><a class="btn primary" href="${PS_CRM}" target="_blank" rel="noopener noreferrer">ເປີດແອັບແຜນຈັດສົ່ງ</a></div>`:'';
