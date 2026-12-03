@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NCQgoZxKPPkrlGVlP/xoxprpy/N3eDTxZGAiLz1aaWo=' 'sha256-zLWEU7BjJ5uQy6YqitQ0bxylJFvrEEgqQg9x2/AUzxo=' 'sha256-LSdrVI8RpIEC4lafZvuPA/K5h0yEHouY/rQnZXsJjMA=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="e6b629a41faa"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NCQgoZxKPPkrlGVlP/xoxprpy/N3eDTxZGAiLz1aaWo=' 'sha256-hFEiMSCa4A71bP6SQVBH0QFyzuIw6a02S2wzUQ2H9lg=' 'sha256-pGZi/uiku/oRmusymSie1sGhV9KEmQQRWOToDu5CPC8=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="8485e0088729"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -2588,7 +2588,11 @@ function ptCalc(P,per){
   return {mode:P.mode,profit,start,end:per.end,days:days.size,inc,gross,ded,adj,net,heldCash,heldDebt:heldD,q18,sent18:slSent(P.truck,d=>d>=start&&d<=per.end).sent,salesAmt:amt,missing:inc.some(x=>!x.fixed&&x.rate==null&&x.q),st}; }
 function ptMarkPaid(st){ const P=ptOf(st.pid); if(!P||st.status!=='confirmed'||!st.snap) return;
   const ex={id:newId(),truck:P.truck,type:'ອື່ນໆ',amt:Math.round(st.snap.gross),date:bizDate,at:stamp(),note:('ຜົນຕອບແທນລົດຮ່ວມ '+(P.owner||P.truck)+' ຮອບ '+fmtKey(st.snap.start)+'–'+fmtKey(st.snap.end)+' · ຈ່າຍສຸດທິ '+fmt(Math.round(st.snap.net))).slice(0,200),by:me.id||'',ptPay:true};
-  if(ex.amt>0){ exps.push(ex); st.expId=ex.id; } // ສ່ວນແບ່ງຕິດລົບ = ພາດເນີຕ້ອງຈ່າຍຄືນ (ບໍ່ລົງເປັນຄ່າໃຊ້ຈ່າຍ) st.status='paid'; st.paidAt=stamp(); st.paidBy=me.id||'';
+  const old=st.expId&&exps.find(x=>x.id===st.expId); // ເຄີຍລົງຄ່າໃຊ້ຈ່າຍແລ້ວ: ໃຊ້ລາຍການເດີມ (ວັນທີເດີມ) ບໍ່ລົງຊ້ຳ
+  if(old&&ex.amt>0) Object.assign(old,{amt:ex.amt,note:ex.note});
+  else if(old){ exps=exps.filter(x=>x!==old); delete st.expId; }
+  else if(ex.amt>0){ exps.push(ex); st.expId=ex.id; } // ສ່ວນແບ່ງຕິດລົບ = ພາດເນີຕ້ອງຈ່າຍຄືນ (ບໍ່ລົງເປັນຄ່າໃຊ້ຈ່າຍ)
+  st.status='paid'; st.paidAt=stamp(); st.paidBy=me.id||'';
   renderFin(); note('fin','ຈ່າຍຜົນຕອບແທນລົດຮ່ວມ '+P.truck+(P.owner?' ('+P.owner+')':'')+' ຮອບ '+fmtKey(st.snap.start)+' – '+fmtKey(st.snap.end),Math.round(st.snap.net)); }
 function ptText(P,C){ if(C.mode==='haul'){ const L=['ໃບສະຫຼຸບຄ່າຂົນສົ່ງລົດຮ່ວມ — '+P.truck+(P.owner?' ('+P.owner+')':''),'ຮອບ '+fmtKey(C.start)+' – '+fmtKey(C.end)+' · '+(C.rounds||[]).length+' ຖ້ຽວ · '+C.days+' ວັນ',''];
     (C.rounds||[]).forEach((r,i)=>L.push((i+1)+'. '+fmtKey(r.date)+' → '+r.dest+' · '+fmt(r.t)+' ຖັງ'+(r.o?' + ອື່ນ '+fmt(r.o):'')+' = '+fmt(r.amt)));
@@ -6088,7 +6092,8 @@ session.then(u=>{
   $('#lgxActR').onclick=loadAct; setTimeout(loadAct,3000);
   $('#lgxImp').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; const m=$('#lgxImpMsg');
     let docs; try{ docs=JSON.parse(await f.text()).docs; if(!docs||!docs['app/meta']) throw 0; }catch(_){ m.textContent='❌ ໄຟລ໌ບໍ່ຖືກຕ້ອງ'; return; }
-    const paths=Object.keys(docs).filter(p=>!p.startsWith('data/users/')&&p!=='app/roles'); // ເກັບສິດພະນັກງານທີ່ຕັ້ງໃນເວັບນີ້ໄວ້ if(!confirm('ແທນທີ່ຂໍ້ມູນທັງໝົດດ້ວຍ '+paths.length+' ລາຍການ ຈາກໄຟລ໌ '+f.name+' ?')) return;
+    const paths=Object.keys(docs).filter(p=>!p.startsWith('data/users/')&&p!=='app/roles'); // ເກັບສິດພະນັກງານທີ່ຕັ້ງໃນເວັບນີ້ໄວ້
+    if(!confirm('ແທນທີ່ຂໍ້ມູນທັງໝົດດ້ວຍ '+paths.length+' ລາຍການ ຈາກໄຟລ໌ '+f.name+' ?')) return;
     sync.writable=false; Object.values(sync.timers).forEach(clearTimeout); // ຢຸດການບັນທຶກອັດຕະໂນມັດ ບໍ່ໃຫ້ທັບຂໍ້ມູນທີ່ນຳເຂົ້າ
     try{ for(let i=0,b=[],sz=0;i<paths.length;i++){ const p=paths[i], n=JSON.stringify(docs[p]).length; b.push({path:p,data:docs[p]}); sz+=n; if(sz>800000||b.length>=100||i===paths.length-1){ const {error}=await sb.from('lgx_docs').upsert(b,{onConflict:'path'}); if(error) throw error; b=[]; sz=0; m.textContent='⏳ '+(i+1)+' / '+paths.length; } }
       const keep=new Set(paths), old=[]; for(let from=0;;from+=1000){ const {data,error}=await sb.from('lgx_docs').select('path').not('path','like','data/users/%').order('path').range(from,from+999); if(error) throw error; data.forEach(r=>{ if(!keep.has(r.path)&&r.path!=='app/roles') old.push(r.path); }); if(data.length<1000) break; }
