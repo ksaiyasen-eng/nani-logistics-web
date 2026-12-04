@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xRANMf6/vihdK9Nz8TlTtuhqNmJIrdTLcpRgmELrRz8=' 'sha256-oPVXkiwTLaQTMZmirg7JgNFgZSHl9U8ozQqhFVJb23o=' 'sha256-ND01+oC2YwOMhmi1NRutWwjnZeAn6/3eZYxit+vyltA=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="03de18589b32"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xRANMf6/vihdK9Nz8TlTtuhqNmJIrdTLcpRgmELrRz8=' 'sha256-oPVXkiwTLaQTMZmirg7JgNFgZSHl9U8ozQqhFVJb23o=' 'sha256-FgpAMlV0Dy/8gLe1DFfOJLoZC38uBwFsnF8oWBZOQ4o=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="9d98be4426a3"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -2031,7 +2031,7 @@ function renderFin(){
   const cur=$('#expTruck').value;
   $('#expTruck').innerHTML=trucks.map(t=>`<option>${esc(t)}</option>`).join(''); if(cur) $('#expTruck').value=cur;
   $('#expTbl').innerHTML='<tr><th>ເວລາບັນທຶກ</th><th>ລົດ</th><th>ປະເພດ</th><th class="r">ຈຳນວນ</th><th></th></tr>'+
-    dayExps().map(e=>`<tr><td><small>${fmtTime(e.at)||'—'}</small></td><td>${esc(e.truck)}</td><td>${esc(e.type)}</td><td class="r">${fmt(e.amt)}</td><td class="r">${e.fuel?'<span class="tag">ບັດນ້ຳມັນ</span>':`<button class="btn sm" data-del="${e.id}" aria-label="ລົບລາຍການ">ລົບ</button>`}</td></tr>`).join('');
+    dayExps().map(e=>`<tr><td><small>${fmtTime(e.at)||'—'}</small></td><td>${esc(e.truck)}</td><td>${esc(e.type)}</td><td class="r">${fmt(e.amt)}</td><td class="r">${e.fuel?'<span class="tag">ບັດນ້ຳມັນ</span>':e.ptPay?'<span class="tag">ລົດຮ່ວມ</span>':`<button class="btn sm" data-del="${e.id}" aria-label="ລົບລາຍການ">ລົບ</button>`}</td></tr>`).join('');
   $('#expDate').textContent='ວັນທີ '+fmtKey(bizDate);
   if(!$('#arDue').value) $('#arDue').value=addDays(bizDate,7);
   renderBudget(); renderCash(); renderProfit(); renderFinPay(); refreshViews(); save();
@@ -3111,7 +3111,7 @@ function renderVexp(){
   $('#veListSum').textContent=list.length+' ລາຍການ · ລວມ '+fmt(list.reduce((a,e)=>a+e.amt,0))+' ກີບ';
   $('#veList').innerHTML='<tr><th>ວັນທີ</th><th>ລົດ</th><th>ປະເພດ</th><th>ລາຍລະອຽດ</th><th class="r">ຈຳນວນເງິນ</th><th></th></tr>'+
     (list.length?list.map(e=>{const dv=veDev(e);return `<tr><td>${fmtKey(e.date)}</td><td><b>${esc(e.truck)}</b></td><td><span class="tag ${veGroup(e.type)==='fuel'?'mid':veGroup(e.type)==='repair'?'wait':''}">${esc(veLabel(e.type))}</span>${dv?` <span class="tag wait" title="ຕ່າງຈາກຄ່າສະເລ່ຍ ${fmt(dv.avg)}">⚠ ${(dv.pct>0?'+':'')+Math.round(dv.pct)}%</span>`:''}</td>
-      <td>${esc(e.note||'')}${e.by?`<br><small>ໂດຍ ${esc(who(e.by))}</small>`:''}</td><td class="r"><b>${fmt(e.amt)}</b></td><td class="r" style="white-space:nowrap">${e.fuel?'<a class="tag" href="#fuel" data-page-link="fuel">ແກ້ທີ່ບັດນ້ຳມັນ</a>':`<button class="btn sm" data-veedit="${e.id}">ແກ້ໄຂ</button> <button class="btn sm" data-vedel="${e.id}">${veDelArmed===e.id?'ກົດອີກຄັ້ງເພື່ອລົບ':'ລົບ'}</button>`}</td></tr>`;}).join('')
+      <td>${esc(e.note||'')}${e.by?`<br><small>ໂດຍ ${esc(who(e.by))}</small>`:''}</td><td class="r"><b>${fmt(e.amt)}</b></td><td class="r" style="white-space:nowrap">${e.fuel?'<a class="tag" href="#fuel" data-page-link="fuel">ແກ້ທີ່ບັດນ້ຳມັນ</a>':e.ptPay?'<a class="tag" href="#partner" data-page-link="partner">ແກ້ທີ່ໜ້າລົດຮ່ວມ</a>':`<button class="btn sm" data-veedit="${e.id}">ແກ້ໄຂ</button> <button class="btn sm" data-vedel="${e.id}">${veDelArmed===e.id?'ກົດອີກຄັ້ງເພື່ອລົບ':'ລົບ'}</button>`}</td></tr>`;}).join('')
      :'<tr><td colspan="6" class="sub">ບໍ່ມີລາຍການ</td></tr>');
   veFormRefresh(); renderVb();
 }
@@ -3161,7 +3161,7 @@ $('#veForm').addEventListener('submit',ev=>{
   const key=JSON.stringify([e.date,e.truck,e.type,e.amt]);
   if(veIsDup(e,veEditId)&&veDupArmed!==key){veDupArmed=key; veCheck(); toast('ມີລາຍການນີ້ແລ້ວ ກົດອີກຄັ້ງເພື່ອບັນທຶກຊ້ຳ'); return;}
   const dv=veDev({...e,id:veEditId||'__new'}), was=veEditId;
-  if(was){const x=exps.find(z=>z.id===was); Object.assign(x,{date:e.date,truck:e.truck,type:e.type,amt:Math.round(e.amt),note:e.note.slice(0,200),at:stamp()});}
+  if(was){const x=exps.find(z=>z.id===was); if(!x||x.ptPay){ veReset(); renderFin(); return toast(x?'ລາຍການນີ້ມາຈາກການຈ່າຍລົດຮ່ວມ — ແກ້ຫຼືຍົກເລີກທີ່ໜ້າລົດຮ່ວມ':'ລາຍການນີ້ຖືກລົບແລ້ວ — ບັນທຶກໃໝ່ຖ້າຍັງຕ້ອງການ'); } Object.assign(x,{date:e.date,truck:e.truck,type:e.type,amt:Math.round(e.amt),note:e.note.slice(0,200),at:stamp()});}
   else exps.push({id:newId(),truck:e.truck,type:e.type,amt:Math.round(e.amt),date:e.date,note:e.note.slice(0,200),at:stamp(),by:me.id||''});
   veReset(); $('#veMonth').value=e.date.slice(0,7); renderFin();
   note('fin',(was?'ແກ້ໄຂ':'ບັນທຶກ')+'ຄ່າໃຊ້ຈ່າຍ '+veLabel(e.type)+' ລົດ '+e.truck+' ວັນທີ '+fmtKey(e.date)+' '+fmt(e.amt)+' ກີບ'+(dv?' (⚠ ຕ່າງຈາກປົກກະຕິ '+Math.round(dv.pct)+'%)':''),e.amt);
@@ -3170,7 +3170,7 @@ $('#veForm').addEventListener('submit',ev=>{
 $('#veCancel').addEventListener('click',veReset);
 $('#veList').addEventListener('click',ev=>{
   const ed=ev.target.closest('[data-veedit]'), dl=ev.target.closest('[data-vedel]');
-  if(ed){const x=exps.find(e=>e.id===+ed.dataset.veedit); if(!x) return; veEditId=x.id; veDupArmed=null; veType=x.type;
+  if(ed){const x=exps.find(e=>e.id===+ed.dataset.veedit); if(!x) return; if(x.ptPay) return toast('ລາຍການນີ້ມາຈາກການຈ່າຍລົດຮ່ວມ — ແກ້ຫຼືຍົກເລີກທີ່ໜ້າລົດຮ່ວມ'); veEditId=x.id; veDupArmed=null; veType=x.type;
     $('#veFormTitle').textContent='ແກ້ໄຂລາຍການ'; $('#veCancel').hidden=false; $('#veDate').value=x.date; veFormRefresh(); $('#veVeh').value=x.truck; $('#veAmt').value=fmt(x.amt); $('#veNote').value=x.note||''; veCheck();
     $('#veForm').scrollIntoView({block:'start'}); $('#veAmt').focus(); return;}
   if(dl){const id=+dl.dataset.vedel, x=exps.find(e=>e.id===id); if(!x) return; if(x&&x.ptPay){ toast('ລາຍການນີ້ມາຈາກການຈ່າຍລົດຮ່ວມ — ກົດ "ຍົກເລີກການຈ່າຍ" ໃນໜ້າລົດຮ່ວມ (ພາດເນີ)'); return; } 
