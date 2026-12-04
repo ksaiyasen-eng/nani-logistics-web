@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NCQgoZxKPPkrlGVlP/xoxprpy/N3eDTxZGAiLz1aaWo=' 'sha256-hFEiMSCa4A71bP6SQVBH0QFyzuIw6a02S2wzUQ2H9lg=' 'sha256-pGZi/uiku/oRmusymSie1sGhV9KEmQQRWOToDu5CPC8=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="8485e0088729"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NCQgoZxKPPkrlGVlP/xoxprpy/N3eDTxZGAiLz1aaWo=' 'sha256-lZLpyKEa0b9XCeQxOtE3jMsaiZ/7D6mOkipvmbXf4cY=' 'sha256-kmas/cVMWr+MjY6kGSoB7wIhBvNMxNMv0T0Rv9BDnUw=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="b38f376fd3a7"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -830,7 +830,7 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
 
 <div id="page-docs" data-pg hidden>
   <header class="top"><div><h1>ເອກະສານການເງິນ</h1><p class="sub">ອອກອິນວອຍ (ໃບເກັບເງິນ) · ໃບສັ່ງຈ່າຍ · ໃບຂໍສັ່ງຊື້ — ມີເລກທີອັດຕະໂນມັດ ຂັ້ນຕອນອະນຸມັດ ແລະ ພິມພ້ອມຊ່ອງເຊັນ</p></div>
-    <div class="actions"><select id="fdMonth" aria-label="ເດືອນ"></select><select id="fdStatus" aria-label="ສະຖານະ"></select><button class="btn" id="fdNotify" type="button" data-go="pay">📤 ແຈ້ງຜູ້ບໍລິຫານ</button><button class="btn primary" id="fdNewBtn" type="button">+ ສ້າງໃໝ່</button>
+    <div class="actions"><select id="fdMonth" aria-label="ເດືອນ"></select><input type="date" id="fdDay" aria-label="ວັນທີຂອງເອກະສານ"><button class="btn" type="button" id="fdToday">ມື້ນີ້</button><button class="btn" type="button" id="fdDayX" hidden>ທຸກວັນ</button><select id="fdStatus" aria-label="ສະຖານະ"></select><button class="btn" id="fdNotify" type="button" data-go="pay">📤 ແຈ້ງຜູ້ບໍລິຫານ</button><button class="btn primary" id="fdNewBtn" type="button">+ ສ້າງໃໝ່</button>
       <details class="opts"><summary>⚙ ຂໍ້ມູນບໍລິສັດ</summary><div class="optbox">
         <label style="flex-direction:column;align-items:stretch;gap:2px">ເບີໂທ<input data-co="phone" maxlength="60"></label>
         <label style="flex-direction:column;align-items:stretch;gap:2px">ເລກປະຈຳຕົວຜູ້ເສຍອາກອນ<input data-co="taxId" maxlength="40"></label>
@@ -853,6 +853,7 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
   </div>
   <div class="panel" id="fdQueueBox" style="margin-bottom:14px"><h3>ລໍຖ້າຜູ້ບໍລິຫານອະນຸມັດ <small class="sub" id="fdQSub"></small> <span class="actions"><button class="btn sm primary" type="button" id="fdQSign">✍ ເຊັນອະນຸມັດທີ່ເລືອກ</button></span></h3>
     <div class="tbl-wrap"><table class="tbl" id="fdQueue"></table></div></div>
+  <details class="panel" id="fdDaysBox" style="margin-bottom:14px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">📅 ສະຫຼຸບແຕ່ລະວັນ</summary><div class="tbl-wrap"><table class="tbl" id="fdDays"></table></div></details>
   <div class="panel"><h3>ລາຍການເອກະສານ <small class="sub" id="fdListSub"></small> <span class="actions"><button class="btn sm" type="button" id="fdExportX">⬇ Excel</button><button class="btn sm" type="button" id="fdExport">⬇ CSV</button></span></h3><div class="tbl-wrap"><table class="tbl" id="fdList"></table></div></div>
 </div>
 
@@ -2013,7 +2014,7 @@ function finTop(){ applyFinSecs(); const arTotal=ar.reduce((s,r)=>s+outstanding(
     .map(([l,v,h,k,c])=>`<button type="button" class="kpi ${c}" data-fingo="${k}" style="text-align:left;cursor:pointer;font:inherit;color:inherit"><div class="label">${l}</div><div class="val">${v}</div><div class="hint">${esc(h)} ›</div></button>`).join('');
   const A=[...od.slice(0,4).map(r=>({t:'ເກີນກຳນົດຈ່າຍ '+(-dDiff(r.due))+' ວັນ: '+r.title+(r.amt?' · '+fmt(r.amt):''),k:'pay'})),...ar.filter(r=>lateDays(r)>0&&outstanding(r)>0).slice(0,3).map(r=>({t:'ລູກໜີ້ເກີນກຳນົດ '+lateDays(r)+' ວັນ: '+r.cust+' · '+fmt(outstanding(r)),k:'ar'})),...overT.map(t=>({t:'ເກີນງົບ '+t+': '+fmt(budgetUsed(t)-budgets[t]),k:'bud'})),...(Q.length?[{t:Q.length+' ເອກະສານ ລໍຖ້າເຊັນອະນຸມັດ',k:'docs'}]:[])];
   $('#finAlerts').innerHTML=A.length?`<div class="banner" style="display:block"><b>⚠ ຕ້ອງດຳເນີນການ (${A.length})</b><ul style="margin:4px 0 0 18px;padding:0">${A.slice(0,7).map(a=>`<li><a href="#" data-fingo="${a.k}">${esc(a.t)}</a></li>`).join('')}</ul></div>`:''; }
-$('#page-fin').addEventListener('click',e=>{ const g=e.target.closest('[data-fingo]'); if(!g) return; e.preventDefault(); if(g.dataset.fingo==='docs') showPage('docs'); else applyFinSecs.show(g.dataset.fingo); });
+$('#page-fin').addEventListener('click',e=>{ const g=e.target.closest('[data-fingo]'); if(!g) return; e.preventDefault(); if(g.dataset.fingo==='docs'){ $('#fdDay').value=''; showPage('docs'); } else applyFinSecs.show(g.dataset.fingo); });
 function renderBudget(){
   const totB=EXP_TYPES.reduce((s,t)=>s+budgets[t],0), totA=EXP_TYPES.reduce((s,t)=>s+budgetUsed(t),0);
   $('#budSum').textContent=fmtMonth(bizDate.slice(0,7))+' · ໃຊ້ໄປ '+fmt(totA)+' / '+fmt(totB)+' ('+(totB?Math.round(totA/totB*100):0)+'%)';
@@ -3549,7 +3550,7 @@ function fdSave(go){ if(!isAdminUser||!fdForm) return; [['fdDate','date'],['fdDu
   let d=fdEdit?fdocs.find(x=>x.id===fdEdit):null;
   if(d){ if(d.status!=='draft') return; Object.assign(d,fdForm,{id:d.id,no:d.no,status:'draft'}); }
   else { d=Object.assign({},fdForm,{id:newId(),no:fdNextNo(fdForm.type,fdForm.date),status:'draft',by:me.id||'',at:stamp(),hist:[{s:'draft',at:stamp(),by:me.id||''}],arId:0,expId:0}); fdocs.push(d); }
-  $('#fdFormBox').hidden=true; fdForm=null; renderFin(); note('fin',(fdEdit?'ແກ້ໄຂ ':'ສ້າງ ')+FD[d.type].n+' '+d.no+' · '+d.party,Math.round(fdTot(d).total));
+  $('#fdFormBox').hidden=true; fdForm=null; if($('#fdDay').value&&$('#fdDay').value!==d.date) $('#fdDay').value=''; if($('#fdMonth').value&&$('#fdMonth').value!==d.date.slice(0,7)) $('#fdMonth').value=''; if(fdType!==d.type){ fdType=d.type; uiSave('fdType',fdType); } /* ໃບທີ່ຫາກໍບັນທຶກ ຕ້ອງເຫັນໃນລາຍການ */ renderFin(); renderDocs(); note('fin',(fdEdit?'ແກ້ໄຂ ':'ສ້າງ ')+FD[d.type].n+' '+d.no+' · '+d.party,Math.round(fdTot(d).total));
   if(go) fdSet(d,d.type==='inv'?'issued':'approved'); else openSlip('fdoc:'+d.id); }
 $('#fdSaveDraft').onclick=()=>fdSave(false); $('#fdSaveGo').onclick=()=>fdSave(true);
 function fdSet(d,st){ if(!isAdminUser) return; if(st==='approved'&&d.type==='adv'&&!['admin','director'].includes(myRole)){ toast('ໃບເບີກເງິນລ່ວງໜ້າ ອະນຸມັດໄດ້ສະເພາະຜູ້ອຳນວຍການ — ບັນທຶກເປັນຮ່າງແລ້ວ'); renderFin(); return; } const T=fdTot(d), amt=Math.round(T.total);
@@ -3563,19 +3564,26 @@ function fdSet(d,st){ if(!isAdminUser) return; if(st==='approved'&&d.type==='adv
   note('fin',FD[d.type].n+' '+d.no+' → '+FD_ST[st][0]+' · '+d.party,st==='paid'?amt:null);
   if(st==='issued'||st==='approved') openSlip('fdoc:'+d.id); }
 function fdStatusOf(d){ if(d.type==='inv'&&d.status==='issued'){ const r=ar.find(x=>x.id===d.arId); if(r&&outstanding(r)<=0) return 'paid'; } return d.status; }
+// ໃບທີ່ປິດແລ້ວ: inv/pv ຊຳລະ, po ຮັບຂອງ, adv ເຄຼຍ · ໃຊ້ວັນ ຫຼື ເດືອນ ທີ່ເລືອກ (ວັນ ມາກ່ອນ)
+const fdDone=d=>['paid','received','cleared'].includes(fdStatusOf(d))&&!(d.type==='adv'&&d.status==='paid');
+const fdInDate=d=>{ const day=$('#fdDay').value, m=$('#fdMonth').value; return day?d.date===day:!m||d.date.slice(0,7)===m; };
 function renderDocs(){
   const tb=$('#fdTypes'); tb.innerHTML='<span class="lab">ປະເພດ:</span>'+Object.entries(FD).map(([k,F])=>`<button class="chip" type="button" data-fdt="${k}" aria-pressed="${k===fdType}">${k===fdType?'✓ ':''}${F.n} <span>${fdocs.filter(d=>d.type===k&&d.status!=='cancelled').length}</span></button>`).join('');
   const ms=[...new Set(fdocs.map(d=>d.date.slice(0,7)).concat([bizDate.slice(0,7)]))].sort().reverse(), mm=$('#fdMonth'), cm=mm.value; mm.innerHTML='<option value="">ທຸກເດືອນ</option>'+ms.map(m=>`<option value="${m}">${fmtMonth(m)}</option>`).join(''); mm.value=cm===''||ms.includes(cm)?cm:ms[0];
   const ss=$('#fdStatus'), cs=ss.value; ss.innerHTML='<option value="">ທຸກສະຖານະ</option>'+[...FD[fdType].flow,'cancelled'].map(k=>`<option value="${k}">${FD_ST[k][0]}</option>`).join(''); ss.value=[...FD[fdType].flow,'cancelled'].includes(cs)?cs:'';
-  const L=fdocs.filter(d=>d.type===fdType&&(!mm.value||d.date.slice(0,7)===mm.value)&&(!ss.value||fdStatusOf(d)===ss.value)).sort((a,b)=>b.date.localeCompare(a.date)||b.no.localeCompare(a.no));
-  const A=fdocs.filter(d=>d.type===fdType&&d.status!=='cancelled'&&(!mm.value||d.date.slice(0,7)===mm.value)), sum=f=>Math.round(A.filter(f).reduce((a,d)=>a+fdTot(d).total,0)), cnt=f=>A.filter(f).length;
+  $('#fdDayX').hidden=!$('#fdDay').value;
+  const L=fdocs.filter(d=>d.type===fdType&&fdInDate(d)&&(!ss.value||fdStatusOf(d)===ss.value)).sort((a,b)=>b.date.localeCompare(a.date)||b.no.localeCompare(a.no));
+  const A=fdocs.filter(d=>d.type===fdType&&d.status!=='cancelled'&&fdInDate(d)), sum=f=>Math.round(A.filter(f).reduce((a,d)=>a+fdTot(d).total,0)), cnt=f=>A.filter(f).length;
   const K=fdType==='inv'?[['ອອກແລ້ວທັງໝົດ',sum(d=>d.status!=='draft'),cnt(d=>d.status!=='draft')+' ໃບ',''],['ລໍຖ້າຊຳລະ',sum(d=>fdStatusOf(d)==='issued'),cnt(d=>fdStatusOf(d)==='issued')+' ໃບ',''],['ເກີນກຳນົດ',sum(d=>fdStatusOf(d)==='issued'&&d.due&&d.due<bizDate),cnt(d=>fdStatusOf(d)==='issued'&&d.due&&d.due<bizDate)+' ໃບ',cnt(d=>fdStatusOf(d)==='issued'&&d.due&&d.due<bizDate)?'neg':'pos'],['ຮັບເງິນແລ້ວ',sum(d=>fdStatusOf(d)==='paid'),cnt(d=>fdStatusOf(d)==='paid')+' ໃບ','pos']]
     :fdType==='adv'?[['ລໍຖ້າອະນຸມັດ / ລໍຖ້າຈ່າຍ',sum(d=>d.status==='draft'||d.status==='approved'),cnt(d=>d.status==='draft')+' ລໍຖ້າອະນຸມັດ · '+cnt(d=>d.status==='approved')+' ລໍຖ້າຈ່າຍ',cnt(d=>d.status==='draft')?'neg':''],['ຈ່າຍແລ້ວ · ລໍຖ້າເຄຼຍ',sum(d=>d.status==='paid'),cnt(d=>d.status==='paid')+' ໃບ (ເງິນຢູ່ນຳພະນັກງານ)',''],['ເກີນກຳນົດເຄຼຍ',sum(advLate),cnt(advLate)+' ໃບ',cnt(advLate)?'neg':'pos'],['ເຄຼຍແລ້ວ',sum(d=>d.status==='cleared'),cnt(d=>d.status==='cleared')+' ໃບ','pos']]
     :fdType==='pv'?[['ລໍຖ້າອະນຸມັດ',sum(d=>d.status==='draft'),cnt(d=>d.status==='draft')+' ໃບ',cnt(d=>d.status==='draft')?'neg':''],['ອະນຸມັດ · ລໍຖ້າຈ່າຍ',sum(d=>d.status==='approved'),cnt(d=>d.status==='approved')+' ໃບ',''],['ຈ່າຍແລ້ວ',sum(d=>d.status==='paid'),cnt(d=>d.status==='paid')+' ໃບ','pos']]
     :[['ລໍຖ້າອະນຸມັດ',sum(d=>d.status==='draft'),cnt(d=>d.status==='draft')+' ໃບ',cnt(d=>d.status==='draft')?'neg':''],['ອະນຸມັດ / ສັ່ງແລ້ວ',sum(d=>d.status==='approved'||d.status==='ordered'),cnt(d=>d.status==='approved'||d.status==='ordered')+' ໃບ',''],['ຮັບຂອງແລ້ວ',sum(d=>d.status==='received'),cnt(d=>d.status==='received')+' ໃບ','pos']];
   $('#fdKpis').innerHTML=K.map(([l,v,h,c])=>`<div class="kpi ${c}"><div class="label">${l}</div><div class="val">${fmt(v)}</div><div class="hint">${h}</div></div>`).join('');
   const nPend=fdocs.filter(d=>fdApprType(d.type)&&d.status==='draft').length, bd=$('#fdBadge'); bd.textContent=nPend; bd.hidden=!nPend;
-  $('#fdListSub').textContent=L.length+' ໃບ'; const b=(k,id,l,cls)=>`<button class="btn sm${cls?' '+cls:''}" type="button" data-fda="${k}" data-fid="${id}">${fdArm===k+id?'ກົດອີກຄັ້ງ':l}</button>`;
+  { const G={}; fdocs.forEach(d=>{ if(d.type!==fdType||d.status==='cancelled'||(mm.value&&d.date.slice(0,7)!==mm.value)) return; const g=G[d.date]=G[d.date]||{n:0,amt:0,done:0,open:0,k:0,dr:0}, t=Math.round(fdTot(d).total); g.n++; g.amt+=t; if(d.status==='draft'){ g.dr+=t; return; } if(fdDone(d)){ g.done+=t; return; }
+      const r=d.type==='inv'&&ar.find(x=>x.id===d.arId), left=r?Math.min(t,Math.max(0,Math.round(outstanding(r)))):t; g.open+=left; g.done+=t-left; g.k++; });
+    const DL=Object.keys(G).sort().reverse(); $('#fdDays').innerHTML=DL.length?'<tr><th>ວັນທີ</th><th class="r">ໃບ</th><th class="r">ຍອດລວມ</th><th class="r">ຮ່າງ</th><th class="r">ສຳເລັດແລ້ວ</th><th class="r">ຍັງຄ້າງ</th><th></th></tr>'+DL.map(k=>{ const g=G[k]; return `<tr${$('#fdDay').value===k?' style="background:var(--chip)"':''}><td>${fmtKey(k)}</td><td class="r">${fmt(g.n)}</td><td class="r"><b>${fmt(g.amt)}</b></td><td class="r">${g.dr?fmt(g.dr):'–'}</td><td class="r">${fmt(g.done)}</td><td class="r">${g.open?fmt(g.open)+' <small>('+fmt(g.k)+' ໃບ)</small>':'–'}</td><td><button class="btn sm" type="button" data-fdday="${esc(k)}">ເບິ່ງ</button></td></tr>`; }).join(''):'<tr><td class="sub">ບໍ່ມີເອກະສານ</td></tr>'; }
+  $('#fdListSub').textContent=($('#fdDay').value?fmtKey($('#fdDay').value)+' · ':'')+L.length+' ໃບ'; const b=(k,id,l,cls)=>`<button class="btn sm${cls?' '+cls:''}" type="button" data-fda="${k}" data-fid="${id}">${fdArm===k+id?'ກົດອີກຄັ້ງ':l}</button>`;
   $('#fdList').innerHTML='<tr><th>ເລກທີ</th><th>ວັນທີ</th><th>'+esc(FD[fdType].party)+'</th><th class="r">ຈຳນວນເງິນ</th><th>ສະຖານະ</th><th></th></tr>'+(L.length?L.map(d=>{ const st=fdStatusOf(d), late=d.type==='inv'&&st==='issued'&&d.due&&d.due<bizDate;
     const ns=Object.keys(d.sigs||{}).length, acts=[st!=='cancelled'?`<button class="btn sm" type="button" data-sign="fdoc:${d.id}">✍ ເຊັນ${ns?' ('+ns+'/'+FD[d.type].sig.length+')':''}</button>`:'',`<button class="btn sm" type="button" data-slip="fdoc:${d.id}">🖨 ພິມ</button>`, st==='draft'?`<button class="btn sm" type="button" data-fda="edit" data-fid="${d.id}">ແກ້ໄຂ</button>`:'',
       st==='draft'&&d.type==='inv'?b('issued',d.id,'ອອກອິນວອຍ','primary'):'', st==='draft'&&d.type!=='inv'&&(d.type!=='adv'||['admin','director'].includes(myRole))?b('approved',d.id,'ອະນຸມັດ','primary'):'',
@@ -3584,12 +3592,18 @@ function renderDocs(){
       d.type==='po'&&(st==='received'||st==='ordered')&&!fdocs.some(x=>x.fromPo===d.no&&x.status!=='cancelled')?`<button class="btn sm" type="button" data-fda="topv" data-fid="${d.id}">→ ໃບສັ່ງຈ່າຍ</button>`:'',
       `<button class="btn sm" type="button" data-fda="dup" data-fid="${d.id}">ສຳເນົາ</button>`, st!=='cancelled'&&!(st==='paid'&&(d.type==='pv'||d.type==='inv'||d.type==='adv'))&&!(d.type==='adv'&&st==='cleared')&&(myRole==='admin'||(st!=='paid'&&st!=='received'))?b('cancelled',d.id,'ຍົກເລີກ'):''].filter(Boolean).join(' ');
     return `<tr${st==='cancelled'?' style="opacity:.55"':''}><td><b>${esc(d.no)}</b>${d.fromPo?'<br><small>ຈາກ '+esc(d.fromPo)+'</small>':''}</td><td>${fmtKey(d.date)}${d.type==='inv'&&d.due?`<br><small${late?' style="color:var(--danger)"':''}>ຄົບ ${fmtKey(d.due)}</small>`:''}${d.type==='adv'&&(d.status==='approved'||d.status==='paid'||d.status==='cleared')?`<br><small${advLate(d)?' style="color:var(--danger);font-weight:700"':''}>${d.status==='cleared'?'ເຄຼຍແລ້ວ '+fmtKey((d.clr&&d.clr.at||'').slice(0,10)||d.date):'ເຄຼຍກ່ອນ '+fmtKey(advClearDue(d))+(advLate(d)?' ⚠ ເກີນ':'')}</small>`:''}</td><td>${esc(d.party)}<br><small>${esc(d.lines.map(l=>l.d).filter(Boolean).join(', ').slice(0,60))}</small></td><td class="r"><b>${fmt(Math.round(fdTot(d).total))}</b></td><td><span class="tag ${late?'high':FD_ST[st][1]}">${late?'ເກີນກຳນົດ':FD_ST[st][0]}</span></td><td style="white-space:normal">${acts}</td></tr>`; }).join('')
-    :`<tr><td colspan="6" class="sub">ຍັງບໍ່ມີ${esc(FD[fdType].n)} — ກົດ "+ ສ້າງໃໝ່"</td></tr>`);
+    :`<tr><td colspan="6" class="sub">${$('#fdDay').value?'ບໍ່ມີ'+esc(FD[fdType].n)+'ໃນວັນ '+fmtKey($('#fdDay').value)+' — ກົດ "ທຸກວັນ" ເພື່ອເບິ່ງທັງໝົດ':'ຍັງບໍ່ມີ'+esc(FD[fdType].n)+' — ກົດ "+ ສ້າງໃໝ່"'}</td></tr>`);
   if(!document.querySelector('#page-docs .optbox input:focus')) document.querySelectorAll('[data-co]').forEach(i=>{ i.value=coInfo[i.dataset.co]||''; });
 }
 function renderDocsQ(){ try{ renderQueue(); }catch(e){} }
-$('#fdTypes').addEventListener('click',e=>{ const b=e.target.closest('[data-fdt]'); if(!b) return; fdType=b.dataset.fdt; uiSave('fdType',fdType); $('#fdStatus').value=''; renderDocs(); });
-['#fdMonth','#fdStatus'].forEach(x=>$(x).addEventListener('change',renderDocs));
+$('#fdTypes').addEventListener('click',e=>{ const b=e.target.closest('[data-fdt]'); if(!b) return; fdType=b.dataset.fdt; uiSave('fdType',fdType); $('#fdStatus').value=''; if(fdForm&&fdForm.type!==fdType) toast('ຟອມ '+FD[fdForm.type].n+' ຍັງເປີດຢູ່ — ບັນທຶກ ຫຼື ປິດ ກ່ອນ'); renderDocs(); });
+$('#fdStatus').addEventListener('change',renderDocs);
+function fdSetDay(k){ const m=$('#fdMonth'); $('#fdDay').value=k; if(k&&m.value&&m.value!==k.slice(0,7)) m.value=[...m.options].some(x=>x.value===k.slice(0,7))?k.slice(0,7):''; renderDocs(); }
+$('#fdDay').addEventListener('change',e=>fdSetDay(e.target.value));
+$('#fdMonth').addEventListener('change',()=>{ $('#fdDay').value=''; renderDocs(); });
+$('#fdToday').onclick=()=>fdSetDay(bizDate);
+$('#fdDayX').onclick=()=>fdSetDay('');
+$('#fdDays').addEventListener('click',e=>{ const b=e.target.closest('[data-fdday]'); if(!b) return; fdSetDay(b.dataset.fdday); $('#fdList').scrollIntoView({block:'nearest'}); });
 $('#fdNewBtn').onclick=()=>{ if(!isAdminUser) return; fdOpenForm(fdBlank(fdType)); };
 $('#page-docs').addEventListener('change',e=>{ const i=e.target.closest('[data-co]'); if(!i||!isAdminUser) return; coInfo[i.dataset.co]=i.value.trim(); renderFin(); note('setting','ແກ້ຂໍ້ມູນບໍລິສັດ ('+i.dataset.co+')'); });
 function fdListClick(e){ const b=e.target.closest('[data-fda]'); if(!b||!isAdminUser) return; const k=b.dataset.fda, d=fdocs.find(x=>x.id===+b.dataset.fid); if(!d) return;
@@ -3679,8 +3693,8 @@ function renderQueue(){ const Q=fdocs.filter(d=>fdApprType(d.type)&&d.status==='
 $('#fdQueue').addEventListener('change',e=>{ if(e.target.id==='fdQAll'){ document.querySelectorAll('[data-fdq]').forEach(c=>{ c.checked=e.target.checked; if(c.checked) fdQSel.add(+c.dataset.fdq); else fdQSel.delete(+c.dataset.fdq); }); } else { const c=e.target.closest('[data-fdq]'); if(!c) return; if(c.checked) fdQSel.add(+c.dataset.fdq); else fdQSel.delete(+c.dataset.fdq); } $('#fdQSign').disabled=!fdQSel.size; });
 $('#fdQSign').onclick=()=>{ if(!isAdminUser||!fdQSel.size) return; const t={kind:'batch',ids:[...fdQSel]}; openSign(t); fdQSel=new Set(); };
 // Export: ໄຟລ໌ CSV ຂອງເອກະສານຕາມຕົວກອງປັດຈຸບັນ (ເປີດໃນ Excel ໄດ້)
-async function fdExport(xl){ const mm=$('#fdMonth').value, ss=$('#fdStatus').value;
-  const L=fdocs.filter(d=>d.type===fdType&&(!mm||d.date.slice(0,7)===mm)&&(!ss||fdStatusOf(d)===ss)).sort((a,b)=>a.date.localeCompare(b.date)||a.no.localeCompare(b.no));
+async function fdExport(xl){ const mm=$('#fdDay').value||$('#fdMonth').value, ss=$('#fdStatus').value;
+  const L=fdocs.filter(d=>d.type===fdType&&fdInDate(d)&&(!ss||fdStatusOf(d)===ss)).sort((a,b)=>a.date.localeCompare(b.date)||a.no.localeCompare(b.no));
   if(!L.length){ toast('ບໍ່ມີເອກະສານໃຫ້ Export'); return; }
   const ids=[...new Set(L.flatMap(d=>[d.by,d.clr&&d.clr.by,...Object.values(d.sigs||{}).map(g=>g.by)]).filter(i=>i&&!(i in names)))]; if(ids.length&&userApi){ try{ const ps=await userApi.profiles(ids); ids.forEach(i=>{ names[i]=(ps&&ps[i]&&ps[i].name)||''; }); }catch(_){} } // ຊື່ຕ້ອງພ້ອມກ່ອນຂຽນລົງໄຟລ໌
   const rows=[['ເລກທີ','ປະເພດ','ວັນທີ','ຄົບກຳນົດ',FD[fdType].party,'ທີ່ຢູ່/ຂໍ້ມູນ','ອ້າງອີງ','ລາຍການ','ລວມ','ສ່ວນຫຼຸດ','VAT','ລວມທັງໝົດ','ສະຖານະ','ວິທີຈ່າຍ','ປະເພດຄ່າໃຊ້ຈ່າຍ','ລົດ','ຜູ້ເຊັນ','ຜູ້ສ້າງ','ໝາຍເຫດ']];
@@ -5223,7 +5237,7 @@ function renderHub(){ const box=$('#hubBody'); if(!hubAllowed()){ box.innerHTML=
   box.innerHTML=(K.length?`<div class="kpis">${K.map(([l,v,u,k,c,fd])=>`<button type="button" class="kpi ${c}" data-go="${k}"${fd?` data-hubfd="${fd}"`:''}><div class="label">${l}</div><div class="val">${v}</div><div class="hint">${u} ›</div></button>`).join('')}</div>`:'')
     +`<div class="panel" style="margin-bottom:14px"><h3>ຕ້ອງເຮັດກ່ອນ${H.first.length>5?` <small class="sub">5 ຈາກ ${H.first.length}</small>`:''}</h3>${H.first.length?H.first.slice(0,5).map(x=>row(x.go,x.fd,x.title,x.desc,dueChip(x.due))).join(''):'<div class="empty">ບໍ່ມີວຽກເກີນກຳນົດ ຫຼື ຄົບກຳນົດມື້ນີ້<br><button type="button" class="btn" data-go="tasks" style="margin-top:8px">ເປີດງານມື້ນີ້</button></div>'}</div>`
     +`<div class="panels">${panel('ເອກະສານການເງິນທີ່ຍັງບໍ່ຈົບ',H.types.map(x=>row('docs',x.k,FD[x.k].n,fmt(x.amt)+' ກີບ',`<b>${x.n} ໃບ</b>`)).join(''))}${panel('ວຽກຄ້າງຕາມປະເພດ',cats.map(x=>row('tasks','',x.label,'',`<b>${x.o} ລາຍການ</b>`)).join(''))}${panel('ວັນສຳຄັນ',days.map(x=>row(x.go,'',x.label,x.who.join(', '),fmtKey(x.due))).join(''))}</div>`; }
-$('#hubBody').addEventListener('click',e=>{ const b=e.target.closest('[data-hubfd]'); if(!b) return; fdType=b.dataset.hubfd; $('#fdStatus').value=''; $('#fdMonth').value=''; });
+$('#hubBody').addEventListener('click',e=>{ const b=e.target.closest('[data-hubfd]'); if(!b) return; fdType=b.dataset.hubfd; $('#fdStatus').value=''; $('#fdMonth').value=''; $('#fdDay').value=''; });
 
 /* ===== ຈັດການສິດ (ແອັດມິນ) ===== */
 function renderRoles(){
@@ -6011,7 +6025,7 @@ const TG_ROLES=new Set(['txadmin','finadmin','director']); // ບອທ Telegram
 // ຜູ້ຈັດການຂົນສົ່ງ: ໜ້າການເງິນທັງໝົດ ເບິ່ງຢ່າງດຽວ (ເລືອກເດືອນ/ຮອບ/ລົດ/ແທັບ ໄດ້)
 // shortcut: ກັນສະເພາະໜ້າຈໍ — ເງິນກູ້/ລົດຮ່ວມ/ຕັດຍອດ ຢູ່ໃນ app/meta ທີ່ຕຳແໜ່ງນີ້ຂຽນໄດ້; ຖ້າຕ້ອງກັນເຂັ້ມ ໃຫ້ແຍກອອກຈາກ meta
 const VIEW_ONLY_PAGES=['overview','fin','hq','docs','files','pay','pnl','sales','loans','partner','branches','reports','close'];
-const VIEW_OK='[data-sb],#page-reports button,#fpRange,#profView,#hqPer,#fdMonth,#fdStatus,#dfFilter,#dfSearch,#pyRange,#plMonth,#plFr,#plBill,#plHq,#cpView,#slMonth,#slDay,#lnPick,#lnSchedPick,#ptPick,#ptPer,#bdDate,#bmMonth,#repType,[data-go],[data-fingo],[data-slip],[data-fdt],[data-cpp],[data-bdday],#btnExport,#plCopy,#cpCopy,#slHqCopy,#slHqXlsx,#pyCopy,#pyRegen,#pyShare,#fdExport,#fdExportX,#bmCopy,[data-ptact="copy"],[data-hqa="copy"],[data-hqa="xlsx"],#btnDaily2'; // ນຳທາງ/ແທັບ/ພິມ/ຄັດລອກ/ສົ່ງອອກ (ບໍ່ຂຽນຂໍ້ມູນ)
+const VIEW_OK='[data-sb],#page-reports button,#fpRange,#profView,#hqPer,#fdMonth,#fdDay,#fdToday,#fdDayX,[data-fdday],#fdStatus,#dfFilter,#dfSearch,#pyRange,#plMonth,#plFr,#plBill,#plHq,#cpView,#slMonth,#slDay,#lnPick,#lnSchedPick,#ptPick,#ptPer,#bdDate,#bmMonth,#repType,[data-go],[data-fingo],[data-slip],[data-fdt],[data-cpp],[data-bdday],#btnExport,#plCopy,#cpCopy,#slHqCopy,#slHqXlsx,#pyCopy,#pyRegen,#pyShare,#fdExport,#fdExportX,#bmCopy,[data-ptact="copy"],[data-hqa="copy"],[data-hqa="xlsx"],#btnDaily2'; // ນຳທາງ/ແທັບ/ພິມ/ຄັດລອກ/ສົ່ງອອກ (ບໍ່ຂຽນຂໍ້ມູນ)
 function viewOnlyPages(){ VIEW_ONLY_PAGES.forEach(k=>{ const pg=document.getElementById('page-'+k); if(!pg) return;
   const lock=()=>pg.querySelectorAll('input,select,textarea,button').forEach(el=>{ if(!el.matches(VIEW_OK)&&!el.disabled) el.disabled=true; });
   lock(); new MutationObserver(lock).observe(pg,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']}); }); } // render ເປີດປຸ່ມຄືນ → ລັອກຊ້ຳ
