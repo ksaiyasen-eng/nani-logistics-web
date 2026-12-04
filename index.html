@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xRANMf6/vihdK9Nz8TlTtuhqNmJIrdTLcpRgmELrRz8=' 'sha256-oPVXkiwTLaQTMZmirg7JgNFgZSHl9U8ozQqhFVJb23o=' 'sha256-sOvF+SonAiPYIzfNY8dZstQqOeHYoLKQZfNWDSLVtsE=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="ca4aa96c328a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xRANMf6/vihdK9Nz8TlTtuhqNmJIrdTLcpRgmELrRz8=' 'sha256-oPVXkiwTLaQTMZmirg7JgNFgZSHl9U8ozQqhFVJb23o=' 'sha256-qTmyiwFd6I073vm7rEHIVn/txTqoe/Rci1/SOk3lx50=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="0c040cc74155"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -2120,7 +2120,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest(ARM_ATTRS.map(a=
   setTimeout(()=>{ if(armEl===b) armEl=null; disarm(b); },4000); },true);
 $('#expTbl').addEventListener('click',e=>{
   const b=e.target.closest('[data-del]'); if(!b) return;
-  const ex=exps.find(x=>x.id===+b.dataset.del); exps=exps.filter(x=>x.id!==+b.dataset.del); renderFin(); note('fin','ລົບຄ່າໃຊ້ຈ່າຍ '+(ex?ex.type+' ລົດ '+ex.truck+' '+fmt(ex.amt)+' ກີບ':''),ex?-ex.amt:null);
+  const ex=exps.find(x=>x.id===+b.dataset.del); if(ex&&ex.ptPay){ toast('ລາຍການນີ້ມາຈາກການຈ່າຍລົດຮ່ວມ — ກົດ "ຍົກເລີກການຈ່າຍ" ໃນໜ້າລົດຮ່ວມ (ພາດເນີ)'); return; } exps=exps.filter(x=>x.id!==+b.dataset.del); renderFin(); note('fin','ລົບຄ່າໃຊ້ຈ່າຍ '+(ex?ex.type+' ລົດ '+ex.truck+' '+fmt(ex.amt)+' ກີບ':''),ex?-ex.amt:null);
 });
 $('#budList').addEventListener('change',e=>{
   const i=e.target.closest('[data-bud]'); if(!i) return;
@@ -2605,14 +2605,28 @@ function ptCalc(P,per){
   return {mode:P.mode,profit,start,end:per.end,days:days.size,inc,gross,ded,adj,net,heldCash,heldDebt:heldD,q18,sent18:slSent(P.truck,d=>d>=start&&d<=per.end).sent,salesAmt:amt,missing:inc.some(x=>!x.fixed&&x.rate==null&&x.q),st}; }
 // ເລກລາຍຈ່າຍຄົງທີ່ຕໍ່ຮອບ (ນ້ອຍກວ່າ newId ສະເໝີ): ຫຼາຍເຄື່ອງ ຫຼື ກົດຈ່າຍຄືນ ກໍບໍ່ລົງຊ້ຳ
 const ptExpId=id=>[...id].reduce((h,c)=>(h*31+c.codePointAt(0))%2e14,7)+1e6;
+const ptExpRow=(st,P,date,by)=>({id:st.expId||ptExpId(st.id),truck:P.truck,type:'ອື່ນໆ',amt:Math.round(st.snap.gross),date,at:stamp(),note:('ຜົນຕອບແທນລົດຮ່ວມ '+(P.owner||P.truck)+' ຮອບ '+fmtKey(st.snap.start)+'–'+fmtKey(st.snap.end)+' · ຈ່າຍສຸດທິ '+fmt(Math.round(st.snap.net))).slice(0,200),by:by||me.id||'',ptPay:true});
 function ptMarkPaid(st){ const P=ptOf(st.pid); if(!P||st.status!=='confirmed'||!st.snap) return;
-  const ex={id:st.expId||ptExpId(st.id),truck:P.truck,type:'ອື່ນໆ',amt:Math.round(st.snap.gross),date:bizDate,at:stamp(),note:('ຜົນຕອບແທນລົດຮ່ວມ '+(P.owner||P.truck)+' ຮອບ '+fmtKey(st.snap.start)+'–'+fmtKey(st.snap.end)+' · ຈ່າຍສຸດທິ '+fmt(Math.round(st.snap.net))).slice(0,200),by:me.id||'',ptPay:true};
+  const ex=ptExpRow(st,P,bizDate);
   const old=exps.find(x=>x.id===ex.id); // ເຄີຍລົງຄ່າໃຊ້ຈ່າຍແລ້ວ: ໃຊ້ລາຍການເດີມ (ວັນທີເດີມ) ບໍ່ລົງຊ້ຳ
   if(old&&ex.amt>0){ Object.assign(old,{amt:ex.amt,note:ex.note,at:ex.at}); st.expId=old.id; }
   else if(old){ exps=exps.filter(x=>x!==old); delete st.expId; }
   else if(ex.amt>0){ exps.push(ex); st.expId=ex.id; } // ສ່ວນແບ່ງຕິດລົບ = ພາດເນີຕ້ອງຈ່າຍຄືນ (ບໍ່ລົງເປັນຄ່າໃຊ້ຈ່າຍ)
   st.status='paid'; st.paidAt=stamp(); st.paidBy=me.id||'';
   renderFin(); note('fin','ຈ່າຍຜົນຕອບແທນລົດຮ່ວມ '+P.truck+(P.owner?' ('+P.owner+')':'')+' ຮອບ '+fmtKey(st.snap.start)+' – '+fmtKey(st.snap.end),Math.round(st.snap.net)); }
+// ຮອບຈ່າຍແລ້ວ = ມີລາຍຈ່າຍ 1 ລາຍການ · ຮອບຍັງບໍ່ຈ່າຍ = ບໍ່ມີ: ສ້ອມຫຼັງຮັບຂໍ້ມູນຈາກເຄື່ອງອື່ນ (ຍົກເລີກ ແລະ ຈ່າຍ ພ້ອມກັນ ຫຼື ເນັດຊ້າ) · ເລກລາຍຈ່າຍຄົງທີ່ ທຸກເຄື່ອງຈຶ່ງສ້ອມອັນດຽວກັນ
+function ptFixExp(){ let n=0;
+  psettle.forEach(st=>{ const id=st.expId||ptExpId(st.id), i=exps.findIndex(x=>x.id===id);
+    if(st.status==='paid'&&st.snap&&Math.round(st.snap.gross)>0){ const P=ptOf(st.pid); if(i<0&&P){ const t=new Date(st.paidAt), day=isNaN(t)?bizDate:new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10); exps.push(ptExpRow(st,P,day,st.paidBy)); n++; } }
+    else if(i>=0&&exps[i].ptPay){ exps.splice(i,1); n++; } });
+  return n; }
+const ptCanFix=()=>sync.ready&&firstSeen.has('d:meta')&&firstSeen.has('c:exps')&&sync.writable&&isAdminUser&&!['txadmin','txmgr'].includes(window.LGX&&window.LGX.scoped); // ທີມຂົນສົ່ງ ບໍ່ສ້ອມ (ໜ້າລົດຮ່ວມ ບໍ່ແມ່ນວຽກຂອງເຂົາ) · ເຈົ້າຂອງ ການເງິນ ຜູ້ອຳນວຍການ ສ້ອມ
+// ລໍ 3 ວິ ຫຼັງຂໍ້ມູນເຄື່ອງອື່ນມາຄັ້ງສຸດທ້າຍ: ລາຍຈ່າຍ ກັບ ສະຖານະຮອບ ມາບໍ່ພ້ອມກັນ ຢ່າລຶບ/ສ້າງ ໃນຊ່ວງນັ້ນ
+// shortcut: ຂໍ້ມູນມາຕໍ່ເນື່ອງບໍ່ຢຸດ ການສ້ອມຈະເລື່ອນໄປ (ເປີດແອັບຄັ້ງຕໍ່ໄປ goReady ສ້ອມໃຫ້), ຖ້າເກີດຈິງ ໃຫ້ໃສ່ເວລາລໍສູງສຸດ
+let ptFixT=null;
+function ptFixLater(){ clearTimeout(ptFixT); ptFixT=setTimeout(()=>{ ptFixT=null; if(!ptCanFix()) return;
+  if(sync.timers.meta||sync.inflight['app/meta']||sync.pending['app/meta']||[sync.inflight,sync.pending].some(o=>Object.keys(o).some(k=>k.startsWith('exp_items/')))) return ptFixLater(); // ເຄື່ອງນີ້ຍັງສົ່ງບໍ່ແລ້ວ
+  if(ptFixExp()){ renderFin(); sync.pushAll(); } },3000); }
 function ptText(P,C){ if(C.mode==='haul'){ const L=['ໃບສະຫຼຸບຄ່າຂົນສົ່ງລົດຮ່ວມ — '+P.truck+(P.owner?' ('+P.owner+')':''),'ຮອບ '+fmtKey(C.start)+' – '+fmtKey(C.end)+' · '+(C.rounds||[]).length+' ຖ້ຽວ · '+C.days+' ວັນ',''];
     (C.rounds||[]).forEach((r,i)=>L.push((i+1)+'. '+fmtKey(r.date)+' → '+r.dest+' · '+fmt(r.t)+' ຖັງ'+(r.o?' + ອື່ນ '+fmt(r.o):'')+' = '+fmt(r.amt)));
     L.push('',...C.inc.map(x=>x.label+': '+fmt(x.q)+' × '+(x.rate==null?'?':fmt(x.rate))+' = '+fmt(x.amt)),...C.adj.map(x=>x.label+': '+(x.amt<0?'−':'+')+fmt(Math.abs(x.amt))),'','ຍອດຈ່າຍສຸດທິ: '+fmt(Math.round(C.net))+' ກີບ','ກຳນົດຈ່າຍ: '+fmtKey(addDays(C.end,P.payDays))); return L.join('\n'); }
@@ -3139,7 +3153,7 @@ $('#veList').addEventListener('click',ev=>{
   if(ed){const x=exps.find(e=>e.id===+ed.dataset.veedit); if(!x) return; veEditId=x.id; veDupArmed=null; veType=x.type;
     $('#veFormTitle').textContent='ແກ້ໄຂລາຍການ'; $('#veCancel').hidden=false; $('#veDate').value=x.date; veFormRefresh(); $('#veVeh').value=x.truck; $('#veAmt').value=fmt(x.amt); $('#veNote').value=x.note||''; veCheck();
     $('#veForm').scrollIntoView({block:'start'}); $('#veAmt').focus(); return;}
-  if(dl){const id=+dl.dataset.vedel, x=exps.find(e=>e.id===id); if(!x) return;
+  if(dl){const id=+dl.dataset.vedel, x=exps.find(e=>e.id===id); if(!x) return; if(x&&x.ptPay){ toast('ລາຍການນີ້ມາຈາກການຈ່າຍລົດຮ່ວມ — ກົດ "ຍົກເລີກການຈ່າຍ" ໃນໜ້າລົດຮ່ວມ (ພາດເນີ)'); return; } 
     if(veDelArmed!==id){veDelArmed=id; renderVexp(); setTimeout(()=>{if(veDelArmed===id){veDelArmed=null;renderVexp();}},4000); return;}
     veDelArmed=null; exps=exps.filter(e=>e.id!==id); if(veEditId===id) veReset(); renderFin();
     note('fin','ລົບຄ່າໃຊ້ຈ່າຍ '+veLabel(x.type)+' ລົດ '+x.truck+' ວັນທີ '+fmtKey(x.date)+' '+fmt(x.amt)+' ກີບ',-x.amt);}
@@ -5757,8 +5771,8 @@ var sync={db:null,ready:false,seeding:false,applying:false,writable:true,last:{}
 // ເລີ່ມສົ່ງຂໍ້ມູນຂຶ້ນ ຫຼັງໄດ້ຮັບຂໍ້ມູນຊຸດທຳອິດຄົບທຸກສ່ວນແລ້ວ (ກັນຂໍ້ມູນເກົ່າໃນເຄື່ອງໄປທັບ)
 const firstSeen=new Set(), FIRST_NEEDED=Object.keys(DOC_SECTIONS).length+Object.keys(COLL_SECTIONS).length;
 function markFirst(k){ if(firstSeen.has(k)) return; firstSeen.add(k); if(firstSeen.size>=FIRST_NEEDED) goReady(); }
-function goReady(){ if(sync.ready) return; sync.ready=true; sync.status(sync.writable?'ຊິງຄ໌ແລ້ວ':'ອ່ານຢ່າງດຽວ',sync.writable?'ok':'warn'); sync.pushAll(); sync.seeding=false; }
-function applyRemote(fn){ sync.applying=true; try{ fn(); render(); renderFin(); } finally{ sync.applying=false; } sync.status('ຊິງຄ໌ແລ້ວ','ok'); }
+function goReady(){ if(sync.ready) return; sync.ready=true; sync.status(sync.writable?'ຊິງຄ໌ແລ້ວ':'ອ່ານຢ່າງດຽວ',sync.writable?'ok':'warn'); if(ptCanFix()&&ptFixExp()) renderFin(); sync.pushAll(); sync.seeding=false; }
+function applyRemote(fn){ sync.applying=true; try{ fn(); render(); renderFin(); } finally{ sync.applying=false; } sync.status('ຊິງຄ໌ແລ້ວ','ok'); if(ptCanFix()) ptFixLater(); }
 function onDocRemote(name){
   return snap=>{ try{ onDocSnap(name,snap); } finally{ markFirst('d:'+name); } };
 }
