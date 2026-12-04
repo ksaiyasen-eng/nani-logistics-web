@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NCQgoZxKPPkrlGVlP/xoxprpy/N3eDTxZGAiLz1aaWo=' 'sha256-lZLpyKEa0b9XCeQxOtE3jMsaiZ/7D6mOkipvmbXf4cY=' 'sha256-kmas/cVMWr+MjY6kGSoB7wIhBvNMxNMv0T0Rv9BDnUw=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="b38f376fd3a7"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NCQgoZxKPPkrlGVlP/xoxprpy/N3eDTxZGAiLz1aaWo=' 'sha256-lZLpyKEa0b9XCeQxOtE3jMsaiZ/7D6mOkipvmbXf4cY=' 'sha256-DVd8e8aZTIHpN+Pj1YTRT5l/OIbOlyff+3DLmhXpQSA=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="83f7297efef9"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -2587,10 +2587,12 @@ function ptCalc(P,per){
   else if(pd) ded.push({label:'ຄືນເງິນທີ່ກັນໄວ້ຮອບກ່ອນ',amt:-pd});
   const net=gross-ded.reduce((a,x)=>a+x.amt,0)+adj.reduce((a,x)=>a+x.amt,0);
   return {mode:P.mode,profit,start,end:per.end,days:days.size,inc,gross,ded,adj,net,heldCash,heldDebt:heldD,q18,sent18:slSent(P.truck,d=>d>=start&&d<=per.end).sent,salesAmt:amt,missing:inc.some(x=>!x.fixed&&x.rate==null&&x.q),st}; }
+// ເລກລາຍຈ່າຍຄົງທີ່ຕໍ່ຮອບ (ນ້ອຍກວ່າ newId ສະເໝີ): ຫຼາຍເຄື່ອງ ຫຼື ກົດຈ່າຍຄືນ ກໍບໍ່ລົງຊ້ຳ
+const ptExpId=id=>[...id].reduce((h,c)=>(h*31+c.codePointAt(0))%2e14,7)+1e6;
 function ptMarkPaid(st){ const P=ptOf(st.pid); if(!P||st.status!=='confirmed'||!st.snap) return;
-  const ex={id:newId(),truck:P.truck,type:'ອື່ນໆ',amt:Math.round(st.snap.gross),date:bizDate,at:stamp(),note:('ຜົນຕອບແທນລົດຮ່ວມ '+(P.owner||P.truck)+' ຮອບ '+fmtKey(st.snap.start)+'–'+fmtKey(st.snap.end)+' · ຈ່າຍສຸດທິ '+fmt(Math.round(st.snap.net))).slice(0,200),by:me.id||'',ptPay:true};
-  const old=st.expId&&exps.find(x=>x.id===st.expId); // ເຄີຍລົງຄ່າໃຊ້ຈ່າຍແລ້ວ: ໃຊ້ລາຍການເດີມ (ວັນທີເດີມ) ບໍ່ລົງຊ້ຳ
-  if(old&&ex.amt>0) Object.assign(old,{amt:ex.amt,note:ex.note});
+  const ex={id:st.expId||ptExpId(st.id),truck:P.truck,type:'ອື່ນໆ',amt:Math.round(st.snap.gross),date:bizDate,at:stamp(),note:('ຜົນຕອບແທນລົດຮ່ວມ '+(P.owner||P.truck)+' ຮອບ '+fmtKey(st.snap.start)+'–'+fmtKey(st.snap.end)+' · ຈ່າຍສຸດທິ '+fmt(Math.round(st.snap.net))).slice(0,200),by:me.id||'',ptPay:true};
+  const old=exps.find(x=>x.id===ex.id); // ເຄີຍລົງຄ່າໃຊ້ຈ່າຍແລ້ວ: ໃຊ້ລາຍການເດີມ (ວັນທີເດີມ) ບໍ່ລົງຊ້ຳ
+  if(old&&ex.amt>0){ Object.assign(old,{amt:ex.amt,note:ex.note,at:ex.at}); st.expId=old.id; }
   else if(old){ exps=exps.filter(x=>x!==old); delete st.expId; }
   else if(ex.amt>0){ exps.push(ex); st.expId=ex.id; } // ສ່ວນແບ່ງຕິດລົບ = ພາດເນີຕ້ອງຈ່າຍຄືນ (ບໍ່ລົງເປັນຄ່າໃຊ້ຈ່າຍ)
   st.status='paid'; st.paidAt=stamp(); st.paidBy=me.id||'';
