@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xRANMf6/vihdK9Nz8TlTtuhqNmJIrdTLcpRgmELrRz8=' 'sha256-oPVXkiwTLaQTMZmirg7JgNFgZSHl9U8ozQqhFVJb23o=' 'sha256-qTmyiwFd6I073vm7rEHIVn/txTqoe/Rci1/SOk3lx50=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="0c040cc74155"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xRANMf6/vihdK9Nz8TlTtuhqNmJIrdTLcpRgmELrRz8=' 'sha256-oPVXkiwTLaQTMZmirg7JgNFgZSHl9U8ozQqhFVJb23o=' 'sha256-JJsnQJ2VpbL5h06sRwqvG6twOFUufmXbBVFbSKVxdUU=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="b57c1d281eea"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -410,6 +410,7 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
 .slp th,.slp td{border:1px solid #333;padding:3px 6px}.slp th{background:#f2f2f2;font-weight:700;text-align:left}
 .slp td.r,.slp th.r{text-align:right;font-variant-numeric:tabular-nums}
 .slp .note{font-size:12px;margin-top:4px}
+.slp .payto{display:flex;gap:10px;align-items:center;border:1px solid #999;border-radius:4px;padding:6px 8px;margin-top:6px;font-size:12px;line-height:1.6;break-inside:avoid}.slp .payto img{width:26mm;height:26mm;object-fit:contain;border:1px solid #ccc}
 .slp .sig{display:grid;gap:10px;margin-top:12px}.slp .sig div{text-align:center;font-size:12px}
 .slp .sig .ln{border-bottom:1px dotted #333;height:34px;margin-bottom:3px}
 .slp .foot{font-size:11px;color:#666;margin-top:6px;text-align:right}
@@ -834,7 +835,11 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
       <details class="opts"><summary>⚙ ຂໍ້ມູນບໍລິສັດ</summary><div class="optbox">
         <label style="flex-direction:column;align-items:stretch;gap:2px">ເບີໂທ<input data-co="phone" maxlength="60"></label>
         <label style="flex-direction:column;align-items:stretch;gap:2px">ເລກປະຈຳຕົວຜູ້ເສຍອາກອນ<input data-co="taxId" maxlength="40"></label>
-        <label style="flex-direction:column;align-items:stretch;gap:2px">ບັນຊີທະນາຄານ (ສະແດງໃນອິນວອຍ)<input data-co="bank" maxlength="120" placeholder="BCEL 010-12-00-xxxxxxx · ຊື່ບັນຊີ"></label>
+        <b style="font-size:13px;margin-top:6px">ບັນຊີຮັບເງິນ (ພິມໃນໃບເກັບເງິນ)</b>
+        <label style="flex-direction:column;align-items:stretch;gap:2px">ເລກບັນຊີ<input data-co="bank" maxlength="120" placeholder="160-12-00-xxxxxxx-001"></label>
+        <label style="flex-direction:column;align-items:stretch;gap:2px">ຊື່ບັນຊີ<input data-co="bankName" maxlength="120" placeholder="ຊື່ຕາມບັນຊີທະນາຄານ"></label>
+        <label style="flex-direction:column;align-items:stretch;gap:2px">ຮູບ QR<input type="file" id="coQr" accept="image/png,image/jpeg"></label>
+        <div id="coQrBox" hidden><img id="coQrImg" alt="QR ຮັບເງິນ" style="width:44px;height:44px;object-fit:contain;border:1px solid var(--line);vertical-align:middle;margin-right:8px"><button class="btn sm" type="button" id="coQrDel">ລຶບຮູບ QR</button></div>
       </div></details></div></header>
   <div class="secbar" id="fdTypes" role="group" aria-label="ປະເພດເອກະສານ"></div>
   <div class="kpis" id="fdKpis"></div>
@@ -1509,7 +1514,7 @@ const vdType=k=>VD_TYPES.find(t=>t[0]===k)||VD_TYPES[4];
 let vdues=null; // ລາຍການຈ່າຍປະຈຳລົດ {id,truck,type,name,provider,amt,cycle,due,warn,log:[{date,amt,due,at,by}]} — null = ຍັງບໍ່ສ້າງຊຸດເລີ່ມຕົ້ນ
 let planDays=[]; // ແຜນຂົນສົ່ງ 1 ວັນ = 1 ລາຍການ {id:YYYYMMDD,date,trucks:[{truck,crew,route,status,note,sent,rounds:[{name,stops:[{c,items:[{pid,q,free}],collect,note}]}]}],att:{},note}
 let fdocs=[]; // ເອກະສານການເງິນ {id,type:inv|pv|po,no,date,due,party,info,ref,lines:[{d,q,u,p}],disc,vat,note,status,payM,expT,truck,arId,expId,fromPo,by,at,hist:[]}
-let coInfo={phone:"",taxId:"",bank:""};
+let coInfo={phone:"",taxId:"",bank:"",bankName:"",qr:""};
 let hqLog=[], hqSet=[]; // ມອບເງິນ/ປັບຍອດກັບ ສນງ. {id,date,kind,amt,note,by,at} · ຕັດຍອດ {period,status,snap,at,by,paidAt}
 let creditCT=['ບໍລິສັດ']; // ປະເພດລູກຄ້າເຄຣດິດ/ໂອນ: ບິນຄ້າງ = ລູກໜີ້ ສນງ. (ຕິດຕາມແຍກ) · ປະເພດອື່ນ ບິນຄ້າງ = ເງິນສົດທີ່ຂົນສົ່ງຕ້ອງເກັບ
 let bdPaid=null; // ໜີ້ສາຂາທີ່ໝາຍວ່າເກັບແລ້ວ {'ວັນທີ ເລກບິນ':{amt,at,by,key:ສາຂາ}}
@@ -1702,7 +1707,7 @@ function sanitizeFin(o){
   c.branches=vArr(o.branches,(b,i)=>({id:vStr(b.id,'B'+(i+1),12),no:vInt(b.no,i+1,0,9999),name:vStr(b.name,'',80),orders:vNum(b.orders,0,0),sales:vNum(b.sales,0,0),rate:vNum(b.rate,0,0)}));
   c.hqLog=vArr(o.hqLog,x=>({id:vInt(x.id,0,1),date:vDate(x.date,bd),kind:['remit','adj_plus','adj_minus'].includes(x.kind)?x.kind:'remit',amt:vNum(x.amt,0,0,1e12),note:vStr(x.note,'',120),by:vStr(x.by,'',64),at:vStr(x.at,'',40)}));
   c.hqSet=vArr(o.hqSet,x=>({period:/^\d{4}-\d{2}$/.test(x.period)?x.period:'2000-01',status:x.status==='paid'?'paid':'confirmed',snap:x.snap&&typeof x.snap==='object'?JSON.parse(JSON.stringify(x.snap,(k,v)=>typeof v==='string'?v.slice(0,200):v)):{},at:vStr(x.at,'',40),by:vStr(x.by,'',64),paidAt:vStr(x.paidAt,'',40)}),200);
-  if(o.coInfo&&typeof o.coInfo==='object') c.coInfo={phone:vStr(o.coInfo.phone,'',60),taxId:vStr(o.coInfo.taxId,'',40),bank:vStr(o.coInfo.bank,'',120)};
+  if(o.coInfo&&typeof o.coInfo==='object') c.coInfo={phone:vStr(o.coInfo.phone,'',60),taxId:vStr(o.coInfo.taxId,'',40),bank:vStr(o.coInfo.bank,'',120),bankName:vStr(o.coInfo.bankName,'',120),qr:/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(o.coInfo.qr||'')&&o.coInfo.qr.length<=200000?o.coInfo.qr:''};
   c.plan=vArr(o.plan,x=>{ const date=vDate(x.date,null)||bd, A=x.att&&typeof x.att==='object'?x.att:{}, arr=(v,n)=>(Array.isArray(v)?v:[]).filter(y=>y&&typeof y==='object').slice(0,n);
     return {id:+date.replace(/-/g,''),date,note:vStr(x.note,'',200),...(vSigs(x.sigs)?{sigs:vSigs(x.sigs)}:{}),...(x.tgSum?{tgSum:vStr(x.tgSum,'',20)}:{}),...(x.tgAt?{tgAt:vStr(x.tgAt,'',30)}:{}),att:Object.fromEntries(['absent','leave','sick','personal','standby'].map(k=>[k,vStr(A[k],'',120)])),
       trucks:arr(x.trucks,40).map(t=>({truck:vStr(t.truck,'',60),crew:vStr(t.crew,'',120),route:vStr(t.route,'',80),status:['work','off','standby'].includes(t.status)?t.status:'work',note:vStr(t.note,'',200),sent:vStr(t.sent,'',20),...(t.tg?{tg:vStr(t.tg,'',20)}:{}),
@@ -3460,7 +3465,7 @@ $('#slipWin').onclick=()=>{ const p=$('#slipPaper').value, html=slipHTML(slipRef
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-slip]'); if(!b) return; openSlip(b.dataset.slip); });
 
 /* ===== ເອກະສານການເງິນ: ອິນວອຍ · ໃບສັ່ງຈ່າຍ · ໃບຂໍສັ່ງຊື້ ===== */
-const FD={inv:{n:'ອິນວອຍ (ໃບເກັບເງິນ)',t:'ໃບເກັບເງິນ',e:'INVOICE',pre:'INV',party:'ລູກຄ້າ (ເກັບເງິນຈາກ)',flow:['draft','issued','paid'],go:'ອອກອິນວອຍ',sig:['ຜູ້ອອກໃບ','ຜູ້ຮັບໃບ (ລູກຄ້າ)']},
+const FD={inv:{n:'ອິນວອຍ (ໃບເກັບເງິນ)',t:'ໃບເກັບເງິນ',e:'INVOICE',pre:'INV',party:'ລູກຄ້າ (ເກັບເງິນຈາກ)',flow:['draft','issued','paid'],go:'ອອກອິນວອຍ',bill:1,sig:['ຜູ້ອອກໃບ','ຜູ້ຮັບໃບ (ລູກຄ້າ)']},
   pv:{n:'ໃບສັ່ງຈ່າຍ',t:'ໃບສັ່ງຈ່າຍ',e:'PAYMENT VOUCHER',pre:'PV',party:'ຈ່າຍໃຫ້',flow:['draft','approved','paid'],go:'ບັນທຶກ ແລະ ສົ່ງອະນຸມັດ',sig:['ຜູ້ຂໍ / ຜູ້ກະກຽມ','ຜູ້ກວດ (ບັນຊີ)','ຜູ້ອະນຸມັດ','ຜູ້ອຳນວຍການ','ຜູ້ຮັບເງິນ']},
   po:{n:'ໃບຂໍສັ່ງຊື້',t:'ໃບຂໍສັ່ງຊື້',e:'PURCHASE REQUEST / ORDER',pre:'PO',party:'ຜູ້ສະໜອງ',flow:['draft','approved','ordered','received'],go:'ບັນທຶກ ແລະ ສົ່ງອະນຸມັດ',sig:['ຜູ້ຂໍສັ່ງຊື້','ຜູ້ອະນຸມັດ','ຜູ້ອຳນວຍການ','ຜູ້ສະໜອງ / ຜູ້ຮັບຄຳສັ່ງ']},
   adv:{n:'ໃບເບີກເງິນລ່ວງໜ້າ',t:'ໃບເບີກເງິນລ່ວງໜ້າ',e:'CASH ADVANCE',pre:'ADV',party:'ຜູ້ເບີກ (ຊື່ພະນັກງານ)',flow:['draft','approved','paid','cleared'],go:'ບັນທຶກ ແລະ ສົ່ງອະນຸມັດ',sig:['ຜູ້ເບີກ','ຜູ້ກວດ (ບັນຊີ)','ຜູ້ອຳນວຍການ (ອະນຸມັດ)','ຜູ້ຈ່າຍເງິນ','ຜູ້ເບີກ (ເຄຼຍເງິນ)','ຜູ້ກວດ (ເຄຼຍເງິນ)'],sigRows:[['ເບີກເງິນ',4],['ເຄຼຍເງິນ',2]]}};
@@ -3501,7 +3506,7 @@ function fdocHTML(id,paper){ const d=fdocs.find(x=>x.id===id); if(!d) return '';
     <table><tr><th class="r" style="width:6%">#</th><th>ລາຍລະອຽດ</th><th class="r" style="width:11%">ຈຳນວນ</th><th style="width:10%">ໜ່ວຍ</th><th class="r" style="width:15%">ລາຄາ/ໜ່ວຍ</th><th class="r" style="width:17%">ເປັນເງິນ</th></tr>${rows}
       ${tr('ລວມ',fmt(Math.round(T.sub)))}${T.disc?tr('ສ່ວນຫຼຸດ','−'+fmt(Math.round(T.disc))):''}${d.vat?tr('ອາກອນມູນຄ່າເພີ່ມ (VAT '+d.vat+'%)',fmt(T.vat)):''}${tr('ລວມທັງໝົດ (ກີບ)',fmt(Math.round(T.total)),true)}</table>
     <div class="note">ເປັນຕົວໜັງສື: <b>${laoWords(T.total)}ກີບຖ້ວນ</b></div>
-    ${d.type==='inv'&&coInfo.bank?`<div class="note">ຊຳລະເຂົ້າບັນຊີ: <b>${esc(coInfo.bank)}</b></div>`:''}${d.note?`<div class="note">ໝາຍເຫດ: ${esc(d.note)}</div>`:''}
+    ${F.bill&&(coInfo.bank||coInfo.qr)?`<div class="payto">${coInfo.qr?`<img src="${coInfo.qr}" alt="QR">`:''}<div><b>ຊ່ອງທາງການໂອນເງິນ / Payment Transfer</b>${coInfo.bank?`<br>ບັນຊີ (Account No.): <b>${esc(coInfo.bank)}</b>`:''}${coInfo.bankName?`<br>ຊື່ບັນຊີ (Account Name): <b>${esc(coInfo.bankName)}</b>`:''}</div></div>`:''}${d.note?`<div class="note">ໝາຍເຫດ: ${esc(d.note)}</div>`:''}
     ${d.type==='adv'?advClrHTML(d,T):''}
     ${(F.sigRows||[['',F.sig.length]]).map(([h,n],gi,R)=>{ const from=R.slice(0,gi).reduce((a,r)=>a+r[1],0), L=F.sig.slice(from,from+n); return (h?`<div style="font-size:11px;font-weight:700;margin:10px 0 -4px">ລາຍເຊັນ · ${h}</div>`:'')+`<div class="sig" style="grid-template-columns:repeat(${L.length},1fr)">${L.map(l=>{ const g=(d.sigs||{})[l]; return `<div><div class="ln">${g?sigSvg(g.path):''}</div>${l}${g?'<br><b>'+esc(g.nm||who(g.by))+'</b><br>ວັນທີ '+esc(fmtStamp(g.at)):'<br>ວັນທີ ...../...../.......'}</div>`;}).join('')}</div>`; }).join('')}
     <div class="foot">ພິມ ${esc(fmtStamp(stamp()))} · ${esc(d.no)} · ສ້າງໂດຍ ${esc(who(d.by))}</div></div>`; }
@@ -3628,7 +3633,7 @@ function renderDocs(){
       `<button class="btn sm" type="button" data-fda="dup" data-fid="${d.id}">ສຳເນົາ</button>`, st!=='cancelled'&&!(st==='paid'&&(d.type==='pv'||d.type==='inv'||d.type==='adv'))&&!(d.type==='adv'&&st==='cleared')&&(myRole==='admin'||(st!=='paid'&&st!=='received'))?b('cancelled',d.id,'ຍົກເລີກ'):''].filter(Boolean).join(' ');
     return `<tr${st==='cancelled'?' style="opacity:.55"':''}><td><b>${esc(d.no)}</b>${d.fromPo?'<br><small>ຈາກ '+esc(d.fromPo)+'</small>':''}</td><td>${fmtKey(d.date)}${d.type==='inv'&&d.due?`<br><small${late?' style="color:var(--danger)"':''}>ຄົບ ${fmtKey(d.due)}</small>`:''}${d.type==='adv'&&(d.status==='approved'||d.status==='paid'||d.status==='cleared')?`<br><small${advLate(d)?' style="color:var(--danger);font-weight:700"':''}>${d.status==='cleared'?'ເຄຼຍແລ້ວ '+fmtKey((d.clr&&d.clr.at||'').slice(0,10)||d.date):'ເຄຼຍກ່ອນ '+fmtKey(advClearDue(d))+(advLate(d)?' ⚠ ເກີນ':'')}</small>`:''}</td><td>${esc(d.party)}<br><small>${esc(d.lines.map(l=>l.d).filter(Boolean).join(', ').slice(0,60))}</small></td><td class="r"><b>${fmt(Math.round(fdTot(d).total))}</b></td><td><span class="tag ${late?'high':FD_ST[st][1]}">${late?'ເກີນກຳນົດ':FD_ST[st][0]}</span></td><td style="white-space:normal">${acts}</td></tr>`; }).join('')
     :`<tr><td colspan="6" class="sub">${$('#fdDay').value?'ບໍ່ມີ'+esc(FD[fdType].n)+'ໃນວັນ '+fmtKey($('#fdDay').value)+' — ກົດ "ທຸກວັນ" ເພື່ອເບິ່ງທັງໝົດ':'ຍັງບໍ່ມີ'+esc(FD[fdType].n)+' — ກົດ "+ ສ້າງໃໝ່"'}</td></tr>`);
-  if(!document.querySelector('#page-docs .optbox input:focus')) document.querySelectorAll('[data-co]').forEach(i=>{ i.value=coInfo[i.dataset.co]||''; });
+  if(!document.querySelector('#page-docs .optbox input:focus')) document.querySelectorAll('[data-co]').forEach(i=>{ i.value=coInfo[i.dataset.co]||''; }); $('#coQrBox').hidden=!coInfo.qr; if(coInfo.qr) $('#coQrImg').src=coInfo.qr;
 }
 /* ໃບເຄຼຍເງິນ: ລວມໃບເບີກລ່ວງໜ້າທີ່ຈ່າຍແລ້ວ (ໃຊ້ໜ້າຕ່າງເຄຼຍ ແລະ ໃບພິມເດີມ) */
 function renderClr(){ const L=fdocs.filter(d=>d.type==='adv'&&(d.status==='paid'||d.status==='cleared')).sort((a,b)=>(a.status==='cleared')-(b.status==='cleared')||advClearDue(a).localeCompare(advClearDue(b))), P=L.filter(d=>d.status==='paid');
@@ -3696,6 +3701,14 @@ $('#fdToday').onclick=()=>fdSetDay(bizDate);
 $('#fdDayX').onclick=()=>fdSetDay('');
 $('#fdDays').addEventListener('click',e=>{ const b=e.target.closest('[data-fdday]'); if(!b) return; fdSetDay(b.dataset.fdday); $('#fdList').scrollIntoView({block:'nearest'}); });
 $('#fdNewBtn').onclick=()=>{ if(!isAdminUser) return; if(fdView==='sum') return psOpen(null); fdOpenForm(fdBlank(fdType)); };
+// ຮູບ QR ຮັບເງິນ: ຫຍໍ້ໃຫ້ກວ້າງບໍ່ເກີນ 360px ກ່ອນເກັບ (ເກັບໃນ app/meta ພ້ອມຂໍ້ມູນບໍລິສັດ)
+$('#coQr').addEventListener('change',e=>{ const f=e.target.files[0]; e.target.value=''; if(!f||!isAdminUser) return;
+  const im=new Image(), u=URL.createObjectURL(f); im.onerror=()=>{ URL.revokeObjectURL(u); toast('ເປີດຮູບບໍ່ໄດ້ — ໃຊ້ໄຟລ໌ PNG ຫຼື JPG'); };
+  im.onload=()=>{ URL.revokeObjectURL(u); const k=Math.min(1,360/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+    const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); let q=c.toDataURL('image/png'); if(q.length>200000) q=c.toDataURL('image/jpeg',.85);
+    if(q.length>200000){ toast('ຮູບໃຫຍ່ເກີນ — ຕັດໃຫ້ເຫຼືອແຕ່ QR ແລ້ວລອງໃໝ່'); return; }
+    coInfo.qr=q; renderDocs(); note('setting','ປ່ຽນຮູບ QR ຮັບເງິນ'); toast('ບັນທຶກຮູບ QR ແລ້ວ — ຈະພິມໃນໃບເກັບເງິນ'); }; im.src=u; });
+$('#coQrDel').onclick=()=>{ if(!isAdminUser||!coInfo.qr) return; coInfo.qr=''; renderDocs(); note('setting','ລຶບຮູບ QR ຮັບເງິນ'); toast('ລຶບຮູບ QR ແລ້ວ'); };
 $('#page-docs').addEventListener('change',e=>{ const i=e.target.closest('[data-co]'); if(!i||!isAdminUser) return; coInfo[i.dataset.co]=i.value.trim(); renderFin(); note('setting','ແກ້ຂໍ້ມູນບໍລິສັດ ('+i.dataset.co+')'); });
 function fdListClick(e){ const b=e.target.closest('[data-fda]'); if(!b||!isAdminUser) return; const k=b.dataset.fda, d=fdocs.find(x=>x.id===+b.dataset.fid); if(!d) return;
   if(k==='edit') return fdOpenForm(d);
