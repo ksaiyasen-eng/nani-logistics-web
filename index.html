@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xRANMf6/vihdK9Nz8TlTtuhqNmJIrdTLcpRgmELrRz8=' 'sha256-oPVXkiwTLaQTMZmirg7JgNFgZSHl9U8ozQqhFVJb23o=' 'sha256-FgpAMlV0Dy/8gLe1DFfOJLoZC38uBwFsnF8oWBZOQ4o=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="9d98be4426a3"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xRANMf6/vihdK9Nz8TlTtuhqNmJIrdTLcpRgmELrRz8=' 'sha256-oPVXkiwTLaQTMZmirg7JgNFgZSHl9U8ozQqhFVJb23o=' 'sha256-RBy1xOS8qJxnIcRwmIQ01sxf5sGKaBjENuBS+jDciYM=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="b484cb716b5f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -440,6 +440,10 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
 .slp .ln svg{height:34px;width:auto;max-width:100%}
 #slipPrev{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:60vh;margin:10px 0;color:#111}
 #slipPrev .slp.fd:not(.w80){min-width:180mm}
+#slipPrev.fit,#slipPrev.full{cursor:zoom-in} #slipPrev.full{cursor:zoom-out}
+#slipPrev.fit::before,#slipPrev.full::before{content:'ແຕະເອກະສານ ເພື່ອເບິ່ງໃຫຍ່';display:block;position:sticky;left:0;font-size:12px;color:#555;text-align:center;padding:4px;background:#f3f3f3}
+#slipPrev.full::before{content:'ແຕະອີກເທື່ອ ເພື່ອເບິ່ງທັງແຜ່ນ'}
+@media (max-width:600px){ #slipSign,#slipPdf,#slipXl,#slipWin{flex:1 1 40%} #slipPrint{flex:1 1 100%} }
 @media print{
   body{display:block!important;background:#fff!important}
   body>*:not(#printArea){display:none!important}
@@ -3463,8 +3467,14 @@ function planHTML(date){ const P=planDays.find(p=>p.date===date); if(!P) return 
     <div class="foot">ພິມ ${esc(fmtStamp(stamp()))} · ${no}</div></div>`; }
 let slipRef=null;
 const slipPage=p=>p==='r80'?'@page{size:80mm auto;margin:2mm}':p==='a5'?'@page{size:A5;margin:8mm}':'@page{size:A4;margin:8mm}';
-function openSlip(ref){ slipRef=ref; const pl=String(ref).startsWith('plan:'); $('#slipTitle').textContent=pl?'ພິມໃບແຜນຂົນສົ່ງ':/^(fdoc|psum):/.test(ref)?'ພິມເອກະສານການເງິນ':'ພິມເອກະສານເຊັນຮັບ'; $('#slipPaper').options[0].textContent=pl||/^(fdoc|psum):/.test(ref)?'A4':'A4 · 2 ສຳເນົາ (ສາງ + ຄົນຂັບ)'; $('#slipPaper').value=pl?'a4':uiPref('slipPaper','a4'); $('#slipAuto').checked=uiPref('slipAuto',true); $('#slipSign').hidden=String(ref).startsWith('psum:'); $('#slipPdf').hidden=$('#slipXl').hidden=!/^(fdoc|psum):/.test(ref); renderSlip(); $('#slipModal').hidden=false; $('#slipPrint').focus(); }
-function renderSlip(){ $('#slipPrev').innerHTML=slipHTML(slipRef,$('#slipPaper').value); }
+function openSlip(ref){ slipRef=ref; slipFull=false; const pl=String(ref).startsWith('plan:'); $('#slipTitle').textContent=pl?'ພິມໃບແຜນຂົນສົ່ງ':/^(fdoc|psum):/.test(ref)?'ພິມເອກະສານການເງິນ':'ພິມເອກະສານເຊັນຮັບ'; $('#slipPaper').options[0].textContent=pl||/^(fdoc|psum):/.test(ref)?'A4':'A4 · 2 ສຳເນົາ (ສາງ + ຄົນຂັບ)'; $('#slipPaper').value=pl?'a4':uiPref('slipPaper','a4'); $('#slipAuto').checked=uiPref('slipAuto',true); $('#slipSign').hidden=String(ref).startsWith('psum:'); $('#slipPdf').hidden=$('#slipXl').hidden=!/^(fdoc|psum):/.test(ref); renderSlip(); $('#slipModal').hidden=false; fitSlip(); $('#slipPrint').focus(); }
+function renderSlip(){ $('#slipPrev').innerHTML=slipHTML(slipRef,$('#slipPaper').value); fitSlip(); }
+// ຈໍແຄບ (ໂທລະສັບ): ຍໍ້ເອກະສານໃຫ້ເຫັນທັງແຜ່ນ · ແຕະເພື່ອເບິ່ງຂະໜາດຈິງ · ພິມ/PDF ໃຊ້ #printArea ບໍ່ກະທົບ
+let slipFull=false;
+function fitSlip(){ const p=$('#slipPrev'), s=p.firstElementChild; p.classList.remove('fit','full'); if(!s) return; s.style.zoom=''; if(!s.scrollWidth) return; /* ກ່ອງຍັງເຊື່ອງ: ລໍໃຫ້ເປີດກ່ອນ */ const k=p.clientWidth/s.scrollWidth; if(k>=1) return;
+  if(slipFull) p.classList.add('full'); else { s.style.zoom=k.toFixed(3); p.classList.add('fit'); } }
+$('#slipPrev').addEventListener('click',e=>{ if(e.target.closest('a,button,input,select')||!/fit|full/.test(e.currentTarget.className)) return; slipFull=!slipFull; fitSlip(); });
+addEventListener('resize',()=>{ if($('#slipPrev').offsetParent) fitSlip(); });
 $('#slipPaper').addEventListener('change',()=>{ uiSave('slipPaper',$('#slipPaper').value); renderSlip(); });
 $('#slipAuto').addEventListener('change',()=>uiSave('slipAuto',$('#slipAuto').checked));
 $('#slipModal').addEventListener('click',e=>{ if(e.target.closest('[data-slipclose]')||e.target===$('#slipModal')) $('#slipModal').hidden=true; });
