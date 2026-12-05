@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xRANMf6/vihdK9Nz8TlTtuhqNmJIrdTLcpRgmELrRz8=' 'sha256-oPVXkiwTLaQTMZmirg7JgNFgZSHl9U8ozQqhFVJb23o=' 'sha256-RBy1xOS8qJxnIcRwmIQ01sxf5sGKaBjENuBS+jDciYM=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="b484cb716b5f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-oPVXkiwTLaQTMZmirg7JgNFgZSHl9U8ozQqhFVJb23o=' 'sha256-dS+HH0LWsMRs0WFCLBumoevGyf8aq2ocWzFRtMcT8qM=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="7a8eef0c24ba"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -100,7 +100,7 @@ async function onChange(pl){ const p=(pl.new&&pl.new.path)||(pl.old&&pl.old.path
 async function resync(){ for(const p of Object.keys(docL)){ try{ const x=await readDoc(p); docL[p].forEach(l=>l.cb(dsnap(p,x.d,x.at))); }catch(_){} } for(const c of Object.keys(collL)){ try{ collData[c]=await loadColl(c); fireColl(c); }catch(_){} } }
 function ensureChan(){ if(chan) return; chan=sb.channel('lgx_docs').on('postgres_changes',{event:'*',schema:'public',table:'lgx_docs'},onChange).subscribe(st=>{ if(st==='SUBSCRIBED'){ if(dropped){ dropped=false; resync(); } } else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED') dropped=true; }); }
 // ແຈ້ງເຕືອນໂທລະສັບ: ບອກເຊີບເວີວ່າເພີ່ງສ້າງລາຍການໃດ (ລວມ 3 ວິ ເປັນຄັ້ງດຽວ) · ຂໍ້ຄວາມສ້າງຢູ່ເຊີບເວີຈາກຖານຂໍ້ມູນ
-const PUSH_COLLS=new Set(['ord_items','mv_items','fac_items']); let pushQ=[], pushT=null;
+const PUSH_COLLS=new Set(['ord_items','mv_items','fac_items','fdoc_items']); let pushQ=[], pushT=null;
 function pushEvent(p){ pushQ.push(p); clearTimeout(pushT); pushT=setTimeout(()=>{ const paths=pushQ.splice(0,40); sb.functions.invoke('lgx-push',{body:{action:'event',paths}}).catch(()=>{}); },3000); }
 const docRef=p=>({
   get:async()=>{ const x=await readDoc(p); return dsnap(p,x.d,x.at); },
@@ -1952,8 +1952,8 @@ function render(){
       <div class="cards">${items.length?items.map(cardHTML).join(''):'<div class="empty">'+(c.id==='done'?'ງານທີ່ກວດຊ້ຳຜ່ານແລ້ວຈະສະແດງຢູ່ນີ້':'ບໍ່ມີລາຍການ')+'</div>'}</div></div>`;
   }).join('');
   const open=tasks.filter(t=>t.status!=='done');
-  const fix=open.filter(t=>t.pri==='high').length;
-  $('#mFix').textContent=fix; $('#mCheck').textContent=open.length-fix; $('#navBadge').textContent=fix;
+  const fix=open.filter(t=>t.pri==='high').length, appr=isAdminUser&&myRole!=='txmgr'?open.filter(t=>String(t.key).startsWith('fd-')).length:0; // ເອກະສານລໍຖ້າເຊັນອະນຸມັດ ນັບໃນຕົວເລກແດງ
+  $('#mFix').textContent=fix; $('#mCheck').textContent=open.length-fix; $('#navBadge').textContent=fix+appr;
   const fn=tasks.filter(t=>t.status!=='done'&&t.cat==='fin').length, fb=$('#finBadge'); fb.textContent=fn; fb.hidden=!fn;
   renderFilters(); refreshViews(); save();
 }
