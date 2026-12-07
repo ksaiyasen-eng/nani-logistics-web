@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-Gz11iDObQUlkqUkj/GMwoJ+IBeWVF5EKMwd/dw7vXNE=' 'sha256-gEvVzEiPLXHQNIE2jqjrBI6CtHM/fvWP0XqCECxJhw8=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="28ca51cdba03"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-Gz11iDObQUlkqUkj/GMwoJ+IBeWVF5EKMwd/dw7vXNE=' 'sha256-HQkANrPFp3Zb+mxvrKRZbkAijBeWBDFc6FmF48EbVKY=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="7607498d44a1"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -3900,6 +3900,45 @@ function planSummary(P){ const A=P.att||{}, L=[`📋 ແຜນທີມຂົນ
   P.trucks.forEach(T=>{ const n=T.rounds.reduce((a,r)=>a+r.stops.length,0); L.push(T.status==='off'?`🚛 ${T.truck} = ❌ ພັກ`:`🚛 ${T.truck} = ${T.crew||'–'}${T.route?' · '+T.route:''}${T.status==='standby'?' · ⏸ ສະແຕນບາຍ':n?' · '+n+' ຮ້ານ':''}`); });
   L.push('',`❌ຂາດ: ${A.absent||'–'}  📝ລາພັກ: ${A.leave||'–'}  💉ປ່ວຍ: ${A.sick||'–'}  ລາກິດ: ${A.personal||'–'}`,`👨‍💻ສະແຕນບາຍ: ${A.standby||'–'}`); if(P.note) L.push('📝 '+P.note);
   return L.join('\n'); }
+// ຮູບການ໌ດແຜນ (ສົ່ງເຂົ້າກຸ່ມ Telegram ແທນຂໍ້ຄວາມສະຫຼຸບ): ໃຊ້ຂໍ້ມູນດຽວກັບ planSummary ເທົ່ານັ້ນ → hash ສະຫຼຸບເດີມໃຊ້ໄດ້
+async function planImg(P,upd){
+  try{ await Promise.all(['400','700'].map(w=>document.fonts.load(w+' 16px "Noto Sans Lao"','ກ'))); }catch(_){}
+  const W=540, S=2, FONT='"Noto Sans Lao",system-ui,sans-serif', A=P.att||{};
+  const big=document.createElement('canvas'); big.width=W*S; big.height=(700+P.trucks.length*160+(JSON.stringify(A).length+String(P.note||'').length)*2+String(P.note||'').split('\n').length*22)*S;
+  const x=big.getContext('2d'); x.scale(S,S); x.textBaseline='top'; x.fillStyle='#F4F7FC'; x.fillRect(0,0,W,big.height);
+  const F=(sz,b)=>{ x.font=(b?'700 ':'400 ')+sz+'px '+FONT; };
+  const rr=(X,Y,w,h,r,fill)=>{ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); x.fillStyle=fill; x.fill(); };
+  const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('lo',{granularity:'word'}):null; // ພາສາລາວບໍ່ມີຍະຫວ່າງ → ຕັດຕາມຄຳ
+  const wrap1=(s,w)=>{ const out=[]; let ln=''; for(const p of seg?[...seg.segment(s)].map(q=>q.segment):Array.from(s)){ if(ln&&x.measureText(ln+p).width>w){ out.push(ln.trimEnd()); ln=p.trimStart(); } else ln+=p; } if(ln) out.push(ln); return out.length?out:['']; };
+  const wrap=(s,w)=>String(s).split('\n').flatMap(l=>wrap1(l,w));
+  // ກ່ອງຂໍ້ຄວາມ: ວັດແທກກ່ອນ ແລ້ວແຕ້ມພື້ນ + ຂໍ້ຄວາມ · R=[[ຂໍ້ຄວາມ,ຂະໜາດ,ໜາ,ສີ]]
+  const block=(y,R,bg)=>{ const pad=12, w=W-32-pad*2, M=R.map(([s,sz,b,col])=>{ F(sz,b); return {L:wrap(s,w),sz,b,col,lh:Math.round(sz*1.5)}; });
+    const h=pad*2+M.reduce((a,m)=>a+m.L.length*m.lh,0); rr(16,y,W-32,h,14,bg); let yy=y+pad;
+    M.forEach(m=>{ F(m.sz,m.b); x.fillStyle=m.col; m.L.forEach(l=>{ x.fillText(l,16+pad,yy); yy+=m.lh; }); }); return y+h+10; };
+  const hh=20+32+28+(upd?36:0)+14; x.fillStyle='#12408F'; x.fillRect(0,0,W,hh);
+  F(22,1); x.fillStyle='#fff'; x.fillText('🚚 ແຜນທີມຂົນສົ່ງປະຈຳວັນ',20,20); F(17,1); x.fillStyle='#DCE7F8'; x.fillText('📅 '+wdOf(P.date)+' '+dmOf(P.date),20,54);
+  if(upd){ F(13,1); const t='🔄 ອັບເດດແຜນ', w=x.measureText(t).width+24; rr(20,86,w,26,13,'#FFF1E3'); x.fillStyle='#9A3F0B'; x.fillText(t,32,91); }
+  const nOf=T=>T.rounds.reduce((a,r)=>a+r.stops.length,0), on=P.trucks.filter(T=>T.status!=='off');
+  let y=hh+16; const tw=(W-32-16)/3;
+  [['ລົດອອກວິ່ງ',on.length,'ຄັນ','#E6EEFA','#12408F'],['ຈຳນວນຮ້ານ',on.reduce((a,T)=>a+nOf(T),0),'ຮ້ານ','#E6EEFA','#12408F'],['ລົດພັກ',P.trucks.length-on.length,'ຄັນ','#FDEDE6','#B4411A']].forEach(([lb,n,u,bg,col],i)=>{
+    const X=16+i*(tw+8); rr(X,y,tw,78,16,bg); F(13,0); x.fillStyle='#4A5B66'; x.fillText(lb,X+12,y+10); F(30,1); x.fillStyle=col; x.fillText(String(n),X+12,y+30); const nw=x.measureText(String(n)).width; F(14,0); x.fillStyle='#4A5B66'; x.fillText(u,X+18+nw,y+46); });
+  y+=78+18; F(16,1); x.fillStyle='#1B2733'; x.fillText('ລົດ ແລະ ທີມງານ',16,y); F(13,0); x.fillStyle='#12408F'; x.textAlign='right'; x.fillText(P.trucks.length+' ຄັນ',W-16,y+3); x.textAlign='left'; y+=32;
+  P.trucks.forEach(T=>{ const off=T.status==='off', n=nOf(T), [d,...rest]=String(T.crew||'–').split(/\s*\+\s*/), a=rest.join(' + ');
+    let pill=''; if(T.route&&!off){ F(12,1); pill=T.route; while(pill.length>1&&x.measureText(pill).width>120) pill=pill.slice(0,-1); if(pill!==T.route) pill+='…'; }
+    F(12,1); const pw=pill?x.measureText(pill).width+20:0, mx=16+12+70, mw=W-32-12-70-12-(pw?pw+10:0);
+    const R=off?[['❌ ພັກ'+(T.note?' · '+T.note:''),15,1,'#6B7680']]:[['ຄົນຂັບ: '+(d||'–'),14,0,'#1B2733'],...(a?[['ຕິດລົດ: '+a,14,0,'#1B2733']]:[]),[(T.status==='standby'?'⏸ ສະແຕນບາຍ · ':'')+(n?'📍 '+n+' ຮ້ານ':'ຍັງບໍ່ມີຮ້ານ'),13,1,n?'#12408F':'#B4411A']];
+    const M=R.map(([s,sz,b,col])=>{ F(sz,b); return {L:wrap(s,mw),sz,b,col,lh:Math.round(sz*1.5)}; }), ch=M.reduce((s,m)=>s+m.L.length*m.lh,0), h=Math.max(64,ch+20);
+    rr(16,y,W-32,h,14,off?'#E9ECF0':'#FFFFFF');
+    F(20,0); x.textAlign='center'; x.fillText('🚛',16+12+35,y+h/2-26); let ps=16; F(ps,1); while(ps>10&&x.measureText(T.truck).width>70) F(--ps,1); x.fillStyle=off?'#6B7680':'#12408F'; x.fillText(T.truck,16+12+35,y+h/2+2+(16-ps)/2); x.textAlign='left';
+    let yy=y+(h-ch)/2; M.forEach(m=>{ F(m.sz,m.b); x.fillStyle=m.col; m.L.forEach(l=>{ x.fillText(l,mx,yy); yy+=m.lh; }); });
+    if(pw){ const X=W-16-12-pw; rr(X,y+h/2-14,pw,28,14,'#E6EEFA'); F(12,1); x.fillStyle='#12408F'; x.fillText(pill,X+10,y+h/2-8); }
+    y+=h+8; });
+  y=block(y+6,[['❌ ຂາດ: '+(A.absent||'–'),14,0,'#7A2E12'],['📝 ລາພັກ: '+(A.leave||'–'),14,0,'#7A2E12'],['💉 ປ່ວຍ: '+(A.sick||'–'),14,0,'#7A2E12'],['ລາກິດ: '+(A.personal||'–'),14,0,'#7A2E12'],['👨‍💻 ສະແຕນບາຍ: '+(A.standby||'–'),14,0,'#7A2E12']],'#FDEDE6');
+  if(P.note) y=block(y,[['📝 '+P.note,14,0,'#5C4A00']],'#FFF7DC');
+  y=block(y,[['✅ ກວດລົດກ່ອນອອກທຸກຄັ້ງ',15,1,'#124F2C'],['ຢາງ · ເບຣກ · ຄວາມສະອາດ',13,0,'#124F2C']],'#E8F4EC')+6;
+  const o=document.createElement('canvas'); o.width=W*S; o.height=Math.ceil(Math.min(y*S,big.height)); o.getContext('2d').drawImage(big,0,0); return o; }
+const planImgB64=async(P,upd)=>{ const c=await planImg(P,upd), b=await new Promise(r=>c.toBlob(r,'image/png')); if(!b) throw new Error('toBlob');
+  return await new Promise((ok,no)=>{ const fr=new FileReader(); fr.onload=()=>ok(String(fr.result).split(',')[1]); fr.onerror=no; fr.readAsDataURL(b); }); };
 // ລິ້ງ WhatsApp ທາງເວັບປ່ຽນ emoji ເປັນເຄື່ອງໝາຍຜິດ (ທົດສອບແລ້ວ) → ສະບັບ WhatsApp ໃຊ້ສັນຍາລັກທຳມະດາ; Telegram ຮັບ emoji ໄດ້ປົກກະຕິ
 const WA_MAP={'🚛':'■','📅':'','🗺':'→','📦':'▸','💰':'₭','⏰':'◷','❌':'✗','✅':'✓','⏸':'‖','📝':'✎','📋':'☰','💉':'✚','👨‍💻':'☆','🔄':'↻','🎁':'♦','📍':'⌂','🏦':'▤','🆔':'#'};
 const waSafe=t=>Object.entries(WA_MAP).reduce((a,[k,v])=>a.split(k).join(v),t).replace(/[\u{1F000}-\u{1FFFF}\uFE0F\u200D]/gu,'').replace(/(\S) {2,}/g,'$1 ');
@@ -3976,7 +4015,7 @@ function planCopyFrom(src){ const S=planOf(src); if(!S||!isAdminUser) return; co
 const plTgCan=()=>!!(window.LGX&&window.LGX.sb)&&['admin','txadmin','txmgr'].includes(myRole);
 const PL_TG_LBL='📤 ສົ່ງແຜນເຂົ້າກຸ່ມ'; let plTgArm=0, plTgTimer=0;
 function plTgItems(P){ const L=[], sum=planSummary(P), sh=planHash(sum), d=P.date; // done() ຊອກແຜນຄືນຫຼັງສົ່ງ (ຂໍ້ມູນອາດໂຫຼດໃໝ່ລະຫວ່າງລໍ)
-  if(P.tgSum!==sh) L.push({t:(P.tgSum?'🔄 ອັບເດດແຜນ\n':'')+sum, done:()=>{ const Q=planOf(d); if(Q) Q.tgSum=sh; }});
+  if(P.tgSum!==sh) L.push({t:(P.tgSum?'🔄 ອັບເດດແຜນ\n':'')+sum, photo:1, done:()=>{ const Q=planOf(d); if(Q) Q.tgSum=sh; }});
   P.trucks.forEach(T=>{ if(T.status==='off'||!T.rounds.some(r=>r.stops.length)) return; const c=planCard(P,T), h=planHash(c); if(T.tg===h) return; const tk=T.truck; L.push({t:(T.tg?'🔄 ແຜນປ່ຽນແປງ\n':'')+c, done:()=>{ const X=(planOf(d)||{trucks:[]}).trucks.find(x=>x.truck===tk); if(X){ X.tg=h; X.sent=h; } }}); });
   return L; }
 // ບອກວ່າສົ່ງເຂົ້າກຸ່ມລ່າສຸດເມື່ອໃດ + ມີຂໍ້ຄວາມໃໝ່ລໍສົ່ງບໍ
@@ -3990,7 +4029,8 @@ $('#plTgPost').onclick=async()=>{ const b=$('#plTgPost'), P=planOf(plDate); if(!
     const W=[E?'⚠ '+E+' ຄັນຍັງບໍ່ມີຮ້ານ':'', other?'📅 ແຜນ '+wdOf(P.date)+' '+dmOf(P.date):''].filter(Boolean);
     b.textContent=(W.length?W.join(' · ')+' · ':'')+'ກົດອີກຄັ້ງ: ສົ່ງ '+L.length+' ຂໍ້ຄວາມເຂົ້າກຸ່ມ'; clearTimeout(plTgTimer); plTgTimer=setTimeout(()=>{ plTgArm=0; b.textContent=PL_TG_LBL; },W.length?8000:5000); return; }
   plTgArm=0; clearTimeout(plTgTimer); b.disabled=true; b.textContent='ກຳລັງສົ່ງ… (~'+L.length+' ວິ)'; let n=0, msg='';
-  try{ const {data,error}=await window.LGX.sb.functions.invoke('lgx-tg',{body:{action:'plan_post',texts:L.map(x=>x.t)}});
+  let photo=''; if(L[0].photo){ try{ photo=await planImgB64(P,!!P.tgSum); }catch(e){ console.warn('planImg',e); } } // ແຕ້ມຮູບບໍ່ໄດ້ → ສົ່ງເປັນຂໍ້ຄວາມຄືເກົ່າ
+  try{ const {data,error}=await window.LGX.sb.functions.invoke('lgx-tg',{body:{action:'plan_post',texts:L.map(x=>x.t),...(photo?{photo}:{})}});
     if(error){ msg=error.message; try{ const j=await error.context.json(); msg=j.message||j.error||msg; n=+j.sent||0; }catch(_){} } else n=+(data&&data.sent)||0;
   }catch(e){ msg=String(e&&e.message||e); }
   L.slice(0,n).forEach(x=>x.done()); if(n){ const Q=planOf(P.date); if(Q) Q.tgAt=new Date().toISOString(); save(); note('trip','ສົ່ງແຜນ '+fmtKey(P.date)+' ເຂົ້າກຸ່ມ Telegram '+n+' ຂໍ້ຄວາມ'); } const part=!msg&&n<L.length;
