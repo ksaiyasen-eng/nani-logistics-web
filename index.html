@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-oPVXkiwTLaQTMZmirg7JgNFgZSHl9U8ozQqhFVJb23o=' 'sha256-dS+HH0LWsMRs0WFCLBumoevGyf8aq2ocWzFRtMcT8qM=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="7a8eef0c24ba"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-Gz11iDObQUlkqUkj/GMwoJ+IBeWVF5EKMwd/dw7vXNE=' 'sha256-dS+HH0LWsMRs0WFCLBumoevGyf8aq2ocWzFRtMcT8qM=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="684074a89ce3"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -6045,10 +6045,11 @@ async function enablePush(){ const sb=window.LGX.sb;
   }catch(e){ alert('ເປີດແຈ້ງເຕືອນບໍ່ສຳເລັດ: '+(e&&e.message||e)); } }
 const pushBtn=()=>{ const b=mk('button','btn',typeof Notification!=='undefined'&&Notification.permission==='granted'?'🔔 ແຈ້ງເຕືອນ (ທົດລອງ / ເປີດໃໝ່)':'🔔 ເປີດແຈ້ງເຕືອນໃນໂທລະສັບ'); b.type='button'; b.onclick=enablePush; return b; };
 // ===== Telegram =====
-async function linkTg(){ try{ const {data,error}=await window.LGX.sb.functions.invoke('lgx-tg',{body:{action:'link'}});
+let tgLinkBusy=false; // ກັນກົດເບີ້ນ/ຍິງຊ້ຳ: ຂໍລະຫັດເທື່ອລະຄັ້ງ
+async function linkTg(){ if(tgLinkBusy) return; tgLinkBusy=true; try{ const {data,error}=await window.LGX.sb.functions.invoke('lgx-tg',{body:{action:'link'}});
     if(error){ let m=error.message; try{ m=(await error.context.json()).message||m; }catch(_){} throw new Error(m); }
     if(confirm('ກົດ OK ເພື່ອເປີດບອທ @'+data.bot+' ໃນ Telegram ແລ້ວກົດ Start\n(ລິ້ງໃຊ້ໄດ້ 10 ນາທີ ແລະ ໃຊ້ໄດ້ຄັ້ງດຽວ)')) window.open(data.url,'_blank','noopener');
-  }catch(e){ alert('ເຊື່ອມ Telegram ບໍ່ສຳເລັດ: '+(e&&e.message||e)); } }
+  }catch(e){ alert('ເຊື່ອມ Telegram ບໍ່ສຳເລັດ: '+(e&&e.message||e)); }finally{ tgLinkBusy=false; } }
 const tgBtn=()=>{ const b=mk('button','btn','💬 ເຊື່ອມ Telegram'); b.type='button'; b.onclick=linkTg; return b; };
 // ເຈົ້າຂອງ: ສົ່ງຍອດໜີ້ (ຄິດໄລ່ດ້ວຍຟັງຊັນດຽວກັບໜ້າເວັບ) ໃຫ້ບອທຕອບ /debt · ເກັບໃນຂໍ້ມູນສ່ວນຕົວຂອງເຈົ້າຂອງ ຄົນອື່ນອ່ານບໍ່ໄດ້
 let snapLast='', snapAt=0;
