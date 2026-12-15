@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-Gz11iDObQUlkqUkj/GMwoJ+IBeWVF5EKMwd/dw7vXNE=' 'sha256-n6XfraZNIovqD4q+6ZH6Q/eR3YaSmbQPS2/ZPmh7RAU=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="02e105e2da99"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-Gz11iDObQUlkqUkj/GMwoJ+IBeWVF5EKMwd/dw7vXNE=' 'sha256-oV2h1wDiAcid2AY5XAuQoWa3X7JZq+j2+ig5ew26ONY=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="cd722fffca85"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -897,8 +897,8 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
     <div class="form" style="justify-content:flex-end"><button class="btn" type="button" id="fdCancelEdit">ປິດ</button><button class="btn" type="button" id="fdSaveDraft">ບັນທຶກຮ່າງ</button><button class="btn primary" type="button" id="fdSaveGo">ບັນທຶກ ແລະ ອອກເອກະສານ</button></div>
     <div id="fdMsg" class="sub" style="font-size:13px" aria-live="polite"></div>
   </div>
-  <div class="panel" id="fdQueueBox" style="margin-bottom:14px"><h3>ລໍຖ້າຜູ້ບໍລິຫານອະນຸມັດ <small class="sub" id="fdQSub"></small> <span class="actions"><button class="btn sm primary" type="button" id="fdQSign">✍ ເຊັນອະນຸມັດທີ່ເລືອກ</button></span></h3>
-    <div class="tbl-wrap"><table class="tbl" id="fdQueue"></table></div></div>
+  <div class="panel" id="fdQueueBox" style="margin-bottom:14px"><h3>ລໍຖ້າຜູ້ບໍລິຫານອະນຸມັດ <small class="sub" id="fdQSub"></small> <span class="actions"><button class="btn sm primary" type="button" id="fdQSign">✍ ເຊັນອະນຸມັດທີ່ເລືອກ</button><button class="btn sm" type="button" id="fdQGo" hidden>ເບິ່ງ ແລະ ເຊັນ →</button></span></h3>
+    <div class="tbl-wrap" id="fdQTbl"><table class="tbl" id="fdQueue"></table></div></div>
   <details class="panel" id="fdDaysBox" style="margin-bottom:14px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">📅 ສະຫຼຸບແຕ່ລະວັນ</summary><div class="tbl-wrap"><table class="tbl" id="fdDays"></table></div></details>
   <div class="panel" id="fdListBox"><h3>ລາຍການເອກະສານ <small class="sub" id="fdListSub"></small> <span class="actions"><button class="btn sm" type="button" id="fdExportX">⬇ Excel</button><button class="btn sm" type="button" id="fdExport">⬇ CSV</button></span></h3><div class="tbl-wrap"><table class="tbl" id="fdList"></table></div></div>
 </div>
@@ -3671,7 +3671,7 @@ function fdStatusOf(d){ if(d.type==='inv'&&d.status==='issued'){ const r=ar.find
 const fdDone=d=>['paid','received','cleared'].includes(fdStatusOf(d))&&!(d.type==='adv'&&d.status==='paid');
 const fdLeft=d=>{ const t=Math.round(fdTot(d).total), r=d.type==='inv'&&ar.find(x=>x.id===d.arId); return r?Math.min(t,Math.max(0,Math.round(outstanding(r)))):t; }; // ຍອດທີ່ຍັງຄ້າງຈິງ
 const fdInDate=d=>{ const day=$('#fdDay').value, m=$('#fdMonth').value; return day?d.date===day:!m||d.date.slice(0,7)===m; };
-function renderDocs(){
+function renderDocs(){ renderDocsQ(); // ຄິວອະນຸມັດ ຂຶ້ນກັບປະເພດທີ່ເລືອກ
   const tb=$('#fdTypes'); tb.innerHTML='<span class="lab">ປະເພດ:</span>'+Object.entries(FD).map(([k,F])=>`<button class="chip" type="button" data-fdt="${k}" aria-pressed="${k===fdType}">${k===fdType?'✓ ':''}${F.n} <span>${fdocs.filter(d=>d.type===k&&d.status!=='cancelled').length}</span></button>`).join('').replaceAll('aria-pressed="true"',fdView?'aria-pressed="false"':'aria-pressed="true"').replace('✓ ',fdView?'':'✓ ')+'<span style="display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="lab" style="border-left:1px solid var(--line);padding-left:12px;margin-left:4px">ລາຍການ:</span>'+[['clr','🧾 ໃບເຄຼຍເງິນ',fdocs.filter(d=>d.type==='adv'&&d.status==='paid').length],['sum','📋 ໃບສະຫຼຸບການຈ່າຍ',psums.filter(x=>x.status==='ok').length]].map(([k,n,c])=>`<button class="chip" type="button" data-fdv="${k}" aria-pressed="${fdView===k}">${fdView===k?'✓ ':''}${n} <span>${c}</span></button>`).join('')+'</span>';
   ['#fdKpis','#fdListBox','#fdDaysBox','#fdMonth','#fdDay','#fdToday','#fdStatus'].forEach(k=>{ $(k).hidden=!!fdView; }); $('#fdNewBtn').hidden=fdView==='clr'||!!fdForm||(fdView==='sum'&&!$('#psForm').hidden); $('#clrBox').hidden=fdView!=='clr'; $('#psBox').hidden=fdView!=='sum'; if(fdView==='clr') renderClr(); if(fdView==='sum') renderPsum();
   const ms=[...new Set(fdocs.map(d=>d.date.slice(0,7)).concat([bizDate.slice(0,7)]))].sort().reverse(), mm=$('#fdMonth'), cm=mm.value; mm.innerHTML='<option value="">ທຸກເດືອນ</option>'+ms.map(m=>`<option value="${m}">${fmtMonth(m)}</option>`).join(''); mm.value=cm===''||ms.includes(cm)?cm:ms[0];
@@ -3757,7 +3757,7 @@ function psHTML(id,paper){ const x=psums.find(y=>y.id===id); if(!x) return ''; i
     ${T.void?`<div class="note">ລາຍການຂີດຂ້າ ${fmt(T.void)} ກີບ ຖືກຍົກເລີກ ບໍ່ນັບລວມ</div>`:''}${x.note?`<div class="note">ໝາຍເຫດ: ${esc(x.note)}</div>`:''}
     <div class="sig" style="grid-template-columns:repeat(3,1fr)">${['ຜູ້ສະຫຼຸບ','ຜູ້ກວດ (ບັນຊີ)','ຜູ້ອຳນວຍການ'].map(l=>`<div><div class="ln"></div><div class="nm">( ................................. )</div><div class="rl">${l}</div><div class="nm">ວັນທີ ...../...../.......</div></div>`).join('')}</div>
     <div class="foot"><span>${esc(CO.en)}</span><span>${esc(x.no)} · ພິມ ${esc(fmtStamp(stamp()))} · ສ້າງໂດຍ ${esc(who(x.by))}</span></div></div>`; }
-function renderDocsQ(){ try{ renderQueue(); }catch(e){} }
+function renderDocsQ(){ try{ renderQueue(); }catch(e){ console.error(e); } }
 $('#fdTypes').addEventListener('click',e=>{ const v=e.target.closest('[data-fdv]'); if(v){ if(fdForm) toast('ຟອມ '+FD[fdForm.type].n+' ຍັງເປີດຢູ່ — ບັນທຶກ ຫຼື ປິດ ກ່ອນ'); fdView=v.dataset.fdv; renderDocs(); return; } const b=e.target.closest('[data-fdt]'); if(!b) return; fdView=''; fdType=b.dataset.fdt; uiSave('fdType',fdType); $('#fdStatus').value=''; if(fdForm&&fdForm.type!==fdType) toast('ຟອມ '+FD[fdForm.type].n+' ຍັງເປີດຢູ່ — ບັນທຶກ ຫຼື ປິດ ກ່ອນ'); renderDocs(); });
 $('#fdStatus').addEventListener('change',renderDocs);
 function fdSetDay(k){ const m=$('#fdMonth'); $('#fdDay').value=k; if(k&&m.value&&m.value!==k.slice(0,7)) m.value=[...m.options].some(x=>x.value===k.slice(0,7))?k.slice(0,7):''; renderDocs(); }
@@ -3858,10 +3858,12 @@ function fdAutoPv(d){ if(d.type!=='po'||fdocs.some(x=>x.fromPo===d.no&&x.status!
 let fdQSel=new Set();
 function renderQueue(){ const Q=fdocs.filter(d=>fdApprType(d.type)&&d.status==='draft').sort((a,b)=>(a.due||a.date).localeCompare(b.due||b.date));
   [...fdQSel].forEach(i=>{ if(!Q.some(d=>d.id===i)) fdQSel.delete(i); });
-  $('#fdQueueBox').hidden=!Q.length; $('#fdQSub').textContent=Q.length+' ໃບ · ລວມ '+fmt(Q.reduce((a,d)=>a+Math.round(fdTot(d).total),0))+' ກີບ'; $('#fdQSign').disabled=!fdQSel.size;
+  /* ໜ້າອິນວອຍ: ຄິວອະນຸມັດເຫຼືອແຖວດຽວ + ປຸ່ມໄປເຊັນ ໃຫ້ເຫັນລາຍການອິນວອຍທັນທີ (ເຈົ້າຂອງ 2026-12-15) */ const short=!fdApprType(fdType);
+  $('#fdQueueBox').hidden=!Q.length||!!fdView; $('#fdQTbl').hidden=short; $('#fdQSign').hidden=short; $('#fdQGo').hidden=!short; $('#fdQSub').textContent=Q.length+' ໃບ · ລວມ '+fmt(Q.reduce((a,d)=>a+Math.round(fdTot(d).total),0))+' ກີບ'; $('#fdQSign').disabled=!fdQSel.size;
   $('#fdQueue').innerHTML=`<tr><th><input type="checkbox" id="fdQAll" aria-label="ເລືອກທັງໝົດ" style="width:auto;min-height:0"${Q.length&&fdQSel.size===Q.length?' checked':''}></th><th>ເລກທີ</th><th>ປະເພດ</th><th>ຈ່າຍໃຫ້ / ຜູ້ສະໜອງ</th><th>ລາຍການ</th><th class="r">ຈຳນວນເງິນ</th><th></th></tr>`+
     Q.map(d=>`<tr><td><input type="checkbox" data-fdq="${d.id}" style="width:auto;min-height:0"${fdQSel.has(d.id)?' checked':''} aria-label="ເລືອກ ${esc(d.no)}"></td><td><b>${esc(d.no)}</b><br><small>${fmtKey(d.due||d.date)}</small></td><td>${esc(FD[d.type].n)}${d.fromPo?'<br><small>ຈາກ '+esc(d.fromPo)+'</small>':''}</td><td>${esc(d.party)}</td><td><small>${esc(d.lines.map(l=>l.d).join(', ').slice(0,80))}</small></td><td class="r"><b>${fmt(Math.round(fdTot(d).total))}</b></td><td style="white-space:nowrap"><button class="btn sm" type="button" data-slip="fdoc:${d.id}">🖨</button> <button class="btn sm primary" type="button" data-sign="fdoc:${d.id}">✍ ເຊັນ</button> <button class="btn sm" type="button" data-fda="cancelled" data-fid="${d.id}">${fdArm==='cancelled'+d.id?'ກົດອີກຄັ້ງ':'ຍົກເລີກ'}</button></td></tr>`).join(''); }
 $('#fdQueue').addEventListener('change',e=>{ if(e.target.id==='fdQAll'){ document.querySelectorAll('[data-fdq]').forEach(c=>{ c.checked=e.target.checked; if(c.checked) fdQSel.add(+c.dataset.fdq); else fdQSel.delete(+c.dataset.fdq); }); } else { const c=e.target.closest('[data-fdq]'); if(!c) return; if(c.checked) fdQSel.add(+c.dataset.fdq); else fdQSel.delete(+c.dataset.fdq); } $('#fdQSign').disabled=!fdQSel.size; });
+$('#fdQGo').onclick=()=>{ const t=Object.keys(FD).find(k=>fdApprType(k)&&fdocs.some(d=>d.type===k&&d.status==='draft')); if(!t) return; fdType=t; uiSave('fdType',t); $('#fdStatus').value=''; renderDocs(); };
 $('#fdQSign').onclick=()=>{ if(!isAdminUser||!fdQSel.size) return; const t={kind:'batch',ids:[...fdQSel]}; openSign(t); fdQSel=new Set(); };
 // Export: ໄຟລ໌ CSV ຂອງເອກະສານຕາມຕົວກອງປັດຈຸບັນ (ເປີດໃນ Excel ໄດ້)
 async function fdExport(xl){ const mm=$('#fdDay').value||$('#fdMonth').value, ss=$('#fdStatus').value;
@@ -4553,10 +4555,10 @@ $('#mtKmForm').addEventListener('submit',e=>{
 });
 
 /* ===== ໂຮງງານ: ລົດເຂົ້າ/ອອກ ===== */
-let facMode=false; try{ facMode=localStorage.getItem('ln.factoryMode')==='1'; }catch(_){}
-if((location.hash||'')==='#factory'){ facMode=true; try{localStorage.setItem('ln.factoryMode','1');}catch(_){} }
+// ໂໝດໂຮງງານ ສະເພາະຕອນເປີດລິ້ງ #factory (ບໍ່ຈຳໃນເຄື່ອງ): ເປີດລິ້ງປົກກະຕິ = ເມນູເຕັມ (ເຈົ້າຂອງ 2026-12-15)
+let facMode=(location.hash||'')==='#factory'; try{ localStorage.removeItem('ln.factoryMode'); }catch(_){}
 function applyFacMode(){ const on=facMode||myRole==='factory'; document.body.classList.toggle('factory-only',on); $('#facModeBar').hidden=!facMode||!isAdminUser; $('#facLink').hidden=!isAdminUser; }
-$('#facExit').onclick=()=>{ facMode=false; try{localStorage.removeItem('ln.factoryMode');}catch(_){} applyFacMode(); showPage('stock'); };
+$('#facExit').onclick=()=>{ facMode=false; applyFacMode(); showPage('stock'); };
 $('#facLink').onclick=()=>{ const u=location.href.split('#')[0]+'#factory'; copyText(u,'ສຳເນົາລິ້ງແລ້ວ · ສົ່ງໃຫ້ພະນັກງານໂຮງງານ (ຕ້ອງແຊຣ໌ສິດ Contributor ໃຫ້ກ່ອນ)'); };
 const facItems=kind=>{const act=products.filter(p=>p.active); return kind==='load_full'?act.map(p=>({pid:p.id,name:p.name,unit:p.unit})):act.filter(isRet).map(p=>({pid:'E:'+p.id,name:emptyName(p),unit:contUnit(p)}));};
 function renderFactory(){
