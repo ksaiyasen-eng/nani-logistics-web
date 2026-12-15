@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-Gz11iDObQUlkqUkj/GMwoJ+IBeWVF5EKMwd/dw7vXNE=' 'sha256-oV2h1wDiAcid2AY5XAuQoWa3X7JZq+j2+ig5ew26ONY=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="cd722fffca85"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-Gz11iDObQUlkqUkj/GMwoJ+IBeWVF5EKMwd/dw7vXNE=' 'sha256-C70b5ypH9MIcwkP5YwqAL6AubGzRM1Bf/JcotGcZWxc=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="305f505a0c2a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -900,7 +900,7 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
   <div class="panel" id="fdQueueBox" style="margin-bottom:14px"><h3>ລໍຖ້າຜູ້ບໍລິຫານອະນຸມັດ <small class="sub" id="fdQSub"></small> <span class="actions"><button class="btn sm primary" type="button" id="fdQSign">✍ ເຊັນອະນຸມັດທີ່ເລືອກ</button><button class="btn sm" type="button" id="fdQGo" hidden>ເບິ່ງ ແລະ ເຊັນ →</button></span></h3>
     <div class="tbl-wrap" id="fdQTbl"><table class="tbl" id="fdQueue"></table></div></div>
   <details class="panel" id="fdDaysBox" style="margin-bottom:14px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">📅 ສະຫຼຸບແຕ່ລະວັນ</summary><div class="tbl-wrap"><table class="tbl" id="fdDays"></table></div></details>
-  <div class="panel" id="fdListBox"><h3>ລາຍການເອກະສານ <small class="sub" id="fdListSub"></small> <span class="actions"><button class="btn sm" type="button" id="fdExportX">⬇ Excel</button><button class="btn sm" type="button" id="fdExport">⬇ CSV</button></span></h3><div class="tbl-wrap"><table class="tbl" id="fdList"></table></div></div>
+  <div class="panel" id="fdListBox"><h3>ລາຍການເອກະສານ <small class="sub" id="fdListSub"></small> <span class="actions"><button class="btn sm" type="button" id="fdExportX">⬇ Excel</button><button class="btn sm" type="button" id="fdExport">⬇ CSV</button></span></h3><details id="fdAllBox" style="margin:0 0 10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">⬇ Export ລວມທຸກປະເພດ (ເລືອກຊ່ວງວັນ)</summary><div class="form" style="align-items:flex-end"><label class="fl">ຈາກວັນທີ<input type="date" id="fdFrom"></label><label class="fl">ຮອດວັນທີ<input type="date" id="fdTo"></label><button class="btn sm primary" type="button" id="fdAllX">⬇ Excel</button><button class="btn sm" type="button" id="fdAll">⬇ CSV</button></div><p class="sub" style="font-size:12px;margin:6px 0 0">ອິນວອຍ · ໃບສັ່ງຈ່າຍ · ໃບຂໍສັ່ງຊື້ · ໃບເບີກ ລວມໃນໄຟລ໌ດຽວ · ທຸກສະຖານະ (ກອງຕໍ່ໃນ Excel ໄດ້)</p></details><div class="tbl-wrap"><table class="tbl" id="fdList"></table></div></div>
 </div>
 
 <!-- ບັດນ້ຳມັນ: ຕິດຕາມການເຕີມທຸກຮອບ -->
@@ -3866,30 +3866,36 @@ $('#fdQueue').addEventListener('change',e=>{ if(e.target.id==='fdQAll'){ documen
 $('#fdQGo').onclick=()=>{ const t=Object.keys(FD).find(k=>fdApprType(k)&&fdocs.some(d=>d.type===k&&d.status==='draft')); if(!t) return; fdType=t; uiSave('fdType',t); $('#fdStatus').value=''; renderDocs(); };
 $('#fdQSign').onclick=()=>{ if(!isAdminUser||!fdQSel.size) return; const t={kind:'batch',ids:[...fdQSel]}; openSign(t); fdQSel=new Set(); };
 // Export: ໄຟລ໌ CSV ຂອງເອກະສານຕາມຕົວກອງປັດຈຸບັນ (ເປີດໃນ Excel ໄດ້)
-async function fdExport(xl){ const mm=$('#fdDay').value||$('#fdMonth').value, ss=$('#fdStatus').value;
-  const L=fdocs.filter(d=>d.type===fdType&&fdInDate(d)&&(!ss||fdStatusOf(d)===ss)).sort((a,b)=>a.date.localeCompare(b.date)||a.no.localeCompare(b.no));
+async function fdExport(xl,all){ const ss=all?'':$('#fdStatus').value, fr=$('#fdFrom').value, to=$('#fdTo').value;
+  if(all&&!(fr&&to&&fr<=to)){ toast('ເລືອກ ຈາກວັນທີ ແລະ ຮອດວັນທີ ໃຫ້ຖືກ'); return; }
+  const mm=all?fr+'_'+to:($('#fdDay').value||$('#fdMonth').value), one=!all&&fdType; // one = ປະເພດດຽວ (ແບບເດີມ)
+  const L=fdocs.filter(d=>(all?d.date>=fr&&d.date<=to:d.type===fdType&&fdInDate(d))&&(!ss||fdStatusOf(d)===ss)).sort((a,b)=>a.date.localeCompare(b.date)||a.no.localeCompare(b.no));
   if(!L.length){ toast('ບໍ່ມີເອກະສານໃຫ້ Export'); return; }
   const ids=[...new Set(L.flatMap(d=>[d.by,d.clr&&d.clr.by,...Object.values(d.sigs||{}).map(g=>g.by)]).filter(i=>i&&!(i in names)))]; if(ids.length&&userApi){ try{ const ps=await userApi.profiles(ids); ids.forEach(i=>{ names[i]=(ps&&ps[i]&&ps[i].name)||''; }); }catch(_){} } // ຊື່ຕ້ອງພ້ອມກ່ອນຂຽນລົງໄຟລ໌
-  const rows=[['ເລກທີ','ປະເພດ','ວັນທີ','ຄົບກຳນົດ',FD[fdType].party,'ທີ່ຢູ່/ຂໍ້ມູນ','ອ້າງອີງ','ລາຍການ','ລວມ','ສ່ວນຫຼຸດ','VAT','ລວມທັງໝົດ','ສະຖານະ','ວິທີຈ່າຍ','ປະເພດຄ່າໃຊ້ຈ່າຍ','ລົດ','ຜູ້ເຊັນ','ຜູ້ສ້າງ','ໝາຍເຫດ']];
+  const PARTY=one?FD[one].party:'ລູກຄ້າ / ຈ່າຍໃຫ້ / ຜູ້ສະໜອງ / ຜູ້ເບີກ', rows=[['ເລກທີ','ປະເພດ','ວັນທີ','ຄົບກຳນົດ',PARTY,'ທີ່ຢູ່/ຂໍ້ມູນ','ອ້າງອີງ','ລາຍການ','ລວມ','ສ່ວນຫຼຸດ','VAT','ລວມທັງໝົດ','ສະຖານະ','ວິທີຈ່າຍ','ປະເພດຄ່າໃຊ້ຈ່າຍ','ລົດ','ຜູ້ເຊັນ','ຜູ້ສ້າງ','ໝາຍເຫດ']];
   L.forEach(d=>{ const T=fdTot(d); rows.push([d.no,FD[d.type].n,d.date,d.due||'',d.party,d.info,d.ref,d.lines.map(l=>l.d+' × '+l.q+(l.u?' '+l.u:'')+' @ '+l.p).join(' | '),Math.round(T.sub),Math.round(T.disc),T.vat,Math.round(T.total),FD_ST[fdStatusOf(d)][0],d.type==='pv'?d.payM:'',d.type==='pv'?veLabel(d.expT):'',d.truck||'',FD[d.type].sig.filter(k=>(d.sigs||{})[k]).map(k=>{ const g=d.sigs[k]; return k+': '+(g.nm||who(g.by))+' '+fmtStamp(g.at); }).join(' | '),who(d.by),d.note]); });
-  if(fdType==='adv'){ rows[0].push('ຕ້ອງເຄຼຍກ່ອນ','ໃຊ້ຈິງ','ຄືນເງິນ','ໄດ້ຮັບເງິນຄືນ','ບໍລິສັດຈ່າຍເພີ່ມ','ຫັກ (ບໍ່ອະນຸມັດຈ່າຍເພີ່ມ)','ໃບສັ່ງຈ່າຍສ່ວນເກີນ','ເຄຼຍເມື່ອ','ເຄຼຍໂດຍ');
+  if(one==='adv'){ rows[0].push('ຕ້ອງເຄຼຍກ່ອນ','ໃຊ້ຈິງ','ຄືນເງິນ','ໄດ້ຮັບເງິນຄືນ','ບໍລິສັດຈ່າຍເພີ່ມ','ຫັກ (ບໍ່ອະນຸມັດຈ່າຍເພີ່ມ)','ໃບສັ່ງຈ່າຍສ່ວນເກີນ','ເຄຼຍເມື່ອ','ເຄຼຍໂດຍ');
     L.forEach((d,i)=>{ const C=d.clr; rows[i+1].push(advClearDue(d),C?C.act:'',C?C.ret:'',C&&C.ret?(C.retOk?'ແມ່ນ':'ຍັງ'):'',C?C.extra:'',C&&C.extraOff?C.extraOff:'',d.extraPv||'',C?fmtStamp(C.at):'',C?who(C.by):''); }); }
-  const csv='﻿'+csvOf(rows), base='nani-'+FD[fdType].pre.toLowerCase()+'-'+(mm||'all'); let name=base+'.csv', data=csv;
+  const csv='﻿'+csvOf(rows), base='nani-'+(one?FD[one].pre.toLowerCase():'docs')+'-'+(mm||'all'); let name=base+'.csv', data=csv;
   if(xl){ let X; try{ X=await slLoadLib(); }catch(_){ toast('ໂຫຼດຕົວສ້າງ Excel ບໍ່ສຳເລັດ (ກວດອິນເຕີເນັດ)'); return; }
     // ແຜ່ນ 1 = ຕໍ່ໃບ, ແຜ່ນ 2 = ແຍກທຸກແຖວລາຍການ (ໃຊ້ລວມຍອດ/ກອງໃນ Excel)
-    const items=[['ເລກທີ','ວັນທີ',FD[fdType].party,'ລາຍລະອຽດ','ຈຳນວນ','ໜ່ວຍ','ລາຄາ/ໜ່ວຍ','ເປັນເງິນ','ສະຖານະ']];
+    const items=[['ເລກທີ','ວັນທີ',PARTY,'ລາຍລະອຽດ','ຈຳນວນ','ໜ່ວຍ','ລາຄາ/ໜ່ວຍ','ເປັນເງິນ','ສະຖານະ']];
     L.forEach(d=>d.lines.forEach(l=>items.push([d.no,d.date,d.party,l.d,l.q,l.u,l.p,Math.round(l.q*l.p),FD_ST[fdStatusOf(d)][0]])));
     const wb=X.utils.book_new(), s1=X.utils.aoa_to_sheet(rows), s2=X.utils.aoa_to_sheet(items);
-    s1['!cols']=[14,14,11,11,24,22,14,40,13,11,11,14,18,13,16,9,30,14,24,...(fdType==='adv'?[13,12,12,12,14,16,16,18,16]:[])].map(w=>({wch:w})); s2['!cols']=[14,11,24,36,9,8,12,14,16].map(w=>({wch:w}));
-    X.utils.book_append_sheet(wb,s1,FD[fdType].pre+' ຕໍ່ໃບ'); X.utils.book_append_sheet(wb,s2,'ລາຍການ');
-    if(fdType==='adv'){ const cl=[['ເລກທີ','ຜູ້ເບີກ','ວັນທີຈ່າຍ','ລາຍລະອຽດທີ່ຈ່າຍຈິງ','ປະເພດຄ່າໃຊ້ຈ່າຍ','ລົດ','ເລກໃບບິນ / ເຫດຜົນ','ຈຳນວນເງິນ']];
+    s1['!cols']=[14,14,11,11,24,22,14,40,13,11,11,14,18,13,16,9,30,14,24,...(one==='adv'?[13,12,12,12,14,16,16,18,16]:[])].map(w=>({wch:w})); s2['!cols']=[14,11,24,36,9,8,12,14,16].map(w=>({wch:w}));
+    X.utils.book_append_sheet(wb,s1,one?FD[one].pre+' ຕໍ່ໃບ':'ທຸກໃບ'); X.utils.book_append_sheet(wb,s2,'ລາຍການ');
+    if(!one){ const sm=[['ປະເພດ','ຈຳນວນໃບ','ລວມທັງໝົດ (ກີບ)','ບໍ່ນັບໃບຍົກເລີກ']]; Object.keys(FD).forEach(k=>{ const A=L.filter(d=>d.type===k); if(!A.length) return; const ok=A.filter(d=>d.status!=='cancelled'); sm.push([FD[k].n,A.length,Math.round(ok.reduce((a,d)=>a+fdTot(d).total,0)),ok.length+' ໃບ']); });
+      const s0=X.utils.aoa_to_sheet(sm); s0['!cols']=[24,10,18,16].map(w=>({wch:w})); X.utils.book_append_sheet(wb,s0,'ສະຫຼຸບ'); }
+    if(L.some(d=>d.type==='adv')){ const cl=[['ເລກທີ','ຜູ້ເບີກ','ວັນທີຈ່າຍ','ລາຍລະອຽດທີ່ຈ່າຍຈິງ','ປະເພດຄ່າໃຊ້ຈ່າຍ','ລົດ','ເລກໃບບິນ / ເຫດຜົນ','ຈຳນວນເງິນ']];
       L.forEach(d=>(d.clr&&d.clr.lines||[]).forEach(l=>cl.push([d.no,d.party,l.date,l.d,veLabel(l.expT),l.truck,l.rc,l.amt])));
       const s3=X.utils.aoa_to_sheet(cl); s3['!cols']=[14,22,11,36,16,9,22,14].map(w=>({wch:w})); X.utils.book_append_sheet(wb,s3,'ເຄຼຍເງິນ'); }
     data=new Blob([X.write(wb,{bookType:'xlsx',type:'array'})]); name=base+'.xlsx'; }
   let dl=null; try{ dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null; }catch(_){}
-  if(dl){ try{ await dl.save({filename:name,data}); toast('Export ແລ້ວ: '+name); logAct('fin','Export '+L.length+' '+FD[fdType].n+' ('+name+')'); save(); return; }catch(e){ if(e&&e.code==='declined') return; } }
+  if(dl){ try{ await dl.save({filename:name,data}); toast('Export ແລ້ວ: '+name); logAct('fin','Export '+L.length+' '+(one?FD[one].n:'ເອກະສານທຸກປະເພດ')+' ('+name+')'); save(); return; }catch(e){ if(e&&e.code==='declined') return; } }
   copyText(csv.slice(1),'ບຣາວເຊີນີ້ດາວໂຫຼດບໍ່ໄດ້ — ຄັດລອກ CSV ໃຫ້ແລ້ວ ວາງໃນ Excel ໄດ້ເລີຍ'); }
 $('#fdExport').onclick=()=>fdExport(false); $('#fdExportX').onclick=()=>fdExport(true);
+$('#fdAll').onclick=()=>fdExport(false,true); $('#fdAllX').onclick=()=>fdExport(true,true);
+$('#fdAllBox').addEventListener('toggle',e=>{ if(e.target.open&&!$('#fdFrom').value){ $('#fdFrom').value=bizDate.slice(0,8)+'01'; $('#fdTo').value=bizDate; } });
 
 /* ===== ແຜນຂົນສົ່ງປະຈຳວັນ ===== */
 const LAO_WD=['ວັນອາທິດ','ວັນຈັນ','ວັນອັງຄານ','ວັນພຸດ','ວັນພະຫັດ','ວັນສຸກ','ວັນເສົາ'];
