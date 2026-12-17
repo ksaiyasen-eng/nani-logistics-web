@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-3yF03+HLJqLKuMq6wTuhrfvCYN2iH9qhc09/DAcsao0=' 'sha256-PbgQRuQ8gJRw7SwjwQNpObFGrhwLembByDxajx+23W8=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="6ed3d79fb260"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-3yF03+HLJqLKuMq6wTuhrfvCYN2iH9qhc09/DAcsao0=' 'sha256-jGooKi2nXma/tTKHyEUA3cmhl34vdfkEPFz2bVjZGgo=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="1ede9de7b9aa"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -817,25 +817,111 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
 </div>
 
 <div id="page-plan" data-pg hidden>
-  <header class="top"><div><h1>ແຜນຂົນສົ່ງປະຈຳວັນ</h1><p class="sub">ຕົວເລກສຳຄັນ ແລະ ພາບລວມທຸກຄັນຢູ່ດ້ານເທິງ (ກົດແຖວລົດເພື່ອໄປການ໌ດຂອງຄັນນັ້ນ) · ຈັດແຜນຄັ້ງດຽວ → ລະບົບແຍກເປັນການ໌ດສັ້ນຂອງແຕ່ລະຄັນ (ບໍ່ສະແດງລາຄາ ສະແດງແຕ່ເງິນທີ່ຕ້ອງເກັບ) → ສົ່ງທາງ WhatsApp / Telegram</p></div>
-    <div class="actions"><input type="date" id="plDate" aria-label="ວັນທີ"><button class="btn" type="button" id="plPrint">🖨 ພິມແຜນ / ເຊັນ</button><button class="btn" type="button" id="plCopyY">ຄັດລອກແຜນມື້ວານ</button><button class="btn" type="button" id="plCopyW"></button><button class="btn primary" type="button" id="plImpBtn">📥 ນຳເຂົ້າຈາກຂໍ້ຄວາມ</button><button class="btn" type="button" id="plTgPost" hidden>📤 ສົ່ງແຜນເຂົ້າກຸ່ມ</button><small class="sub" id="plTgLast" aria-live="polite"></small></div></header>
-  <div class="kpis" id="planKpis"></div>
-  <div id="planAlerts" style="margin:-4px 0 12px"></div>
-  <div class="panel" style="margin-bottom:14px"><h3>🚛 ພາບລວມລົດມື້ນີ້ <small class="sub" id="planOverSub"></small></h3><div class="tbl-wrap"><table class="tbl" id="planOver"></table></div></div>
+  <style>
+  #page-plan .plmenu{padding:6px;gap:0;min-width:240px}
+  #page-plan .plmenu>button,#page-plan .plmenu .btn{background:none;border:0;border-radius:8px;text-align:left;padding:10px 12px;min-height:44px;cursor:pointer;font-size:15px;font-weight:500;display:flex;align-items:center;width:100%;justify-content:flex-start}
+  #page-plan .plmenu>button:hover,#page-plan .plmenu .btn:hover{background:var(--chip)}
+  #page-plan .plmenu>button:disabled{opacity:.5;cursor:default}
+  #page-plan .plmenu hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
+  #page-plan .plmenu>small{padding:0 12px 6px}
+  #page-plan .plmenu pre{max-height:50vh;overflow:auto;margin:0 6px 6px}
+  #page-plan .plsteps{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:-4px 0 12px}
+  #page-plan .plsteps b{color:var(--text)}
+  #page-plan .plsum{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin-bottom:10px}
+  #page-plan .plsum>span{color:var(--muted);font-size:13px}#page-plan .plsum b{font-size:17px;color:var(--text);margin-left:4px}
+  #page-plan .plnote{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;border-radius:10px;padding:6px 12px;margin-bottom:10px;font-size:14px}
+  #page-plan .plnote.warn{background:var(--warn-bg);color:var(--text);border-left:4px solid var(--warn)}
+  #page-plan .plnote.info{background:var(--info-bg);color:var(--text);border-left:4px solid var(--info)}
+  #page-plan .plnote .grow{flex:1;min-width:180px}
+  #page-plan .lnk{background:none;border:0;padding:6px 4px;color:var(--info);cursor:pointer;font-weight:700;text-decoration:underline;min-height:36px}
+  #page-plan .btn.ghost{border-color:transparent;background:none;color:var(--muted)}
+  #page-plan .pllist{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:visible;margin-bottom:12px}
+  #page-plan .lh,#page-plan .trow{display:grid;grid-template-columns:24px 1.1fr 1.6fr .6fr .6fr 1.3fr 1.1fr;gap:8px;align-items:center;padding:0 14px}
+  #page-plan .lh{font-size:12px;color:var(--muted);padding-top:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  #page-plan .r{text-align:right}
+  #page-plan .trow{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;min-height:52px;font-size:14px;color:var(--text)}
+  #page-plan .trow:hover{background:var(--chip)}
+  #page-plan .trow[aria-expanded=true]{background:var(--chip);box-shadow:inset 3px 0 0 var(--brand)}
+  #page-plan .trow .chev{transition:transform .15s;color:var(--muted)}#page-plan .trow[aria-expanded=true] .chev{transform:rotate(90deg)}
+  #page-plan .trow .pl{font-weight:700}#page-plan .trow .dr{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #page-plan .pltr.off .trow{opacity:.6}
+  #page-plan .zero{color:var(--muted)}#page-plan .lbl{display:none}
+  #page-plan .tag.ord{background:var(--info-bg);color:var(--info);font-weight:500}
+  :root:not([data-theme=dark]) #page-plan .tag.ord,:root:not([data-theme=dark]) #page-plan .tag.mid{color:#1d4ed8}
+  #page-plan .ed{padding:14px 16px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+  #page-plan .edhead{display:grid;grid-template-columns:1fr 1fr 160px;gap:10px;margin-bottom:10px}
+  #page-plan .fl{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:500;color:var(--muted);min-width:0}
+  #page-plan .fl>input,#page-plan .fl>select{color:var(--text);width:100%;min-height:40px}
+  #page-plan .fl>input:disabled{background:var(--chip);color:var(--muted)}
+  #page-plan .rnd{margin:12px 0 6px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #page-plan .rnd small{color:var(--muted);font-weight:400;flex:1 1 160px}
+  #page-plan ol.stops{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  #page-plan .stop{display:grid;grid-template-columns:26px 1fr auto auto 92px;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 10px}
+  #page-plan .stop.open{border-color:var(--brand)}
+  #page-plan .stop .no{color:var(--muted);font-size:13px}
+  #page-plan .stop .nm{font-weight:700;font-size:14px;min-width:0}#page-plan .stop .loc{display:block;color:var(--muted);font-size:12px;font-weight:400}
+  #page-plan .stop .it{font-size:14px}#page-plan .stop .cash{font-size:13px;text-align:right}
+  #page-plan .sbtn{display:flex}
+  #page-plan .x{width:44px;height:44px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-size:18px}
+  #page-plan .x:hover{background:var(--chip);color:var(--text)}#page-plan .x.armed{width:auto;min-width:44px;padding:0 8px;font-size:13px;font-weight:700;color:var(--danger);background:var(--danger-bg)}#page-plan .btn.armed{color:var(--danger);border-color:var(--danger)}#page-plan .x.del:hover{background:var(--danger-bg);color:var(--danger)}
+  #page-plan .sedit{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px 10px;padding:8px 6px 6px;border-top:1px dashed var(--line)}
+  #page-plan .sedit .wide{grid-column:1/-1}#page-plan .sedit .items{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+  #page-plan .mono{font-family:ui-monospace,monospace;font-size:13px}
+  #page-plan .empty{color:var(--muted);text-align:center;padding:12px 8px;border:1px dashed var(--line);border-radius:10px;font-size:14px;margin:0}
+  #page-plan .edfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}#page-plan .edfoot .grow{flex:1}
+  #page-plan .ednote{margin-top:10px}
+  #page-plan .addbox{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  #page-plan .addbox .q{position:relative}#page-plan .addbox .q input{width:100%;min-height:44px;font-size:15px}
+  #page-plan .sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);list-style:none;margin:0;padding:4px;max-height:320px;overflow:auto}
+  #page-plan .sugg li{padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px}
+  #page-plan .sugg li[aria-selected=true],#page-plan .sugg li:hover{background:var(--chip)}#page-plan .sugg li small{display:block;color:var(--muted)}
+  #page-plan .draft{display:grid;grid-template-columns:1.6fr 1.4fr .8fr 1.2fr;gap:10px;align-items:end}
+  #page-plan .draft .more,#page-plan .draft .dfoot{grid-column:1/-1}
+  #page-plan .moregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+  #page-plan .mem{color:var(--ok);font-weight:400}#page-plan .newtag{color:var(--warn)}
+  #page-plan .dfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#page-plan .err{color:var(--danger);font-weight:700}
+  #page-plan .plord{margin-bottom:10px}#page-plan .orow{display:grid;grid-template-columns:1fr 170px auto;gap:8px;align-items:end;padding:6px 0;border-top:1px solid var(--line)}
+  #page-plan .plafter{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  #page-plan .plafter>details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+  #page-plan .plafter>details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-weight:500}
+  #page-plan .plin{padding:0 0 12px}
+  @media (max-width:700px){
+    #page-plan .lh{display:none}
+    #page-plan .trow{grid-template-columns:20px 1fr auto;grid-template-areas:"c p st" "c d d" "c n n";padding:8px 12px;row-gap:2px}
+    #page-plan .trow .chev{grid-area:c;align-self:start;margin-top:2px}#page-plan .trow .pl{grid-area:p}#page-plan .trow .st{grid-area:st}
+    #page-plan .trow .dr{grid-area:d;white-space:normal}#page-plan .trow .nums{grid-area:n;display:flex;gap:12px;font-size:13px;flex-wrap:wrap}
+    #page-plan .lbl{display:inline;color:var(--muted)}
+    #page-plan .ed{padding:12px 10px}
+    #page-plan .edhead,#page-plan .sedit,#page-plan .draft,#page-plan .moregrid{grid-template-columns:1fr}
+    #page-plan .dfoot .btn{flex:1 1 100%;justify-content:center}#page-plan .orow{grid-template-columns:1fr}
+    #page-plan .stop{grid-template-columns:22px 1fr auto;grid-template-areas:"no nm b" "no it b" "no ca b"}
+    #page-plan .stop .no{grid-area:no}#page-plan .stop .nm{grid-area:nm}#page-plan .stop .it{grid-area:it}#page-plan .stop .cash{grid-area:ca;text-align:left}#page-plan .stop .sbtn{grid-area:b;flex-direction:column}
+    #page-plan .edfoot>*{flex:1 1 100%}#page-plan .edfoot .grow{display:none}#page-plan .edfoot details.opts>summary{text-align:center}
+  }
+  @media (min-width:701px){#page-plan .trow .nums{display:contents}}
+  @media (max-width:700px),(pointer:coarse){#page-plan .lnk{min-height:44px}#page-plan .fl>input,#page-plan .fl>select{min-height:44px}#page-plan header.top .actions{width:100%}#page-plan header.top .actions input[type=date]{flex:1 1 100%}#page-plan header.top .actions>.btn{flex:1}}
+  </style>
+  <header class="top"><div><h1>ແຜນຂົນສົ່ງປະຈຳວັນ</h1><p class="sub" id="plDay"></p></div>
+    <div class="actions"><input type="date" id="plDate" aria-label="ວັນທີ"><button class="btn" type="button" id="plCopyY">ຄັດລອກແຜນມື້ວານ</button>
+      <details class="opts" id="plMore"><summary aria-label="ຄຳສັ່ງອື່ນ">ອື່ນໆ ▾</summary><div class="optbox plmenu"><button type="button" id="plImpBtn">📥 ນຳເຂົ້າຈາກຂໍ້ຄວາມ</button><button type="button" id="plCopyW"></button><hr><button type="button" id="plPrint">🖨 ພິມແຜນ / ເຊັນ</button><button type="button" id="plTgPost" hidden>📤 ສົ່ງແຜນເຂົ້າກຸ່ມ</button><small class="sub" id="plTgLast" aria-live="polite"></small></div></details></div></header>
+  <p class="plsteps"><b>1</b> ກົດລົດ <span aria-hidden="true">→</span> <b>2</b> ພິມຊື່ຮ້ານ / ລະຫັດ / ເບີໂທ ເພີ່ມຮ້ານ <span aria-hidden="true">→</span> <b>3</b> ສົ່ງການ໌ດໃຫ້ຄົນຂັບ</p>
+  <div class="plsum" id="planKpis" aria-live="polite"></div>
+  <div id="planAlerts"></div>
   <div class="panel" id="plImpBox" hidden style="margin-bottom:14px"><h3>ນຳເຂົ້າແຜນຈາກຂໍ້ຄວາມ <small class="sub">ວາງຂໍ້ຄວາມແຜນທີ່ເຄີຍສົ່ງໃນ WhatsApp / Telegram ໄດ້ເລີຍ</small></h3>
     <textarea id="plImpText" rows="10" style="width:100%;font:13px/1.5 inherit" placeholder="ແຜນທີມຂົນສົ່ງ ວັນທີ 21/10/2026&#10;🚛 ລົດ 1 = ຄົນຂັບ + ຜູ້ຊ່ວຍ&#10;ຮອບເຊົ້າ&#10;- ລູກຄ້າ A 420&#10;1) ລູກຄ້າ B 500ມລ:31ລັງ ລາຄາ:130,000ກີບ ..."></textarea>
     <div class="form" style="margin-top:6px"><button class="btn primary" type="button" id="plImpRead">ອ່ານຂໍ້ຄວາມ</button><button class="btn" type="button" id="plImpClose">ປິດ</button></div>
     <div id="plImpOut"></div></div>
-  <div class="secbar" id="plSecBar" role="group" aria-label="ເລືອກສ່ວນທີ່ສະແດງ"></div>
-  <div class="vgrid" id="plTrucks" data-sec="cards" style="margin-bottom:14px"></div>
+  <div class="pllist" role="list" aria-label="ລົດມື້ນີ້"><div class="lh" aria-hidden="true"><span></span><span>ລົດ</span><span>ຄົນຂັບ</span><span class="r">ຮ້ານ</span><span class="r">18L</span><span class="r">ເງິນສົດຕ້ອງເກັບ</span><span>ການ໌ດ</span></div><div id="plTrucks"></div></div>
   <datalist id="plCust"></datalist>
-  <div class="panel" data-sec="sum" style="margin-bottom:14px"><h3>👥 ສະຫຼຸບສົ່ງເຂົ້າກຸ່ມທີມ · ຂາດ / ລາ <span class="actions" id="plSumBtns"></span></h3>
+  <div class="plafter">
+    <details><summary>👥 ສະຫຼຸບກຸ່ມທີມ · ຂາດ / ລາ · ໝາຍເຫດ</summary><div class="plin"><div class="actions" id="plSumBtns" style="margin-bottom:8px"></div>
     <div class="form"><label style="display:flex;flex-direction:column;gap:2px;flex:1 1 140px">❌ ຂາດ<input data-att="absent" maxlength="120"></label><label style="display:flex;flex-direction:column;gap:2px;flex:1 1 140px">📝 ລາພັກ<input data-att="leave" maxlength="120"></label><label style="display:flex;flex-direction:column;gap:2px;flex:1 1 140px">💉 ປ່ວຍ<input data-att="sick" maxlength="120"></label><label style="display:flex;flex-direction:column;gap:2px;flex:1 1 140px">ລາກິດ<input data-att="personal" maxlength="120"></label><label style="display:flex;flex-direction:column;gap:2px;flex:1 1 140px">👨‍💻 ສະແຕນບາຍ<input data-att="standby" maxlength="120"></label></div>
-    <div class="form"><label style="display:flex;flex-direction:column;gap:2px;flex:1 1 100%">📝 ໝາຍເຫດ<input id="plNoteAll" maxlength="200" placeholder="ເຊັ່ນ ບາງທີມີການປ່ຽນແປງ"></label></div></div>
-  <div class="panel" data-sec="add" style="margin-bottom:14px"><h3>➕ ເພີ່ມລົດໃນແຜນມື້ນີ້ <small class="sub">ເພີ່ມລົດທີ່ບໍ່ມີໃນລາຍຊື່ ເຊັ່ນ ລົດຮ່ວມ / ລົດສາຂາ</small></h3>
+    <div class="form"><label style="display:flex;flex-direction:column;gap:2px;flex:1 1 100%">📝 ໝາຍເຫດ<input id="plNoteAll" maxlength="200" placeholder="ເຊັ່ນ ບາງທີມີການປ່ຽນແປງ"></label></div></div></details>
+    <details><summary>➕ ເພີ່ມລົດ / ລົດຮ່ວມ <small class="sub">ລົດທີ່ບໍ່ມີໃນລາຍຊື່</small></summary><div class="plin">
     <div class="form" style="align-items:center"><label class="fl" style="flex:1 1 200px"><span>ລົດ</span><input id="plAddTruck" list="plTruckList" maxlength="60" placeholder="ຊື່ / ທະບຽນລົດ ເຊັ່ນ ລົດຮ່ວມໂນນຄໍ້"></label><label class="fl" style="flex:1 1 180px"><span>ຄົນຂັບ + ຜູ້ຊ່ວຍ</span><input id="plAddCrew" maxlength="120" ></label>
       <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="plAddFleet" style="width:auto;min-height:0"> ເພີ່ມເຂົ້າລາຍຊື່ລົດຖາວອນ</label><button class="btn" type="button" id="plAddBtn">+ ເພີ່ມລົດ</button></div>
-    <datalist id="plTruckList"></datalist></div>
+    <datalist id="plTruckList"></datalist></div></details>
+  </div>
 </div>
 
 <!-- ເອກະສານການເງິນ: ອິນວອຍ · ໃບສັ່ງຈ່າຍ · ໃບຂໍສັ່ງຊື້ -->
@@ -2270,7 +2356,6 @@ function secBar(page,bar,defs,key,def){ let on=new Set(uiPref(key,def));
 const applyStSecs=secBar('#page-stock','#stSecs',[['|','📝 ບັນທຶກ:'],['tl','ເບີກ / ຄືນ ຕາມລົດ'],['fi','ຮັບຈາກໂຮງງານ'],['rv','ຮັບເຂົ້າ / ນັບສະຕັອກ'],['io','ທີລະລາຍການ / ບັນຈຸ'],['|','📦 ຍອດ:'],['stock','ສະຕັອກສິນຄ້າ'],['tank','ຖັງ / ລັງ ຄ້າງ'],['|','🔍 ກວດ:'],['br','ສາຂາຮັບນ້ຳ'],['rc','ກວດຍອດຕາມລົດ'],['dm','ເສຍຫາຍ (ເດືອນ)'],['mv','ປະຫວັດ']],'stSecs',['tl','fi','stock']);
 const applyFinSecs=secBar('#page-fin','#finSecBar',[['|','💸 ຕ້ອງເຮັດ:'],['pay','ລາຍຈ່າຍຄົບກຳນົດ'],['ar','ລູກໜີ້'],['|','📝 ບັນທຶກ:'],['exp','ຄ່າໃຊ້ຈ່າຍຖ້ຽວລົດ'],['cash','ເງິນສົດຄົນຂັບ'],['|','📊 ລາຍງານ:'],['today','ຜົນງານມື້ນີ້'],['bud','ງົບປະມານ'],['prof','ກຳໄລຕາມສາຍ']],'finSecs',['pay','ar','exp','today']);
 const applyOdSecs=secBar('#page-orders','#odSecBar',[['list','📋 ລາຍການອໍເດີ'],['add','➕ ເພີ່ມອໍເດີ'],['load','🚛 ໂຫຼດແຕ່ລະຄັນ']],'odSecs',['list','add','load']);
-const applyPlanSecs=secBar('#page-plan','#plSecBar',[['cards','📋 ການ໌ດແຕ່ລະຄັນ'],['sum','👥 ສະຫຼຸບກຸ່ມທີມ · ຂາດ/ລາ'],['add','➕ ເພີ່ມລົດ']],'planSecs',['cards','sum']);
 const applyPtSecs=secBar('#page-partner','#ptSecs',[['stmt','ໃບສະຫຼຸບ'],['cash','ຮອບວິ່ງ / ມອບເງິນ'],['set','ຕັ້ງຄ່າ / ເລດ']],'ptSecs',['stmt']);
 const PL_SECS=[['sum','ສະຫຼຸບເດືອນ'],['daily','ລາຍວັນ'],['prod','ຕາມສິນຄ້າ'],['chart','ກຣາຟ'],['cmp','ທຽບເດືອນ'],['ext','ລົດ ສນງ. ເບີກສາງ']];
 let plSecOn=new Set(uiPref('plSecs',['sum','daily']));
@@ -4024,56 +4109,138 @@ function renderPlan(force){ if(!plDate) plDate=bizDate;
   // ບໍ່ວາດໃໝ່ຂະນະພິມ (ກັນເສຍ focus ເວລາມີຂໍ້ມູນຊິງຄ໌ເຂົ້າ)
   $('#plDate').value=plDate; const P=planOf(plDate)||planNew(plDate), prevW=addDays(plDate,-7);
   $('#plCopyW').textContent='ຄັດລອກແຜນ'+wdOf(prevW)+'ກ່ອນ'; $('#plCopyW').disabled=!planOf(prevW); $('#plCopyY').disabled=!planOf(addDays(plDate,-1));
+  $('#plCopyY').classList.toggle('primary',!$('#plCopyY').disabled&&!P.trucks.some(T=>T.rounds.some(r=>r.stops.length))); // ແຜນຫວ່າງ = ປຸ່ມຫຼັກຄື ຄັດລອກມື້ວານ
   if(!$('#page-plan').querySelector('.form input:focus')){ document.querySelectorAll('[data-att]').forEach(i=>{ i.value=(P.att||{})[i.dataset.att]||''; }); $('#plNoteAll').value=P.note||''; }
-  $('#plTgPost').hidden=!plTgCan(); plTgLast(P); $('#plSumBtns').innerHTML=shareBtns(planSummary(P),'sum'); applyPlanSecs(); plOverview(P);
+  $('#plTgPost').hidden=!plTgCan(); plTgLast(P); $('#plSumBtns').innerHTML=shareBtns(planSummary(P),'sum'); 
   $('#plTruckList').innerHTML=fleet.filter(f=>!P.trucks.some(t=>t.truck===f.truck)).map(f=>`<option value="${esc(f.truck)}">`).join('');
   $('#plCust').innerHTML=[...new Set(planDays.flatMap(p=>p.trucks.flatMap(t=>t.rounds.flatMap(r=>r.stops.map(s=>s.c)))).concat(branches.map(b=>'ສາຂາ '+b.name)).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
   const pOpt=products.filter(p=>p.active).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
-  $('#plTrucks').innerHTML=P.trucks.map((T,ti)=>[T,ti]).sort((a,b)=>({work:0,standby:1,off:2})[a[0].status]-({work:0,standby:1,off:2})[b[0].status]).map(([T,ti])=>{ const card=planCard(P,T), changed=T.sent&&T.sent!==planHash(card);
-    return `<div class="vcard" data-pt="${ti}"><h4><span>🚛 ${esc(T.truck)} <button class="btn sm" type="button" data-ptdel="${ti}" title="ເອົາອອກຈາກແຜນມື້ນີ້">${plDelArm===ti?'ກົດອີກຄັ້ງ':'✕'}</button> ${changed?'<span class="tag wait">🔄 ປ່ຽນແປງ ຍັງບໍ່ສົ່ງໃໝ່</span>':T.sent?'<span class="tag done">ສົ່ງແລ້ວ</span>':''}</span><select data-pf="status" aria-label="ສະຖານະ"><option value="work"${T.status==='work'?' selected':''}>ອອກງານ</option><option value="standby"${T.status==='standby'?' selected':''}>ສະແຕນບາຍ</option><option value="off"${T.status==='off'?' selected':''}>ພັກ</option></select></h4>
-      <div class="form"><label class="fl" style="flex:2 1 160px"><span>ຄົນຂັບ + ຜູ້ຊ່ວຍ</span><input data-pf="crew" value="${esc(T.crew)}" ></label><label class="fl" style="flex:2 1 160px"><span>ແຜນ / ເສັ້ນທາງ</span><input data-pf="route" value="${esc(T.route)}" placeholder="ແຜນ / ເສັ້ນທາງ ເຊັ່ນ ແຜນຊຽງດາ"></label></div>
-      ${T.status==='off'?'':T.rounds.map((r,ri)=>{ const ld=roundLoad(r); return `<div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:6px"><div class="form" style="align-items:center;margin:0 0 4px"><b>📦</b><input data-pr="${ri}" value="${esc(r.name)}" style="width:110px;font-weight:700"><small class="sub" style="flex:1">ເບີກ: ${Object.keys(ld).length?Object.entries(ld).map(([p,q])=>esc(pName(p))+' '+fmt(q)).join(' · '):'–'}</small>${Object.keys(ld).length?`<button class="btn sm" type="button" data-pload="${ri}">ເບີກຈາກສາງ</button>`:''}${T.rounds.length>1?`<button class="btn sm" type="button" data-prdel="${ri}">✕</button>`:''}</div>
-        ${r.stops.map((st,si)=>`<div style="margin:4px 0 6px 10px"><div class="form" style="margin:0;align-items:center"><b>${si+1}.</b><input data-ps="${ri}.${si}.cid" value="${esc(st.cid||'')}" placeholder="🆔 ລະຫັດລູກຄ້າ" autocomplete="off" style="flex:1 1 130px;max-width:190px;font-family:ui-monospace,monospace;font-size:13px"><input data-ps="${ri}.${si}.c" value="${esc(st.c)}" list="plCust" placeholder="ຮ້ານ / ລູກຄ້າ / ສາຂາ" style="flex:2 1 150px"><input data-ps="${ri}.${si}.collect" value="${st.collect?fmt(st.collect):''}" inputmode="decimal" placeholder="💰 ເງິນທີ່ຕ້ອງເກັບ" style="flex:1 1 110px"><select data-ps="${ri}.${si}.pm" aria-label="ການຊຳລະ" style="flex:0 1 auto">${pmOpts(st.pm||'')}</select><input data-ps="${ri}.${si}.note" value="${esc(st.note)}" placeholder="⏰ ໝາຍເຫດ / ເວລາເປີດ" style="flex:1 1 130px"><button class="btn sm" type="button" data-psdel="${ri}.${si}">✕</button></div>
-          <div class="form" style="margin:2px 0 0 18px;align-items:center"><input data-ps="${ri}.${si}.vil" value="${esc(st.vil||'')}" placeholder="ບ້ານ" style="flex:1 1 110px;font-size:13px"><input data-ps="${ri}.${si}.dist" value="${esc(st.dist||'')}" placeholder="ເມືອງ" style="flex:1 1 100px;font-size:13px"><input data-ps="${ri}.${si}.tel" value="${esc(st.tel||'')}" inputmode="tel" placeholder="📞 ເບີໂທ" style="flex:1 1 110px;font-size:13px"></div>
-          <div class="form" style="margin:2px 0 0 18px;align-items:center">${st.items.map((it,ii)=>`<span style="display:inline-flex;gap:3px;align-items:center"><label class="fl" style="max-width:150px"><span>ສິນຄ້າ</span><select data-pi="${ri}.${si}.${ii}.pid"><option value="">— ສິນຄ້າ —</option>${pOpt.replace(`value="${esc(it.pid)}"`,`value="${esc(it.pid)}" selected`)}</select></label><label class="fl"><span>ຈຳນວນ</span><input data-pi="${ri}.${si}.${ii}.q" value="${it.q||''}" inputmode="numeric" style="width:64px"></label><label class="fl"><span>ແຖມ</span><input data-pi="${ri}.${si}.${ii}.free" value="${it.free||''}" inputmode="numeric" style="width:52px"></label></span>`).join('')}<button class="btn sm" type="button" data-piadd="${ri}.${si}">+ ສິນຄ້າ</button></div></div>`).join('')}
-        <button class="btn sm" type="button" data-psadd="${ri}" style="margin-left:10px">+ ເພີ່ມຮ້ານ</button></div>`; }).join('')+(T.rounds.length<PL_ROUNDS.length?`<button class="btn sm" type="button" data-pradd style="margin-top:6px">+ ເພີ່ມຮອບ</button>`:'')}
-      <div class="form" style="margin-top:6px"><label class="fl" style="flex:1 1 100%"><span>ໝາຍເຫດສຳລັບຄັນນີ້</span><input data-pf="note" value="${esc(T.note)}" ></label></div>
-      <details style="margin-top:4px"><summary class="sub" style="cursor:pointer;font-size:13px">ເບິ່ງການ໌ດທີ່ຈະສົ່ງ</summary><pre class="out" data-pcard="${ti}">${esc(card)}</pre></details>
-      <div class="form" style="margin-top:6px;justify-content:flex-end" data-pshare="${ti}">${shareBtns(card,'t'+ti)}</div></div>`; }).join(''); }
+  if(plOpen!=null&&!P.trucks[plOpen]) plOpen=null; plMemC=null;
+  $('#plTrucks').innerHTML=P.trucks.map((T,ti)=>[T,ti]).sort((a,b)=>({work:0,standby:1,off:2})[a[0].status]-({work:0,standby:1,off:2})[b[0].status]).map(([T,ti])=>`<div class="pltr${T.status==='off'?' off':''}" role="listitem"><button class="trow" type="button" data-plrow="${ti}" data-plopen="${ti}" aria-expanded="${plOpen===ti}"></button>${plOpen===ti?plEditor(P,T,ti,pOpt):''}</div>`).join('')||'<p class="empty" style="margin:12px">ຍັງບໍ່ມີລົດໃນແຜນ — ຄັດລອກແຜນມື້ວານ ຫຼື ເພີ່ມລົດຢູ່ລຸ່ມສຸດ</p>';
+  plOverview(P); }
+// ລາຍຊື່ລົດ: ແຖວລະຄັນ · ເປີດແກ້ໄຂເທື່ອລະຄັນ (plOpen) · ແກ້ຮ້ານເທື່ອລະຮ້ານ (plStopEd = "ຮອບ.ຮ້ານ")
+let plOpen=null, plStopEd='', plDraft=null, plOrdOpen=false;
+// ອໍເດີລໍຖ້າເລືອກລົດ (ກ່ອງອໍເດີ): ເລືອກລົດ → odConfirm ອັນດຽວກັບໜ້າກ່ອງອໍເດີ
+const plOrdSel={}; // ລົດທີ່ເລືອກໄວ້ຕໍ່ອໍເດີ (ບໍ່ຫາຍຕອນວາດໃໝ່)
+function plOrdPanel(P){ const H=odHist(), tOpt=fleet.map(f=>`<option value="${esc(f.truck)}">${esc(f.truck)}</option>`).join('');
+  return `<div class="panel plord"><h3>ອໍເດີລໍຖ້າເລືອກລົດ <small class="sub">ຈາກກ່ອງອໍເດີ</small></h3>${orders.filter(o=>o.date===P.date&&o.status==='new').map(o=>{ const t=plOrdSel[o.id]??(o.truck||(odHit(H,o)||{}).truck||'');
+    return `<div class="orow"><div><b>${esc(o.c)}</b> <small class="sub">${esc(odItemsTxt(o.items))}${o.vil?' · '+esc(o.vil):''}${o.pm?' · '+PM[o.pm][0]+' '+PM[o.pm][1]:o.collect?' · ເກັບ '+fmt(o.collect):''}</small></div><label class="fl"><span>ລົດ</span><select data-plordt="${o.id}"><option value="">— ເລືອກລົດ —</option>${tOpt.replace(`value="${esc(t)}"`,`value="${esc(t)}" selected`)}</select></label><button class="btn sm" type="button" data-plordput="${o.id}">ໃສ່ລົດ</button></div>`; }).join('')}</div>`; }
+$('#planAlerts').addEventListener('change',e=>{ const s=e.target.closest('[data-plordt]'); if(s) plOrdSel[s.dataset.plordt]=s.value; });
+$('#planAlerts').addEventListener('click',e=>{ if(e.target.closest('[data-plord]')){ plOrdOpen=!plOrdOpen; renderPlan(true); return; }
+  const b=e.target.closest('[data-plordput]'); if(!b||!isAdminUser) return; const o=orders.find(x=>x.id===+b.dataset.plordput), t=$(`[data-plordt="${b.dataset.plordput}"]`).value; if(!o||o.status!=='new') return;
+  if(!t){ toast('ເລືອກລົດກ່ອນ'); return; } o.truck=t; if(!odConfirm(o)){ toast('ໃສ່ລົດບໍ່ໄດ້ — ກວດລົດໃນໜ້າ ກ່ອງອໍເດີ'); return; }
+  renderFin(); renderPlan(true); note('trip','ອໍເດີ '+o.c+' → ລົດ '+o.truck+' (ແຜນ '+fmtKey(o.date)+')'); toast('ໃສ່ '+o.c+' → ລົດ '+o.truck+' ແລ້ວ'); });
+const plLdTxt=ld=>Object.keys(ld).length?Object.entries(ld).map(([p,q])=>esc(pName(p))+' '+fmt(q)).join(' · '):'–';
+const plItemsTxt=st=>st.items.filter(i=>i.pid&&(i.q||i.free)).map(i=>esc(pName(i.pid))+' × '+fmt(i.q)+(i.free?' +ແຖມ '+fmt(i.free):'')).join(', ');
+// ເງິນສົດຕ້ອງເກັບ: ເຄຣດິດ/ໂອນ ແລະ ສະໜັບສະໜູນ ບໍ່ເກັບ (ປິດຊ່ອງ, pmCash ບໍ່ນັບ) · ຕິດໜີ້ = ຊ່ອງນີ້ເປັນຍອດໜີ້ ບໍ່ເກັບມື້ນີ້ (ຄື pmTxt)
+const plCashField=(attr,x)=>{ const nc=x.pm==='credit'||x.pm==='support';
+  return `<label class="fl"><span>${x.pm==='debt'?'📝 ຍອດຕິດໜີ້ (ບໍ່ເກັບມື້ນີ້)':'💰 ເງິນສົດຕ້ອງເກັບ (ກີບ)'}</span><input ${attr} inputmode="decimal" ${nc?`disabled value="" placeholder="${x.pm==='credit'?'ໂອນ/ເຄຣດິດ · ບໍ່ເກັບເງິນສົດ':'ສະໜັບສະໜູນ · ບໍ່ເກັບເງິນ'}"`:`value="${x.collect?fmt(x.collect):''}" placeholder="ບໍ່ເກັບ ປ່ອຍວ່າງ"`}></label>`; };
+function plStopEdit(st,k,pOpt){
+  return `<div class="sedit"><label class="fl"><span>ຮ້ານ / ລູກຄ້າ</span><input data-ps="${k}.c" value="${esc(st.c)}" list="plCust" maxlength="100"></label><label class="fl"><span>ລະຫັດລູກຄ້າ</span><input data-ps="${k}.cid" class="mono" value="${esc(st.cid||'')}" autocomplete="off"></label>${plCashField(`data-ps="${k}.collect"`,st)}<label class="fl"><span>ການຊຳລະ</span><select data-ps="${k}.pm">${pmOpts(st.pm||'')}</select></label>
+    <label class="fl"><span>ບ້ານ</span><input data-ps="${k}.vil" value="${esc(st.vil||'')}" maxlength="60"></label><label class="fl"><span>ເມືອງ</span><input data-ps="${k}.dist" value="${esc(st.dist||'')}" maxlength="60"></label><label class="fl"><span>ເບີໂທ</span><input data-ps="${k}.tel" value="${esc(st.tel||'')}" inputmode="tel" maxlength="30"></label><label class="fl"><span>ໝາຍເຫດ / ເວລາເປີດ</span><input data-ps="${k}.note" value="${esc(st.note)}" maxlength="120"></label>
+    <div class="items wide">${st.items.map((it,ii)=>`<label class="fl"><span>ສິນຄ້າ</span><select data-pi="${k}.${ii}.pid"><option value="">— ສິນຄ້າ —</option>${pOpt.replace(`value="${esc(it.pid)}"`,`value="${esc(it.pid)}" selected`)}</select></label><label class="fl" style="width:90px"><span>ຈຳນວນ</span><input data-pi="${k}.${ii}.q" value="${it.q||''}" inputmode="numeric"></label><label class="fl" style="width:80px"><span>ແຖມ</span><input data-pi="${k}.${ii}.free" value="${it.free||''}" inputmode="numeric"></label>`).join('')}<button class="btn sm" type="button" data-piadd="${k}">+ ສິນຄ້າ</button><span style="flex:1"></span><button class="btn sm" type="button" data-psed="${k}">✓ ແລ້ວ</button></div></div>`; }
+function plStopHtml(st,ri,si,pOpt){ const k=ri+'.'+si, ed=plStopEd===k, loc=[st.vil&&'ບ.'+st.vil,st.dist&&'ມ.'+st.dist,st.tel&&'☎ '+st.tel].filter(Boolean).map(esc).join(' · ');
+  const cash=st.pm?`<span class="zero">${esc(pmTxt(st))}</span>`:st.collect?'ເກັບ '+fmt(st.collect):'<span class="zero">ບໍ່ເກັບເງິນ</span>';
+  return `<li class="stop${ed?' open':''}"><span class="no">${si+1}</span><span class="nm">${esc(st.c||'– ບໍ່ມີຊື່')}${st.oid?' <span class="tag ord">ຈາກອໍເດີ</span>':''}${loc?`<span class="loc">${loc}</span>`:''}${st.note?`<span class="loc">📝 ${esc(st.note)}</span>`:''}</span><span class="it">${plItemsTxt(st)||'<span class="zero">ຍັງບໍ່ມີສິນຄ້າ</span>'}</span><span class="cash">${cash}</span>
+    <span class="sbtn"><button class="x" type="button" data-psed="${k}" aria-expanded="${ed}" aria-label="ແກ້ໄຂ ${esc(st.c)}">✎</button><button class="x del" type="button" data-psdel="${k}" aria-label="ເອົາ ${esc(st.c)} ອອກ">×</button></span>${ed?plStopEdit(st,k,pOpt):''}</li>`; }
+function plEditor(P,T0,ti,pOpt){ const T=T0.rounds.length?T0:{...T0,rounds:[{name:PL_ROUNDS[0],stops:[]}]}, card=planCard(P,T0), multi=T.rounds.length>1, last=T.rounds.length-1, ld0=roundLoad(T.rounds[0]), off=T.status==='off'; // rounds=[] ວາດເປັນ 1 ຮອບຫວ່າງ ໂດຍບໍ່ຂຽນຂໍ້ມູນ
+  return `<div class="ed" data-pt="${ti}" role="region" aria-label="ແກ້ໄຂລົດ ${esc(T.truck)}">
+    <div class="edhead"><label class="fl"><span>ຄົນຂັບ + ຜູ້ຊ່ວຍ</span><input data-pf="crew" value="${esc(T.crew)}" placeholder="ເຊັ່ນ ສົມໃຈ + ແກ້ວ"></label><label class="fl"><span>ແຜນ / ເສັ້ນທາງ</span><input data-pf="route" value="${esc(T.route)}" placeholder="ເຊັ່ນ ແຜນຊຽງດາ"></label><label class="fl"><span>ສະຖານະ</span><select data-pf="status"><option value="work"${T.status==='work'?' selected':''}>ອອກງານ</option><option value="standby"${T.status==='standby'?' selected':''}>ສະແຕນບາຍ</option><option value="off"${off?' selected':''}>ພັກ</option></select></label></div>
+    ${off?'<p class="empty">ລົດຄັນນີ້ພັກ — ປ່ຽນສະຖານະເປັນ "ອອກງານ" ເພື່ອເພີ່ມຮ້ານ</p>':T.rounds.map((r,ri)=>{ const ld=roundLoad(r); return (multi?`<h4 class="rnd">ຮອບ ${ri+1} · ${ri?'ບ່າຍ':'ເຊົ້າ'} <small>ເບີກ: ${plLdTxt(ld)}</small>${Object.keys(ld).length?`<button class="btn sm" type="button" data-pload="${ri}">ເບີກຈາກສາງ</button>`:''}<button class="btn sm ghost" type="button" data-prdel="${ri}" aria-label="ເອົາຮອບ ${ri+1} ອອກ">✕ ເອົາຮອບອອກ</button></h4>`:'')
+      +(r.stops.length?`<ol class="stops">${r.stops.map((st,si)=>plStopHtml(st,ri,si,pOpt)).join('')}</ol>`:`<p class="empty">${ri===last?'ຍັງບໍ່ມີຮ້ານ — ພິມຊື່ຮ້ານ ລະຫັດ ຫຼື ເບີໂທ ຂ້າງລຸ່ມ':'ຍັງບໍ່ມີຮ້ານໃນຮອບນີ້'}</p>`); }).join('')+plAddBox(P,T,ti,pOpt)}
+    <label class="fl ednote"><span>ໝາຍເຫດສຳລັບຄັນນີ້</span><input data-pf="note" value="${esc(T.note)}"></label>
+    <div class="edfoot">${off?'':(T.rounds.length<PL_ROUNDS.length&&T.rounds[last].stops.length?`<button class="lnk" type="button" data-pradd>+ ເພີ່ມຮອບ ${T.rounds.length+1} <small class="sub">(ລົດກັບມາເບີກນ້ຳອີກ)</small></button>`:'')+(!multi&&Object.keys(ld0).length?`<button class="btn sm" type="button" data-pload="0">ເບີກຈາກສາງ <small class="sub">· ${plLdTxt(ld0)}</small></button>`:'')}
+      <span class="grow"></span><button class="btn sm ghost" type="button" data-ptdel="${ti}">${plDelArm===ti?'ກົດອີກຄັ້ງ ເພື່ອເອົາອອກ':'ເອົາລົດອອກຈາກແຜນ'}</button>
+      <details class="opts"><summary>📤 ສົ່ງການ໌ດຄັນນີ້ ▾</summary><div class="optbox plmenu"><div data-pshare="${ti}">${shareBtns(card,'t'+ti)}</div><hr><details><summary class="sub" style="cursor:pointer;padding:8px 12px">ເບິ່ງການ໌ດກ່ອນສົ່ງ</summary><pre class="out" data-pcard="${ti}">${esc(card)}</pre></details></div></details></div></div>`; }
+// ເພີ່ມຮ້ານ: ຊ່ອງຄົ້ນຫາດຽວ (ລະຫັດ / ເບີໂທ / ຊື່) ຈາກຄວາມຈຳລູກຄ້າຂອງກ່ອງອໍເດີ (odMem/odCustOf) → ໃສ່ຮອບລ່າສຸດ
+// ຈຳນວນ ບໍ່ເຕີມໃຫ້ (ບອກແຕ່ "ຄັ້ງກ່ອນ") · ການຊຳລະ ບໍ່ເອົາຈາກຄວາມຈຳ (ກົດ F1)
+let plMemC=null, plHits=[];
+function plCands(){ if(plMemC) return plMemC; const L=odMem(), seen=new Set(), out=[];
+  L.forEach(x=>{ if(!x.c&&!x.cid) return; const k=x.cid?'#'+x.cid:odNorm(x.c)+'|'+odTelKey(x.tel); if(seen.has(k)) return; seen.add(k); out.push(x); });
+  branches.forEach(b=>{ const c='ສາຂາ '+b.name; if(!out.some(x=>x.c===c)) out.push({c}); });
+  return plMemC={L,out}; }
+function plSuggest(inp){ const ti=+inp.closest('[data-pt]').dataset.pt, raw=inp.value, ul=document.getElementById('plsg'+ti); plDraft={ti,q:raw,ri:plDraft&&plDraft.ti===ti?plDraft.ri:undefined};
+  const q=odNorm(raw), dg=raw.replace(/\D/g,''), qc=raw.toUpperCase().replace(/\s+/g,'');
+  if(!raw.trim()){ ul.hidden=true; inp.setAttribute('aria-expanded','false'); return; }
+  plHits=plCands().out.filter(x=>(x.cid&&qc.length>=2&&x.cid.toUpperCase().includes(qc))||(dg.length>=3&&String(x.tel||'').replace(/\D/g,'').includes(dg))||(q&&odNorm(x.c).includes(q))).slice(0,6);
+  ul.innerHTML=plHits.map((x,k)=>{ const it=(x.items||[]).find(i=>i.pid&&i.q); return `<li role="option" id="plop${ti}_${k}" data-pick="${k}" aria-selected="${k===0}">${esc(x.c||x.cid)}<small>${[x.cid,[x.vil,x.dist].filter(Boolean).join(', '),x.tel,it?'ຄັ້ງກ່ອນ '+pName(it.pid)+' × '+fmt(it.q):''].filter(Boolean).map(esc).join(' · ')}</small></li>`; }).join('')
+    +`<li role="option" id="plop${ti}_n" data-pick="new" aria-selected="${!plHits.length}">+ ເພີ່ມຮ້ານໃໝ່ “${esc(raw.trim())}”<small>ບໍ່ມີໃນຄວາມຈຳ</small></li>`;
+  ul.hidden=false; inp.setAttribute('aria-expanded','true'); }
+function plPick(ti,k){ const raw=String(plDraft&&plDraft.q||'').trim(), x=k==='new'?null:plHits[+k], act=products.filter(p=>p.active), tp=tankPids(); let shop;
+  if(x){ const m=odCustOf(x.cid||'',x.c,x.tel,plCands().L)||{}, it=(x.items||[]).find(i=>i.pid&&i.q); shop={c:m.c||x.c||'',cid:m.cid||x.cid||'',vil:m.vil||x.vil||'',dist:m.dist||x.dist||'',tel:m.tel||x.tel||'',last:it?{pid:it.pid,q:it.q}:null}; }
+  else { const ph=/^[\d\s+\-]{6,}$/.test(raw); shop={isNew:1,c:ph?'':raw,cid:'',vil:'',dist:'',tel:ph?raw:'',last:null}; } // ພິມເບີໂທ = ຮ້ານໃໝ່ທີ່ມີເບີ ແຕ່ຍັງບໍ່ມີຊື່
+  const pid=shop.last&&act.some(p=>p.id===shop.last.pid)?shop.last.pid:((act.find(p=>tp.includes(p.id))||act[0]||{}).id||'');
+  plDraft={ti,ri:plDraft&&plDraft.ri,shop,c:shop.c,cid:shop.cid,vil:shop.vil,dist:shop.dist,tel:shop.tel,pid,qty:'',collect:'',pm:'',free:'',note:'',more:null};
+  renderPlan(true); const f=document.querySelector(shop.c?'#pldq':'[data-pd="c"]'); if(f) f.focus(); }
+function plAddBox(P,T,ti,pOpt){ const d=plDraft&&plDraft.ti===ti?plDraft:null, rn=T.rounds.length>1?` · ໃສ່ຮອບ ${(d&&d.ri!=null&&T.rounds[+d.ri]?+d.ri:T.rounds.length-1)+1}`:''; // ຕາມຮອບທີ່ຈະໃສ່ແທ້ (plDraftAdd)
+  if(!d||!d.shop) return `<div class="addbox"><label class="fl" for="plq${ti}"><span>➕ ເພີ່ມຮ້ານ${rn}</span></label><div class="q"><input id="plq${ti}" data-pq role="combobox" aria-expanded="false" aria-controls="plsg${ti}" aria-autocomplete="list" autocomplete="off" placeholder="ພິມຊື່ຮ້ານ, ລະຫັດ ຫຼື ເບີໂທ" value="${esc(d?d.q:'')}"><ul class="sugg" id="plsg${ti}" role="listbox" hidden></ul></div></div>`;
+  const s=d.shop, more=d.more==null?!!s.isNew:d.more, mm=v=>!s.isNew&&v?' <span class="mem">· ຈາກຄວາມຈຳ</span>':'';
+  return `<div class="addbox"><div class="draft">
+    <label class="fl"><span>ຮ້ານ ${s.isNew?'<b class="newtag">· ຮ້ານໃໝ່ — ໃສ່ບ້ານ ເມືອງ ເບີໂທ ຂ້າງລຸ່ມ</b>':`<span class="mem">✓ ລູກຄ້າເກົ່າ${s.cid?' · '+esc(s.cid):''}</span>`}</span><input data-pd="c" value="${esc(d.c)}" maxlength="100"></label>
+    <label class="fl"><span>ສິນຄ້າ</span><select data-pd="pid"><option value="">— ສິນຄ້າ —</option>${pOpt.replace(`value="${esc(d.pid)}"`,`value="${esc(d.pid)}" selected`)}</select></label>
+    <label class="fl"><span>ຈຳນວນ${s.last?` <span class="mem">· ຄັ້ງກ່ອນ ${fmt(s.last.q)}${s.last.pid!==d.pid?' ('+esc(pName(s.last.pid))+')':''}</span>`:''}</span><input id="pldq" data-pd="qty" inputmode="numeric" value="${esc(d.qty)}"></label>
+    ${plCashField('data-pd="collect"',{pm:d.pm,collect:plNum(d.collect)})}
+    <details class="more" data-pdmore${more?' open':''}><summary class="lnk">ລາຍລະອຽດເພີ່ມ <small class="sub">(ບ້ານ ເມືອງ ເບີໂທ ການຊຳລະ ແຖມ ໝາຍເຫດ)</small></summary><div class="moregrid">
+      <label class="fl"><span>ບ້ານ${mm(s.vil)}</span><input data-pd="vil" value="${esc(d.vil)}" maxlength="60"></label><label class="fl"><span>ເມືອງ${mm(s.dist)}</span><input data-pd="dist" value="${esc(d.dist)}" maxlength="60"></label><label class="fl"><span>ເບີໂທ${mm(s.tel)}</span><input data-pd="tel" value="${esc(d.tel)}" inputmode="tel" maxlength="30"></label>
+      <label class="fl"><span>ການຊຳລະ <small>· ໃສ່ຕາມອໍເດີ</small></span><select data-pd="pm">${pmOpts(d.pm)}</select></label><label class="fl"><span>ແຖມ (ຈຳນວນ)</span><input data-pd="free" inputmode="numeric" value="${esc(d.free)}"></label><label class="fl"><span>ໝາຍເຫດ / ເວລາເປີດຮ້ານ</span><input data-pd="note" value="${esc(d.note)}" maxlength="120" placeholder="ເຊັ່ນ ເປີດ 8:00"></label></div></details>
+    <div class="dfoot">${T.rounds.length>1?`<label class="fl"><span>ໃສ່ຮອບ</span><select data-pd="ri">${T.rounds.map((r,ri)=>`<option value="${ri}"${String(d.ri??T.rounds.length-1)===String(ri)?' selected':''}>ຮອບ ${ri+1} · ${ri?'ບ່າຍ':'ເຊົ້າ'}</option>`).join('')}</select></label>`:''}<button class="btn primary" type="button" data-pdok>ເພີ່ມໃສ່ລົດ ${esc(T.truck)}</button><button class="btn ghost" type="button" data-pdx>ຍົກເລີກ</button><small class="err" id="plderr" role="alert"></small></div></div></div>`; }
+function plDraftAdd(){ const d=plDraft; if(!d||!d.shop||!isAdminUser) return; const err=m=>{ const e=document.getElementById('plderr'); if(e) e.textContent=m; }, q=plNum(d.qty), c=String(d.c||'').trim();
+  if(!c){ err('ໃສ່ຊື່ຮ້ານ'); $('[data-pd="c"]').focus(); return; } const pm=pmOk(d.pm), visit=pm==='debt'||!!String(d.note||'').trim(); // ໄປເກັບໜີ້ / ເກັບຕຸກເປົ່າ: ບໍ່ຕ້ອງມີສິນຄ້າ (ຄືໜ້າເກົ່າ)
+  if(!visit&&!d.pid){ err('ເລືອກສິນຄ້າ'); return; } if(!visit&&!(q>0)){ err('ໃສ່ຈຳນວນ (ຫຼາຍກວ່າ 0) — ຖ້າໄປເກັບໜີ້ ຫຼື ເກັບຕຸກເປົ່າ ໃຫ້ເລືອກ ຕິດໜີ້ ຫຼື ໃສ່ໝາຍເຫດ ໃນ ລາຍລະອຽດເພີ່ມ'); $('#pldq').focus(); return; }
+  const ti=d.ti, st={c:c.slice(0,100),...(d.cid?{cid:d.cid}:{}),...(pm?{pm}:{}),...Object.fromEntries(['vil','dist','tel'].map(k=>[k,String(d[k]||'').trim().slice(0,k==='tel'?30:60)]).filter(([,v])=>v)),collect:pm==='credit'||pm==='support'?0:plNum(d.collect),note:String(d.note||'').slice(0,120),items:[d.pid&&q>0?{pid:d.pid,q,free:plNum(d.free)}:{pid:'',q:0,free:0}]};
+  planEdit(P=>{ const R=P.trucks[ti].rounds; if(!R.length) R.push({name:PL_ROUNDS[0],stops:[]}); (R[+d.ri]||R[R.length-1]).stops.push(st); }); plDraft={ti,q:'',ri:d.ri}; renderPlan(true); const f=document.getElementById('plq'+ti); if(f) f.focus();
+  toast('ເພີ່ມ '+st.c+' ໃສ່ລົດ '+((planOf(plDate)||{trucks:[]}).trucks[ti]||{}).truck+' ແລ້ວ'); }
+$('#plTrucks').addEventListener('click',e=>{ const li=e.target.closest('li[data-pick]'); if(li){ plPick(+li.closest('[data-pt]').dataset.pt,li.dataset.pick); return; }
+  if(e.target.closest('[data-pdok]')) plDraftAdd(); else if(e.target.closest('[data-pdx]')){ plDraft={ti:plDraft.ti,q:''}; renderPlan(true); } });
+$('#plTrucks').addEventListener('keydown',e=>{ const el=e.target;
+  if(el.dataset.pq!=null){ const ul=el.parentElement.querySelector('.sugg'), L=[...ul.children], k=L.findIndex(x=>x.getAttribute('aria-selected')==='true');
+    if((e.key==='ArrowDown'||e.key==='ArrowUp')&&!ul.hidden){ e.preventDefault(); const n=Math.max(0,Math.min(L.length-1,k+(e.key==='ArrowDown'?1:-1))); L.forEach((x,j)=>x.setAttribute('aria-selected',String(j===n))); el.setAttribute('aria-activedescendant',L[n].id); }
+    else if(e.key==='Enter'&&!ul.hidden&&L[k]){ e.preventDefault(); plPick(+el.closest('[data-pt]').dataset.pt,L[k].dataset.pick); }
+    else if(e.key==='Escape'){ ul.hidden=true; el.setAttribute('aria-expanded','false'); } }
+  else if(e.key==='Enter'&&el.dataset.pd&&el.tagName==='INPUT'){ e.preventDefault(); plDraftAdd(); } });
+$('#plTrucks').addEventListener('toggle',e=>{ if(e.target.matches('[data-pdmore]')&&plDraft) plDraft.more=e.target.open; },true);
+const plRowHtml=r=>{ const T=r.T, z='<span class="zero">–</span>', st=T.status==='off'?['','ພັກ']:T.status==='standby'?['wait','ສະແຕນບາຍ']:!r.n?['','ຍັງບໍ່ມີຮ້ານ']:r.sent==='ok'?['done','ສົ່ງການ໌ດແລ້ວ ✓']:r.sent==='chg'?['wait','🔄 ປ່ຽນ · ສົ່ງໃໝ່']:['mid','ຍັງບໍ່ສົ່ງການ໌ດ'];
+  return `<span class="chev" aria-hidden="true">›</span><span class="pl">🚛 ${esc(T.truck)}${T.rounds.length>1?` <small class="sub">· ${T.rounds.length} ຮອບ</small>`:''}</span><span class="dr">${T.crew?esc(T.crew):'<span class="zero">— ຍັງບໍ່ມີຄົນຂັບ</span>'}${T.route?' <small class="sub">· '+esc(T.route)+'</small>':''}</span><span class="nums"><span class="r">${r.n?'<span class="lbl">ຮ້ານ </span>'+r.n:z}</span><span class="r">${r.t18?'<span class="lbl">18L </span>'+fmt(r.t18):z}${r.over?' <span class="tag high">ເກີນ</span>':''}</span><span class="r">${r.cash?'<span class="lbl">ເກັບ </span>'+fmt(r.cash):z}${r.cr?` <small class="sub">· ${r.cr} ບໍ່ເກັບສົດ</small>`:''}${r.debt?` <small class="sub">· 📝 ຕິດໜີ້ ${fmt(r.debt)}</small>`:''}</span></span><span class="st"><span class="tag ${st[0]}">${st[1]}</span></span>`; };
 // ພາບລວມ: ຕົວເລກສຳຄັນ · ສິ່ງທີ່ຕ້ອງເຮັດ · ຕາຕະລາງທຸກຄັນ
 function plOverview(P){ const tp=tankPids(), R=P.trucks.map((T,ti)=>{ const card=planCard(P,T), st=T.rounds.flatMap(r=>r.stops), ld={}; T.rounds.forEach(r=>Object.entries(roundLoad(r)).forEach(([p,q])=>ld[p]=(ld[p]||0)+q));
     const f=fleetOf(T.truck), over=T.rounds.some(r=>{ const l=roundLoad(r); return Object.entries(l).some(([p,q])=>{ const j=products.findIndex(x=>x.id===p), c=f&&f.cap&&j>=0?f.cap[j]:0; return c&&q>c; }); });
     return {T,ti,n:st.length,t18:tp.reduce((a,p)=>a+(ld[p]||0),0),oth:Object.entries(ld).filter(([p])=>!tp.includes(p)).reduce((a,[,q])=>a+q,0),cash:st.reduce((a,x)=>a+pmCash(x),0),cr:st.filter(x=>x.pm).length,debt:st.filter(x=>x.pm==='debt').reduce((a,x)=>a+(x.collect||0),0),sent:T.sent?(T.sent===planHash(card)?'ok':'chg'):'',over}; });
   const W=R.filter(r=>r.T.status==='work'), ON=R.filter(r=>r.T.status!=='off'), pend=orders.filter(o=>o.date===P.date&&o.status==='new').length;
-  $('#planKpis').innerHTML=[['ລົດອອກງານ',W.length+' / '+R.length,R.filter(r=>r.T.status==='off').length+' ພັກ · '+R.filter(r=>r.T.status==='standby').length+' ສະແຕນບາຍ',''],['ຮ້ານທີ່ຕ້ອງສົ່ງ',fmt(ON.reduce((a,r)=>a+r.n,0)),'ທຸກຄັນ',''],['ນ້ຳຖັງ 18L',fmt(ON.reduce((a,r)=>a+r.t18,0)),'ສິນຄ້າອື່ນ '+fmt(ON.reduce((a,r)=>a+r.oth,0)),''],
-    ['ເງິນສົດຕ້ອງເກັບ',fmt(ON.reduce((a,r)=>a+r.cash,0)),'ກີບ',''],['ສົ່ງການ໌ດແລ້ວ',ON.filter(r=>r.sent==='ok').length+' / '+ON.length,ON.some(r=>r.sent==='chg')?'ມີການ໌ດປ່ຽນ ຍັງບໍ່ສົ່ງໃໝ່':'',ON.some(r=>r.sent!=='ok')?'neg':'pos'],['ອໍເດີລໍຖ້າເລືອກລົດ',pend,'ກົດເພື່ອໄປກ່ອງອໍເດີ',pend?'neg':'']]
-    .map(([l,v,h,c],i)=>`<${i===5?'button type="button" data-plgo="orders"':'div'} class="kpi ${c}"${i===5?' style="text-align:left;cursor:pointer;font:inherit;color:inherit"':''}><div class="label">${l}</div><div class="val">${v}</div><div class="hint">${esc(h)}</div></${i===5?'button':'div'}>`).join('');
-  const E=W.filter(r=>!r.n), A=[...(E.length?[{t:'🚛 '+E.length+' ຄັນ ອອກງານ ແຕ່ຍັງບໍ່ມີຮ້ານ: '+E.map(r=>r.T.truck).join(', ')+' — ຖ້າບໍ່ວິ່ງ ໃຫ້ຕັ້ງເປັນ "ພັກ"',ti:E[0].ti}]:[]),...ON.filter(r=>r.sent==='chg').map(r=>({t:'🔄 '+r.T.truck+' ປ່ຽນແຜນແລ້ວ — ຍັງບໍ່ໄດ້ສົ່ງການ໌ດໃໝ່',ti:r.ti})),...ON.filter(r=>r.over).map(r=>({t:'⚖ '+r.T.truck+' ບາງຮອບເກີນຄວາມຈຸລົດ',ti:r.ti})),...(pend?[{t:'📥 ອໍເດີ '+pend+' ລາຍການ ລໍຖ້າເລືອກລົດ',go:'orders'}]:[])];
-  $('#planAlerts').innerHTML=A.length?`<div class="banner" style="display:block"><b>⚠ ຕ້ອງດຳເນີນການ (${A.length})</b><ul style="margin:4px 0 0 18px;padding:0">${A.slice(0,6).map(a=>`<li><a href="#" ${a.go?`data-plgo="${a.go}"`:`data-pljump="${a.ti}"`}>${esc(a.t)}</a></li>`).join('')}</ul></div>`:'';
-  $('#planOverSub').textContent=wdOf(P.date)+' '+dmOf(P.date);
-  const ord=r=>({work:0,standby:1,off:2})[r.T.status];
-  $('#planOver').innerHTML='<tr><th>ລົດ</th><th>ຄົນຂັບ / ເສັ້ນທາງ</th><th class="r">ຮ້ານ</th><th class="r">18L</th><th class="r">ອື່ນໆ</th><th class="r">💰 ເກັບ</th><th>ການ໌ດ</th></tr>'+R.slice().sort((a,b)=>ord(a)-ord(b)).map(r=>`<tr data-pljump="${r.ti}" style="cursor:pointer${r.T.status==='off'?';opacity:.5':''}"><td><b>${esc(r.T.truck)}</b>${r.T.status==='off'?' <span class="tag">ພັກ</span>':r.T.status==='standby'?' <span class="tag wait">ສະແຕນບາຍ</span>':''}</td><td><small>${esc(r.T.crew||'–')}${r.T.route?'<br>🗺 '+esc(r.T.route):''}</small></td><td class="r"><b>${r.n||'–'}</b></td><td class="r">${r.t18?fmt(r.t18):'–'}${r.over?' <span class="tag high">ເກີນ</span>':''}</td><td class="r">${r.oth?fmt(r.oth):'–'}</td><td class="r">${r.cash?fmt(r.cash):'–'}${r.cr?`<br><small class="sub">${r.cr} ຮ້ານບໍ່ເກັບເງິນສົດ${r.debt?' · 📝 ຕິດໜີ້ '+fmt(r.debt):''}</small>`:''}</td><td>${r.T.status==='off'?'':r.sent==='ok'?'<span class="tag done">ສົ່ງແລ້ວ</span>':r.sent==='chg'?'<span class="tag wait">ປ່ຽນ · ສົ່ງໃໝ່</span>':'<span class="tag high">ຍັງບໍ່ສົ່ງ</span>'}</td></tr>`).join('');
+  // ສະຫຼຸບແຖວດຽວ: ບໍ່ສະແດງຄ່າ 0
+  const nOff=R.filter(r=>r.T.status==='off').length, nSb=R.filter(r=>r.T.status==='standby').length, sOk=ON.filter(r=>r.sent==='ok').length, cash=ON.reduce((a,r)=>a+r.cash,0);
+  $('#planKpis').innerHTML=[['ລົດອອກງານ',W.length+(nOff||nSb?' <small class="sub">('+[nOff?'ພັກ '+nOff:'',nSb?'ສະແຕນບາຍ '+nSb:''].filter(Boolean).join(' · ')+')</small>':'')],['ຮ້ານ',fmt(ON.reduce((a,r)=>a+r.n,0))],['18L',fmt(ON.reduce((a,r)=>a+r.t18,0))],['ສິນຄ້າອື່ນ',fmt(ON.reduce((a,r)=>a+r.oth,0))],['ເງິນສົດຕ້ອງເກັບ',cash?fmt(cash)+' <small class="sub">ກີບ</small>':''],['ສົ່ງການ໌ດແລ້ວ',sOk?sOk+' / '+ON.length:'']]
+    .filter(([,v])=>v&&v!=='0').map(([l,v])=>`<span>${l}<b>${v}</b></span>`).join('')||'<span>ຍັງບໍ່ມີລົດໃນແຜນ</span>';
+  // ແຈ້ງເຕືອນແຖວດຽວ: ກົດຊື່ລົດ = ເປີດຄັນນັ້ນ
+  const tb=L=>L.map(r=>`<button class="lnk" type="button" data-pljump="${r.ti}">${esc(r.T.truck)}</button>`).join(', '), E=W.filter(r=>!r.n), C=ON.filter(r=>r.sent==='chg'), O=ON.filter(r=>r.over);
+  const A=[E.length?'ຍັງບໍ່ມີຮ້ານ: '+tb(E):'',C.length?'🔄 ປ່ຽນແລ້ວ ຍັງບໍ່ສົ່ງການ໌ດໃໝ່: '+tb(C):'',O.length?'⚖ ເກີນຄວາມຈຸລົດ: '+tb(O):''].filter(Boolean);
+  $('#planAlerts').innerHTML=(A.length?`<div class="plnote warn" role="status"><span class="grow">⚠ ${A.join(' · ')}${E.length?' <small class="sub">— ຖ້າບໍ່ອອກງານ ໃຫ້ຕັ້ງເປັນ "ພັກ"</small>':''}</span></div>`:'')
+    +(pend?`<div class="plnote info"><span class="grow">📥 <b>${pend} ອໍເດີ</b> ລໍຖ້າເລືອກລົດ</span>${isAdminUser?`<button class="lnk" type="button" data-plord aria-expanded="${plOrdOpen}">${plOrdOpen?'ປິດ':'ຈັດໃສ່ລົດ'}</button>`:''}<button class="lnk" type="button" data-plgo="orders">ໄປກ່ອງອໍເດີ</button></div>`+(plOrdOpen&&isAdminUser?plOrdPanel(P):''):'');
+  $('#plDay').textContent=wdOf(P.date)+' '+dmOf(P.date);
+  R.forEach(r=>{ const el=document.querySelector('#plTrucks [data-plrow="'+r.ti+'"]'); if(el) el.innerHTML=plRowHtml(r); });
 }
 $('#page-plan').addEventListener('click',e=>{ const g=e.target.closest('[data-plgo]'); if(g){ e.preventDefault(); if(g.dataset.plgo==='orders'){ $('#odDate').value=plDate; showPage('orders'); } return; }
-  const j=e.target.closest('[data-pljump]'); if(!j||e.target.closest('#plTrucks')) return; e.preventDefault(); applyPlanSecs.show('cards'); const c=document.querySelector(`#plTrucks [data-pt="${j.dataset.pljump}"]`); if(c){ c.scrollIntoView({block:'start'}); c.style.outline='2px solid var(--accent)'; setTimeout(()=>{ c.style.outline=''; },1600); } });
+  const j=e.target.closest('[data-pljump],[data-plopen]'); if(!j) return; e.preventDefault(); const ti=+(j.dataset.pljump??j.dataset.plopen);
+  plOpen=j.dataset.plopen!=null&&plOpen===ti?null:ti; plStopEd=''; plDraft=null; renderPlan(true); const r=document.querySelector(`#plTrucks [data-plrow="${ti}"]`); if(r&&j.dataset.pljump!=null) r.scrollIntoView({block:'start'}); });
 function planEdit(fn,rerender){ if(!isAdminUser) return; const P=planGet(plDate); fn(P); save(); if(rerender) renderPlan(true); else planRefreshCard(P); }
 function planRefreshCard(P){ document.querySelectorAll('#plTrucks [data-pt]').forEach(el=>{ const ti=+el.dataset.pt, T=P.trucks[ti], c=planCard(P,T); const pre=el.querySelector('[data-pcard]'); if(pre) pre.textContent=c; el.querySelector('[data-pshare]').innerHTML=shareBtns(c,'t'+ti); }); $('#plSumBtns').innerHTML=shareBtns(planSummary(P),'sum'); plTgLast(P); plOverview(P); }
 const plNum=v=>{ const n=Number(String(v).replace(/,/g,'')); return Number.isFinite(n)&&n>=0?n:0; };
 $('#plTrucks').addEventListener('input',e=>{ const el=e.target, box=el.closest('[data-pt]'); if(!box) return; const ti=+box.dataset.pt;
+  if(el.dataset.pq!=null){ plSuggest(el); return; } if(el.dataset.pd){ if(plDraft) plDraft[el.dataset.pd]=el.value; return; }
   if(el.dataset.pf&&el.tagName==='INPUT') planEdit(P=>{ P.trucks[ti][el.dataset.pf]=el.value.slice(0,el.dataset.pf==='note'?200:120); });
   else if(el.dataset.pr!=null) planEdit(P=>{ P.trucks[ti].rounds[+el.dataset.pr].name=el.value.slice(0,30); });
   else if(el.dataset.ps){ const [ri,si,k]=el.dataset.ps.split('.'); planEdit(P=>{ const st=P.trucks[ti].rounds[+ri].stops[+si]; if(k==='pm'){ if(pmOk(el.value)) st.pm=el.value; else delete st.pm; } else if(k==='vil'||k==='dist'||k==='tel'){ const v=el.value.trim().slice(0,k==='tel'?30:60); if(v) st[k]=v; else delete st[k]; } else if(k==='cid'){ const v=el.value.toUpperCase().replace(/\s+/g,'').slice(0,40); if(v) st.cid=v; else delete st.cid; } else st[k]=k==='collect'?plNum(el.value):el.value.slice(0,k==='c'?100:120); }); }
   else if(el.dataset.pi&&el.tagName==='INPUT'){ const [ri,si,ii,k]=el.dataset.pi.split('.'); planEdit(P=>{ P.trucks[ti].rounds[+ri].stops[+si].items[+ii][k]=plNum(el.value); }); } });
 $('#plTrucks').addEventListener('change',e=>{ const el=e.target, box=el.closest('[data-pt]'); if(!box) return; const ti=+box.dataset.pt;
+  if(el.dataset.pd==='pm'){ if(plDraft) plDraft.pm=el.value; renderPlan(true); const f=document.querySelector('[data-pd="pm"]'); if(f) f.focus(); return; }
   if(el.dataset.pf==='status') planEdit(P=>{ P.trucks[ti].status=el.value; },true);
   else if(el.dataset.pi&&el.tagName==='SELECT'){ const [ri,si,ii]=el.dataset.pi.split('.'); planEdit(P=>{ P.trucks[ti].rounds[+ri].stops[+si].items[+ii].pid=el.value; },true); }
   else if(el.dataset.ps||el.dataset.pi||el.dataset.pr!=null) renderPlan(true); });
 $('#plTrucks').addEventListener('click',e=>{ const b=e.target.closest('button,a'); if(!b) return; const box=b.closest('[data-pt]'), ti=box?+box.dataset.pt:-1, d=b.dataset;
-  if(d.psadd!=null) planEdit(P=>{ P.trucks[ti].rounds[+d.psadd].stops.push({c:'',collect:0,note:'',items:[{pid:'',q:0,free:0}]}); },true);
-  else if(d.piadd){ const [ri,si]=d.piadd.split('.'); planEdit(P=>{ P.trucks[ti].rounds[+ri].stops[+si].items.push({pid:'',q:0,free:0}); },true); }
-  else if(d.psdel){ const [ri,si]=d.psdel.split('.'); planEdit(P=>{ P.trucks[ti].rounds[+ri].stops.splice(+si,1); },true); }
+  if(d.piadd){ const [ri,si]=d.piadd.split('.'); planEdit(P=>{ P.trucks[ti].rounds[+ri].stops[+si].items.push({pid:'',q:0,free:0}); },true); }
+  else if(d.psed){ plStopEd=plStopEd===d.psed?'':d.psed; renderPlan(true); }
+  else if(d.psdel){ const [ri,si]=d.psdel.split('.'); plStopEd=''; planEdit(P=>{ P.trucks[ti].rounds[+ri].stops.splice(+si,1); },true); }
   else if(d.pradd!=null) planEdit(P=>{ const R=P.trucks[ti].rounds; R.push({name:PL_ROUNDS[R.length]||'ຮອບ '+(R.length+1),stops:[]}); },true);
-  else if(d.prdel) planEdit(P=>{ P.trucks[ti].rounds.splice(+d.prdel,1); },true);
+  else if(d.prdel) planEdit(P=>{ P.trucks[ti].rounds.splice(+d.prdel,1); },true); // psdel/prdel ຢູ່ໃນ ARM_ATTRS: ກົດ 2 ຄັ້ງ ("ກົດອີກຄັ້ງ") ກ່ອນລົບ
   else if(d.pload){ const P=planGet(plDate), T=P.trucks[ti], ld=roundLoad(T.rounds[+d.pload]); showPage('stock'); setTimeout(()=>{ $('#tlMode').value='out'; $('#tlMode').dispatchEvent(new Event('change')); if(fleetOf(T.truck)||$('#tlTruck').value===TL_SELF){ if(fleetOf(T.truck)) $('#tlTruck').value=T.truck; else $('#tlTruck').selectedIndex=0; $('#tlTruck').dispatchEvent(new Event('change')); } /* ບໍ່ໃຫ້ແຜນລົດ ຖືກບັນທຶກເປັນ ສາຂາມາເບີກເອງ */ $('#tlDate').value=plDate;
       Object.entries(ld).forEach(([pid,q])=>{ const i=document.querySelector('#tlGrid [data-tl="'+pid+'"]'); if(i){ i.value=q; i.dispatchEvent(new Event('input',{bubbles:true})); } }); $('#tlNote').value=(T.route||'')+' '+T.rounds[+d.pload].name; toast('ໃສ່ຈຳນວນເບີກໃຫ້ແລ້ວ — ກວດ ແລ້ວກົດ ບັນທຶກ'); },60); } });
 // ກົດສົ່ງ/ຄັດລອກ → ຈື່ວ່າການ໌ດນີ້ສົ່ງແລ້ວ (ຖ້າແກ້ທີຫຼັງ ຈະຂຶ້ນ 🔄)
@@ -4083,7 +4250,7 @@ document.getElementById('page-plan').addEventListener('click',async e=>{ const a
   if(key!=='sum'&&isAdminUser){ P.trucks[+key.slice(1)].sent=planHash(text); save(); setTimeout(()=>renderPlan(true),300); } });
 document.querySelectorAll('[data-att]').forEach(i=>i.addEventListener('input',()=>planEdit(P=>{ P.att[i.dataset.att]=i.value.slice(0,120); })));
 $('#plNoteAll').addEventListener('input',e=>planEdit(P=>{ P.note=e.target.value.slice(0,200); }));
-$('#plDate').addEventListener('change',e=>{ plDate=e.target.value||bizDate; renderPlan(true); });
+$('#plDate').addEventListener('change',e=>{ plDate=e.target.value||bizDate; plOpen=null; plStopEd=''; plDraft=null; renderPlan(true); });
 function planCopyFrom(src){ const S=planOf(src); if(!S||!isAdminUser) return; const P=planGet(plDate), C=JSON.parse(JSON.stringify(S));
   P.trucks=C.trucks.map(t=>Object.assign(t,{sent:'',tg:''})); delete P.tgSum; delete P.tgAt; P.note=C.note; delete P.sigs; save(); renderPlan(true); note('trip','ຄັດລອກແຜນຂົນສົ່ງ '+dmOf(src)+' → '+dmOf(plDate)); }
 // ສົ່ງແຜນເຂົ້າກຸ່ມ Telegram ທີມຂົນສົ່ງ ຜ່ານບອທ (lgx-tg plan_post): ຄັ້ງທຳອິດ ສະຫຼຸບ + ການ໌ດທຸກຄັນທີ່ອອກງານ · ກົດຊ້ຳ = ສົ່ງສະເພາະທີ່ປ່ຽນ (🔄)
@@ -4111,6 +4278,8 @@ $('#plTgPost').onclick=async()=>{ const b=$('#plTgPost'), P=planOf(plDate); if(!
   L.slice(0,n).forEach(x=>x.done()); if(n){ const Q=planOf(P.date); if(Q) Q.tgAt=new Date().toISOString(); save(); note('trip','ສົ່ງແຜນ '+fmtKey(P.date)+' ເຂົ້າກຸ່ມ Telegram '+n+' ຂໍ້ຄວາມ'); } const part=!msg&&n<L.length;
   b.disabled=false; b.textContent=PL_TG_LBL; renderPlan(true);
   toast(part?'ສົ່ງໄດ້ '+n+'/'+L.length+' · ກົດອີກຄັ້ງເພື່ອສົ່ງສ່ວນທີ່ເຫຼືອ':msg?(n?'ສົ່ງໄດ້ '+n+'/'+L.length+' · ':'')+'⚠ ສົ່ງບໍ່ສຳເລັດ: '+msg:'✓ ສົ່ງແຜນເຂົ້າກຸ່ມແລ້ວ '+n+' ຂໍ້ຄວາມ'); };
+$('#page-plan').addEventListener('click',e=>{ document.querySelectorAll('#page-plan details.opts[open]').forEach(d=>{ if(!d.contains(e.target)||(e.target.closest('.plmenu>button')&&e.target.id!=='plTgPost')) d.open=false; }); });
+document.addEventListener('click',e=>{ if(!e.target.closest('#page-plan')) document.querySelectorAll('#page-plan details.opts[open]').forEach(d=>d.open=false); });
 $('#plCopyY').onclick=()=>planCopyFrom(addDays(plDate,-1)); $('#plCopyW').onclick=()=>planCopyFrom(addDays(plDate,-7));
 
 /* ===== ນຳເຂົ້າແຜນຈາກຂໍ້ຄວາມ + ເພີ່ມລົດ ===== */
@@ -4181,7 +4350,7 @@ $('#plAddBtn').onclick=()=>{ if(!isAdminUser) return; const nm0=$('#plAddTruck')
   renderFin(); renderPlan(true); note('trip','ເພີ່ມລົດ '+name+' ໃນແຜນ '+dmOf(plDate)); };
 $('#plTrucks').addEventListener('click',e=>{ const b=e.target.closest('[data-ptdel]'); if(!b||!isAdminUser) return; e.stopPropagation(); const ti=+b.dataset.ptdel;
   if(plDelArm!==ti){ plDelArm=ti; renderPlan(true); setTimeout(()=>{ if(plDelArm===ti){ plDelArm=null; renderPlan(true); } },4000); return; }
-  plDelArm=null; const P=planGet(plDate), t=P.trucks.splice(ti,1)[0]; save(); renderPlan(true); if(t) note('trip','ເອົາລົດ '+t.truck+' ອອກຈາກແຜນ '+dmOf(plDate)); },true);
+  plDelArm=null; plOpen=null; const P=planGet(plDate), t=P.trucks.splice(ti,1)[0]; save(); renderPlan(true); if(t) note('trip','ເອົາລົດ '+t.truck+' ອອກຈາກແຜນ '+dmOf(plDate)); },true);
 // ໜ້າລົດ: ເພີ່ມລົດຖາວອນ
 $('#flAddBtn').onclick=()=>{ if(!isAdminUser) return; const t=$('#flAddTruck').value.trim(); if(!t){ toast('ໃສ່ທະບຽນ / ຊື່ລົດ'); return; } if(fleetOf(t)){ toast('ມີລົດຄັນນີ້ແລ້ວ'); return; }
   veAddVehicle(t); const f=fleetOf(t); f.type=$('#flAddType').value.trim(); f.driver=$('#flAddDriver').value.trim(); f.assistant=$('#flAddAsst').value.trim(); f.cap=products.map(()=>0);
