@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-3yF03+HLJqLKuMq6wTuhrfvCYN2iH9qhc09/DAcsao0=' 'sha256-jGooKi2nXma/tTKHyEUA3cmhl34vdfkEPFz2bVjZGgo=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="9f7b3d26b597"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-3yF03+HLJqLKuMq6wTuhrfvCYN2iH9qhc09/DAcsao0=' 'sha256-MDVjJvtCTlsGwIeG3cDMLK9+e/DhVTlxH6YV1Mn0oVg=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="eb2eb9f35e29"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -443,7 +443,7 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
 #slipPrev.fit,#slipPrev.full{cursor:zoom-in} #slipPrev.full{cursor:zoom-out}
 #slipPrev.fit::before,#slipPrev.full::before{content:'ແຕະເອກະສານ ເພື່ອເບິ່ງໃຫຍ່';display:block;position:sticky;left:0;font-size:12px;color:#555;text-align:center;padding:4px;background:#f3f3f3}
 #slipPrev.full::before{content:'ແຕະອີກເທື່ອ ເພື່ອເບິ່ງທັງແຜ່ນ'}
-@media (max-width:600px){ #slipSign,#slipPdf,#slipXl,#slipWin{flex:1 1 40%} #slipPrint{flex:1 1 100%} }
+@media (max-width:600px){ #slipSign,#slipShare,#slipPdf,#slipXl,#slipWin{flex:1 1 40%} #slipPrint{flex:1 1 100%} }
 @media print{
   body{display:block!important;background:#fff!important}
   body>*:not(#printArea){display:none!important}
@@ -1493,7 +1493,7 @@ body.factory-only nav a:not([data-page="factory"]),body.factory-only #sampleBann
     <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="slipAuto" style="width:auto;min-height:0"> ເປີດໜ້ານີ້ທຸກຄັ້ງຫຼັງບັນທຶກ</label>
   </div>
   <div id="slipPrev"></div>
-  <div class="row-end"><button class="btn" type="button" id="slipSign">✍ ລົງລາຍເຊັນ</button><button class="btn" type="button" id="slipPdf" hidden>📄 ບັນທຶກ PDF</button><button class="btn" type="button" id="slipXl" hidden>📊 Excel</button><button class="btn" type="button" id="slipWin">ເປີດໜ້າພິມໃນແຖບໃໝ່</button><button class="btn primary" type="button" id="slipPrint">🖨 ພິມ</button></div>
+  <div class="row-end"><button class="btn" type="button" id="slipSign">✍ ລົງລາຍເຊັນ</button><button class="btn" type="button" id="slipShare" hidden>📤 ແບ່ງປັນ PDF</button><button class="btn" type="button" id="slipPdf" hidden>📄 ດາວໂຫຼດ PDF</button><button class="btn" type="button" id="slipXl" hidden>📊 Excel</button><button class="btn" type="button" id="slipWin">ເປີດໜ້າພິມໃນແຖບໃໝ່</button><button class="btn primary" type="button" id="slipPrint">🖨 ພິມ</button></div>
   <p class="sub" id="slipHint" style="font-size:12px;margin:8px 0 0">ເຊື່ອມເຄື່ອງພິມກັບຄອມ/ມືຖືກ່ອນ (USB, Wi‑Fi ຫຼື Bluetooth) ແລ້ວກົດ ພິມ → ເລືອກເຄື່ອງພິມໃນໜ້າຕ່າງພິມຂອງບຣາວເຊີ</p>
 </div></div>
 
@@ -3582,7 +3582,7 @@ function planHTML(date){ const P=planDays.find(p=>p.date===date); if(!P) return 
     <div class="foot">ພິມ ${esc(fmtStamp(stamp()))} · ${no}</div></div>`; }
 let slipRef=null;
 const slipPage=p=>p==='r80'?'@page{size:80mm auto;margin:2mm}':p==='a5'?'@page{size:A5;margin:8mm}':'@page{size:A4;margin:8mm}';
-function openSlip(ref){ slipRef=ref; slipFull=false; const pl=String(ref).startsWith('plan:'); $('#slipTitle').textContent=pl?'ພິມໃບແຜນຂົນສົ່ງ':/^(fdoc|psum):/.test(ref)?'ພິມເອກະສານການເງິນ':'ພິມເອກະສານເຊັນຮັບ'; $('#slipPaper').options[0].textContent=pl||/^(fdoc|psum):/.test(ref)?'A4':'A4 · 2 ສຳເນົາ (ສາງ + ຄົນຂັບ)'; $('#slipPaper').value=pl?'a4':uiPref('slipPaper','a4'); $('#slipAuto').checked=uiPref('slipAuto',true); $('#slipSign').hidden=String(ref).startsWith('psum:'); $('#slipPdf').hidden=$('#slipXl').hidden=!/^(fdoc|psum):/.test(ref); renderSlip(); $('#slipModal').hidden=false; fitSlip(); $('#slipPrint').focus(); }
+function openSlip(ref){ slipRef=ref; slipFull=false; const pl=String(ref).startsWith('plan:'); $('#slipTitle').textContent=pl?'ພິມໃບແຜນຂົນສົ່ງ':/^(fdoc|psum):/.test(ref)?'ພິມເອກະສານການເງິນ':'ພິມເອກະສານເຊັນຮັບ'; $('#slipPaper').options[0].textContent=pl||/^(fdoc|psum):/.test(ref)?'A4':'A4 · 2 ສຳເນົາ (ສາງ + ຄົນຂັບ)'; $('#slipPaper').value=pl?'a4':uiPref('slipPaper','a4'); $('#slipAuto').checked=uiPref('slipAuto',true); $('#slipSign').hidden=String(ref).startsWith('psum:'); $('#slipPdf').hidden=$('#slipXl').hidden=!/^(fdoc|psum):/.test(ref); $('#slipShare').hidden=$('#slipPdf').hidden||!pdfCanShare(); $('#slipHint').innerHTML=slipHint0; renderSlip(); $('#slipModal').hidden=false; fitSlip(); $('#slipPrint').focus(); }
 function renderSlip(){ $('#slipPrev').innerHTML=slipHTML(slipRef,$('#slipPaper').value); fitSlip(); }
 // ຈໍແຄບ (ໂທລະສັບ): ຍໍ້ເອກະສານໃຫ້ເຫັນທັງແຜ່ນ · ແຕະເພື່ອເບິ່ງຂະໜາດຈິງ · ພິມ/PDF ໃຊ້ #printArea ບໍ່ກະທົບ
 let slipFull=false;
@@ -3603,11 +3603,67 @@ $('#slipWin').onclick=()=>{ const p=$('#slipPaper').value, html=slipHTML(slipRef
   const w=window.open('','_blank'); if(!w){ $('#slipHint').innerHTML='<span class="tag wait">ບຣາວເຊີບລັອກແຖບໃໝ່</span> ກົດ <b>Ctrl+P</b> (Mac: <b>⌘+P</b>) ເພື່ອພິມຈາກໜ້ານີ້'; return; }
   w.document.write('<!doctype html><html lang="lo"><head><meta charset="utf-8"><title>'+esc(slipLabel(slipRef))+'</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#fff}'+(css?css[0].replace('#slipPrev',''):'')+'\n'+slipPage(p)+'</style></head><body>'+html+'<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>'); w.document.close(); };
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-slip]'); if(!b) return; openSlip(b.dataset.slip); });
-// PDF: ໃຊ້ໜ້າຕ່າງພິມຂອງບຣາວເຊີ (ເລືອກ "ບັນທຶກເປັນ PDF") · ຊື່ແຖບ = ຊື່ໄຟລ໌ PDF
+// PDF ສຳຮອງ (ໂຫຼດຕົວສ້າງ PDF ບໍ່ໄດ້): ໃຊ້ໜ້າຕ່າງພິມຂອງບຣາວເຊີ (ເລືອກ "ບັນທຶກເປັນ PDF") · ຊື່ແຖບ = ຊື່ໄຟລ໌ PDF
 let slipOldTitle='';
-$('#slipPdf').onclick=()=>{ if(!slipOldTitle) slipOldTitle=document.title; const back=()=>{ if(slipOldTitle){ document.title=slipOldTitle; slipOldTitle=''; } }; document.title=String(slipLabel(slipRef)||'nani-doc').replace(/[\\/:*?"<>|]/g,'-'); window.addEventListener('afterprint',back,{once:true}); setTimeout(back,60000);
+function slipPdfPrint(){ if(!slipOldTitle) slipOldTitle=document.title; const back=()=>{ if(slipOldTitle){ document.title=slipOldTitle; slipOldTitle=''; } }; document.title=String(slipLabel(slipRef)||'nani-doc').replace(/[\\/:*?"<>|]/g,'-'); window.addEventListener('afterprint',back,{once:true}); setTimeout(back,60000);
   const t0=Date.now(); $('#slipPrint').onclick(); if(Date.now()-t0<250) return; // ພິມບໍ່ເປີດ → ເກັບຄຳເຕືອນຂອງ ພິມ ໄວ້ (ເກນດຽວກັນ)
   $('#slipHint').innerHTML='<b>ບັນທຶກ PDF:</b> ໃນໜ້າຕ່າງພິມ ເລືອກເຄື່ອງພິມເປັນ <b>"Save as PDF" / "ບັນທຶກເປັນ PDF"</b> (ມືຖື: ກົດ ແບ່ງປັນ → ພິມ → ບັນທຶກ/ແບ່ງປັນເປັນ PDF) ແລ້ວແນບສົ່ງທາງ WhatsApp ຫຼື ອີເມວ'; };
+// PDF ເປັນໄຟລ໌ແທ້: ແປງເອກະສານເປັນຮູບ (html2canvas) ແລ້ວຫໍ່ເປັນ PDF ເອງ — ເຫັນຄືກັບໜ້າພິມ ລວມໂລໂກ້ QR ລາຍເຊັນ (Excel ບໍ່ມີຮູບ)
+// ມືຖື/ເຄື່ອງທີ່ແບ່ງປັນໄຟລ໌ໄດ້: ປຸ່ມ ແບ່ງປັນ PDF (WhatsApp, Telegram, ອີເມວ…) · ຄອມ: ດາວໂຫຼດ PDF ລົງ Downloads ແລ້ວແນບສົ່ງ
+const slipHint0=$('#slipHint').innerHTML;
+let pdfLib=null, pdfCache=null;
+function pdfLoadLib(){ if(window.html2canvas) return Promise.resolve(window.html2canvas); if(pdfLib) return pdfLib;
+  pdfLib=new Promise((ok,no)=>{const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'; sc.integrity='sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H'; sc.crossOrigin='anonymous'; sc.onload=()=>window.html2canvas?ok(window.html2canvas):no(new Error('h2c')); sc.onerror=()=>{pdfLib=null; no(new Error('load'));}; document.head.appendChild(sc);});
+  return pdfLib; }
+function pdfCanShare(){ try{ return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:[new File([new Uint8Array(1)],'t.pdf',{type:'application/pdf'})]})); }catch(_){ return false; } }
+const PDF_PAPER={a4:[210,297,8],a5:[148,210,8],r80:[80,0,2]}; // mm: ກວ້າງ · ສູງ (0 = ຍາວຕາມເນື້ອໃນ) · ຂອບ — ຄືກັບ slipPage
+// PDF 1.4 ທີ່ 1 ໜ້າ = 1 ຮູບ JPEG ເຕັມໜ້າ
+function pdfBlob(pages){ const enc=new TextEncoder(), parts=[], offs=[]; let len=0;
+  const put=x=>{ const b=typeof x==='string'?enc.encode(x):x; parts.push(b); len+=b.length; };
+  const obj=(n,dict,stream)=>{ offs[n]=len; put(n+' 0 obj\n'+dict); if(stream){ put('\nstream\n'); put(stream); put('\nendstream'); } put('\nendobj\n'); };
+  put('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n'); obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] /Count '+pages.length+' >>');
+  pages.forEach((p,i)=>{ const o=3+i*3, W=p.pw.toFixed(2), H=p.ph.toFixed(2), c='q '+W+' 0 0 '+H+' 0 0 cm /Im0 Do Q';
+    obj(o,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /XObject << /Im0 '+(o+1)+' 0 R >> >> /Contents '+(o+2)+' 0 R >>');
+    obj(o+1,'<< /Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.jpg.length+' >>',p.jpg);
+    obj(o+2,'<< /Length '+c.length+' >>',c); });
+  const n=3+pages.length*3, x=len;
+  put('xref\n0 '+n+'\n0000000000 65535 f \n'+offs.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+n+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF\n');
+  return new Blob(parts,{type:'application/pdf'}); }
+async function slipPdfFile(ref,paper){ const html=slipHTML(ref,paper); if(!html) return null;
+  const key=ref+'|'+paper+'|'+html; if(pdfCache&&pdfCache.key===key) return pdfCache.file;
+  const h2c=await pdfLoadLib(); try{ if(document.fonts) await document.fonts.ready; }catch(_){}
+  const [wmm,hmm,mg]=PDF_PAPER[paper]||PDF_PAPER.a4, PX=96/25.4, S=2, host=document.createElement('div');
+  host.style.cssText='position:absolute;left:-10000px;top:0;width:'+((wmm-2*mg)*PX).toFixed(1)+'px;background:#fff;color:#111'; host.innerHTML=html; document.body.appendChild(host);
+  try{ await Promise.all([...host.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
+    const top=host.getBoundingClientRect().top, total=Math.ceil(host.scrollHeight);
+    // ຈຸດຕັດໜ້າ: ໃຕ້ແຖວຕາຕະລາງ/ກ່ອງ — ບໍ່ຕັດກາງແຖວຕົວໜັງສື
+    const cuts=[...host.querySelectorAll('tr,.fhd,.fparty,.fwords,.payto,.note,.sig,.foot,.hd,.ttl,.meta,.slp-cut,.slp')].map(e=>e.getBoundingClientRect().bottom-top).sort((a,b)=>a-b);
+    const cv=await h2c(host,{scale:S,backgroundColor:'#ffffff',logging:false,width:host.offsetWidth,height:total,windowWidth:Math.max(innerWidth,host.offsetWidth+20),
+      ignoreElements:e=>e.parentNode===document.body&&e!==host&&!/^(STYLE|LINK)$/.test(e.tagName)}); // ຂ້າມໜ້າອື່ນຂອງແອັບ (ໄວຂຶ້ນ) ແຕ່ເກັບ CSS
+    const ph=hmm?(hmm-2*mg)*PX:total, pages=[]; let y=0;
+    while(y<total-1){ let end=Math.min(total,y+ph); if(end<total){ const c=cuts.filter(v=>v>y+ph*.3&&v<=end).pop(); if(c) end=c; }
+      const pc=document.createElement('canvas'); pc.width=Math.round(wmm*PX*S); pc.height=Math.round((hmm?hmm*PX:end-y+2*mg*PX)*S);
+      const g=pc.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,pc.width,pc.height); const sh=Math.round((end-y)*S);
+      g.drawImage(cv,0,Math.round(y*S),cv.width,sh,Math.round(mg*PX*S),Math.round(mg*PX*S),cv.width,sh);
+      const jb=await new Promise(r=>pc.toBlob(r,'image/jpeg',.9)); if(!jb) throw new Error('jpeg');
+      pages.push({jpg:new Uint8Array(await jb.arrayBuffer()),w:pc.width,h:pc.height,pw:wmm*72/25.4,ph:pc.height/S/PX*72/25.4}); y=end; }
+    const name='nani-'+String(slipLabel(ref)||'doc').replace(/[\\/:*?"<>|]/g,'-')+'.pdf', file=new File([pdfBlob(pages)],name,{type:'application/pdf'});
+    pdfCache={key,file}; return file; }
+  finally{ host.remove(); } }
+async function slipPdfGo(share){ const btn=share?$('#slipShare'):$('#slipPdf'), lab=btn.textContent, ref=slipRef, p=$('#slipPaper').value; if(btn.disabled) return;
+  btn.disabled=true; btn.textContent='⏳ ກຳລັງສ້າງ PDF…'; let f;
+  try{ f=await slipPdfFile(ref,p); }catch(e){ btn.disabled=false; btn.textContent=lab; if(String(e&&e.message)==='load'){ toast('ໂຫຼດຕົວສ້າງ PDF ບໍ່ສຳເລັດ (ກວດອິນເຕີເນັດ) — ເປີດໜ້າພິມ ໃຫ້ເລືອກ ບັນທຶກເປັນ PDF ແທນ'); slipPdfPrint(); } else toast('ສ້າງ PDF ບໍ່ສຳເລັດ'); return; }
+  btn.disabled=false; btn.textContent=lab; if(!f){ toast('ບໍ່ພົບເອກະສານ'); return; }
+  if(share){ try{ await navigator.share({files:[f],title:f.name.replace(/\.pdf$/,'')}); logAct('fin','ແບ່ງປັນ PDF '+slipLabel(ref)); save(); }
+    catch(e){ if(e&&e.name==='AbortError') return; if(e&&e.name==='NotAllowedError'){ $('#slipHint').innerHTML='<b>PDF ພ້ອມແລ້ວ</b> — ກົດ <b>📤 ແບ່ງປັນ PDF</b> ອີກຄັ້ງ ເພື່ອເລືອກແອັບສົ່ງ'; return; } toast('ແບ່ງປັນບໍ່ໄດ້ — ດາວໂຫຼດ PDF ແທນ'); share=false; } if(share) return; }
+  let dl=null; try{ dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null; }catch(_){}
+  if(!dl){ toast('ເຄື່ອງນີ້ດາວໂຫຼດໄຟລ໌ບໍ່ໄດ້'); return; }
+  try{ await dl.save({filename:f.name,data:f}); }catch(e){ if(!(e&&e.code==='declined')) toast('ບັນທຶກ PDF ບໍ່ສຳເລັດ'); return; }
+  toast('ບັນທຶກ PDF ແລ້ວ: '+f.name); logAct('fin','ດາວໂຫຼດ PDF '+slipLabel(ref)); save();
+  $('#slipHint').innerHTML='<b>ບັນທຶກ PDF ແລ້ວ:</b> '+esc(f.name)+' — ຢູ່ໃນໂຟລເດີ <b>Downloads</b> ຂອງເຄື່ອງ. ສົ່ງໃຫ້ລູກຄ້າ: ເປີດ WhatsApp / Telegram / ອີເມວ ແລ້ວ <b>ແນບໄຟລ໌</b> (📎) ຫຼື <b>ລາກໄຟລ໌</b> ໃສ່ຫ້ອງແຊັດ'; }
+$('#slipPdf').onclick=()=>slipPdfGo(false);
+$('#slipShare').onclick=()=>slipPdfGo(true);
 // Excel ທີລະໃບ (ໃບການເງິນ ຫຼື ໃບສະຫຼຸບການຈ່າຍ)
 function slipXlRows(ref){ const k=String(ref), id=+k.slice(5);
   if(k.startsWith('psum:')){ const x=psums.find(y=>y.id===id); if(!x) return null; const T=psTot(x.rows);
