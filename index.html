@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ojoDekRUJpfqRRQEVYlEkm1/00PdUchpv/4yjeB9pIU=' 'sha256-md+7rYjUmEuxDyl9ioKj9HzZ0yezyExoBF2NzFISPog=' 'sha256-7xUDnTvu5VhRqGfLz+R+Q6Z0Pwi7DNWOt87pYfRiwKY=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="1e027cb2237f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ojoDekRUJpfqRRQEVYlEkm1/00PdUchpv/4yjeB9pIU=' 'sha256-HFRAZ1xmGBsN0u/R3gX6GcqUWk35lkoNITlK4xj2aCc=' 'sha256-7xUDnTvu5VhRqGfLz+R+Q6Z0Pwi7DNWOt87pYfRiwKY=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="1165d115d058"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -6742,13 +6742,13 @@ const fab=mk('button','hn-fab'), cnt=mk('span','hn-n'); fab.type='button'; fab.i
 const chat=mk('dialog','hn'), body=mk('div','hn-body'), sub=mk('small'); let shown=PAGE, done=[];
 chat.setAttribute('aria-labelledby','hnT');
 { const h=mk('div','hn-head'), t=mk('div'), h2=mk('h2',null,'ຮານາ'); h2.id='hnT'; t.append(h2,sub); h.innerHTML=FACE; h.append(t,btn('ປິດ','',()=>chat.close())); chat.append(h,body); }
-function drawChat(){ const L=waiting(); body.textContent=''; if(isOwner()) body.append(hrRow(),odRow());
+function drawChat(){ const L=waiting(); body.textContent=''; if(isOwner()) body.append(hrRow(),flRow(),odRow());
   done.forEach(x=>{ if(x.why){ body.append(mk('div','hn-say','↩ ສົ່ງກັບແກ້ແລ້ວ '+x.no+' · ເຫດຜົນ: '+x.why)); return; } const b=mk('div','hn-say ok','✓ ເຊັນແລ້ວ '+x.no+' · '+label(x.slot)+' · '+fmtStamp(x.g.at)); b.append(sigPic(x.g.path)); body.append(b); });
   if(!L.length){ body.append(mk('div','hn-say','ບໍ່ມີເອກະສານລໍຖ້າທ່ານເຊັນ ✓')); return; }
   const s=mk('div','hn-say'); s.append(mk('b',null,'ມີ '+L.length+' ໃບ ລໍຖ້າທ່ານເຊັນ'),mk('div',null,'ລວມ '+fmt(L.reduce((a,d)=>a+Math.round(fdTot(d).total),0))+' ກີບ · ກົດເປີດເທື່ອລະໃບ')); body.append(s);
   L.slice(0,shown).forEach(d=>{ const r=mk('button','hn-row'); r.type='button'; r.dataset.id=d.id; r.append(mk('b',null,d.no),mk('b',null,money(d)),mk('span',null,d.party||'–'),mk('small',null,days(d)?'ຄ້າງ '+days(d)+' ມື້':'ມື້ນີ້'),mk('small',null,FD[d.type].n),mk('small',null,slotOf(d)==='mgr'?'ກວດຜ່ານ':'ອະນຸມັດ')); r.onclick=()=>openDoc(d.id); body.append(r); });
   if(L.length>shown) body.append(btn('ເບິ່ງເພີ່ມ ('+(L.length-shown)+')','',()=>{ shown+=PAGE; drawChat(); })); }
-fab.onclick=()=>{ shown=PAGE; done=[]; hrNow=null; drawChat(); chat.showModal(); if(isOwner()){ odSum=null; odRedraw(); hrToday(); odLoad(); } };
+fab.onclick=()=>{ shown=PAGE; done=[]; hrNow=null; drawChat(); chat.showModal(); if(isOwner()){ odSum=flNow=null; odRedraw(); flRedraw(); hrToday(); flLoad(); odLoad(); } };
 
 /* ----- ພະນັກງານມື້ນີ້ (ເຈົ້າຂອງເທົ່ານັ້ນ) ----- ອ່ານຜ່ານ RPC lgx_hr_day ເທົ່ານັ້ນ (supabase/lgx_hr_day.sql) · ບໍ່ເກັບຊື່ໄວ້ໃນເຄື່ອງ */
 const WD=['ວັນອາທິດ','ວັນຈັນ','ວັນອັງຄານ','ວັນພຸດ','ວັນພະຫັດ','ວັນສຸກ','ວັນເສົາ'], HALF={am:'ເຄິ່ງມື້ເຊົ້າ',pm:'ເຄິ່ງມື້ບ່າຍ'}, dm=k=>+k.slice(8)+'/'+ +k.slice(5,7);
@@ -6785,6 +6785,50 @@ function drawHr(r){ const k=r.date, add=(...x)=>hrB.append(...x), G=['came','lea
       c.append(mk('div',null,x.name),mk('small',null,x.dept||'')); if(x.late) c.append(mk('small','late','ມາຊ້າ '+x.late+' ນາທີ')); if(v) c.append(mk('small',null,v.name+(v.half?' '+HALF[v.half]:'')+' · '+dm(v.from)+(v.to!==v.from?' ຫາ '+dm(v.to):''))); e.append(a,c); s.append(e); }); add(s); });
   if(!calm&&(!hrPick||hrPick==='none')&&of('none').length) add(mk('small',null,'ບໍ່ມີການສະແກນ ບໍ່ໄດ້ໝາຍຄວາມວ່າຂາດວຽກ ອາດລືມສະແກນ ຫຼື ອອກໄປສົ່ງນ້ຳກ່ອນ'));
   if(!calm&&(!hrPick||hrPick==='came')&&r.start) add(mk('small',null,'ມາຊ້າ = ຫຼັງ '+r.start+(r.grace?' ເກີນ '+r.grace+' ນາທີ':'')+' ຕາມແອັບ HR')); }
+
+/* ----- ໄຟລ໌ອັດຕະໂນມັດ (ເຈົ້າຂອງເທົ່ານັ້ນ) ----- ອ່ານຜ່ານ RPC lgx_files ເທົ່ານັ້ນ (supabase/lgx_files.sql) · hana_files.py ໃນ Mac ກວດໄຟລ໌ປາຍທາງທຸກ 30 ນາທີ */
+const LOO='ເຂົ້າລະບົບ LOO ໃນ Chrome ຂອງ Mac ແລ້ວ', AGAIN='ກົດ Run now ທີ່ວຽກນີ້ໃນແອັບ Claude ຂອງ Mac ແລ້ວເບິ່ງວ່າຄ້າງຢູ່ໃສ';
+// ຄັງເວັບເປີດສາທາລະນະ: ຊື່ໂຟລເດີມາຈາກຖານຂໍ້ມູນ ບໍ່ຂຽນຢູ່ນີ້. t ຊື່ · fix ຕ້ອງເຮັດຫຍັງ · each = ແຕ່ລະມື້ເປັນຄົນລະໄຟລ໌ ຮອບໃໝ່ບໍ່ໄດ້ແກ້ຂອງມື້ກ່ອນ
+const FJ={ nani:{t:'ເອກະສານຈ່າຍເງິນ Nani',idle:'ບໍ່ມີເອກະສານໃໝ່',fix:()=>AGAIN},
+  loo:{t:'ລາຍງານຂາຍ LOO ຂອງມື້ກ່ອນ',each:1,early:d=>'ໄຟລ໌ວັນທີ '+dm(shiftDay(d,-1))+' ດຶງກ່ອນໝົດມື້. ປ່ຽນຊື່ໄຟລ໌ນັ້ນກ່ອນ ເພາະວຽກບໍ່ທັບໄຟລ໌ເກົ່າ ແລ້ວບອກ Claude ໃນ Mac ໃຫ້ດຶງໃໝ່',fix:d=>LOO+'ບອກ Claude ໃຫ້ດຶງລາຍງານຂາຍ ວັນທີ '+dm(shiftDay(d,-1))},
+  fuel:{t:'ເລກກິໂລລົດ ແລະ ໃບນ້ຳມັນ',idle:'ບໍ່ມີຮູບໃໝ່',fix:()=>'ມີຮູບທີ່ຍັງບໍ່ໄດ້ອ່ານ. '+AGAIN},
+  sale:{t:'ຍອດຂາຍຂອງມື້ກ່ອນ',each:1,to:'ແອັບ LogisticsNext',early:d=>'ຍອດຂາຍ '+dm(shiftDay(d,-1))+' ມາຈາກລາຍງານທີ່ດຶງກ່ອນໝົດມື້. ດຶງລາຍງານ LOO ຂອງມື້ນັ້ນໃໝ່ ແລ້ວກົດ Run now ທີ່ວຽກສົ່ງຍອດຂາຍ. ຖ້າຍອດໃໝ່ເທົ່າເກົ່າ ບໍ່ຕ້ອງເຮັດຫຍັງອີກ',fix:d=>'ຍອດຂາຍ '+dm(shiftDay(d,-1))+' ຍັງບໍ່ຢູ່ໃນແອັບ. ດຶງລາຍງານ LOO ຂອງມື້ນັ້ນກ່ອນ ແລ້ວກົດ Run now ທີ່ວຽກສົ່ງຍອດຂາຍ. ຖ້າມື້ນັ້ນບໍ່ມີການຂາຍ ບໍ່ຕ້ອງເຮັດຫຍັງ'},
+  promo:{t:'ອໍເດີ້ໂປຣນ້ຳແພັກ',fix:()=>AGAIN},
+  newcust:{t:'ລູກຄ້າໃໝ່ LOO',fix:()=>LOO+AGAIN},
+  truck:{t:'ນ້ຳມັນ ແລະ ສ້ອມແປງລົດ',fix:()=>'ກວດວ່າມີກຸ່ມ WhatsApp ຂອງວຽກນີ້ ແລະ ຊື່ກຸ່ມຖືກ. '+AGAIN} };
+const hm=s=>new Date(Date.parse(s)+7*36e5).toISOString().slice(11,16);
+const FS={ok:'ບັນທຶກແລ້ວ',idle:'ບໍ່ມີລາຍການໃໝ່',none:'ບໍ່ມີການບັນທຶກ',bad:'ໄຟລ໌ເປີດບໍ່ໄດ້',wait:'ຍັງບໍ່ຮອດເວລາ',due:'ຮອດເວລາແລ້ວ ລໍຜົນ',lost:'ຍັງບໍ່ໄດ້ກວດ',early:'ບັນທຶກກ່ອນໝົດມື້ ຂໍ້ມູນອາດບໍ່ຄົບ',left:'ບໍ່ໄດ້ບັນທຶກ · ຍັງມີເອກະສານໃນໂຟລເດີ (ຍັງບໍ່ໄດ້ອ່ານ ຫຼື ຖືກຂ້າມ)'}, flBad=x=>['none','bad','early'].includes(x.s);
+let flNow=null, flSeq=0, flRun=0, flDay='';
+async function flRead(){ const q=await odTry(()=>sb.rpc('lgx_files')), r=q.d; if(q.err||!r||!Array.isArray(r.rows)) return {err:q.err||{}}; const now=Date.parse(r.now);
+  const all=[0,1,2,3,4].flatMap(i=>{ const day=shiftDay(r.today,-i); return Object.keys(FJ).map(job=>{ const x=r.rows.find(y=>y.day===day&&y.job===job)||{day,job,state:'lost'}, due=Date.parse(x.due); return {...x,s:x.state==='wait'&&now>=due?(now<due+2*36e5?'due':'lost'):x.state}; }); }); // ລໍຜົນດົນກວ່າ 2 ຊົ່ວໂມງ = ບໍ່ມີການກວດ
+  const late=!r.checked||now-Date.parse(r.checked)>90*6e4, known=y=>!['wait','due','lost'].includes(y.s), last=x=>!all.some(y=>y.job===x.job&&y.day>x.day&&known(y));
+  // Mac ກວດວຽກອື່ນໄດ້ ແຕ່ອ່ານວຽກນີ້ບໍ່ໄດ້ = ຜົນເກົ່າ ບໍ່ແມ່ນຜົນປັດຈຸບັນ
+  if(!late) all.forEach(x=>{ if(known(x)&&x.s!=='ok'&&last(x)&&now-Date.parse(x.checked)>90*6e4) x.s='lost'; });
+  // ຕ້ອງເຮັດ: ໄຟລ໌ຂອງແຕ່ລະມື້ ຫຼື ຮອບຫຼ້າສຸດຂອງໄຟລ໌ທີ່ບັນທຶກທັບ
+  all.forEach(x=>{ x.todo=flBad(x)&&(!!FJ[x.job].each||last(x)); });
+  return {today:r.today,checked:r.checked,late,all}; }
+function flSum(r){ flSeq++; flNow=r.err?{err:1}:{todo:r.all.filter(x=>x.todo).length,ok:r.all.filter(x=>x.day===r.today&&x.s==='ok').length,lost:r.all.filter(x=>x.day===r.today&&x.s==='lost').length,late:r.late}; flRedraw(); }
+async function flLoad(){ const n=++flSeq, r=await flRead(); if(n===flSeq) flSum(r); }
+function flRedraw(){ const o=body.querySelector('.hn-fl'); if(o){ const f=document.activeElement===o, n=flRow(); o.replaceWith(n); if(f) n.focus(); } }
+function flRow(){ const r=flNow, b=mk('button','hn-row hn-fl'); b.type='button'; b.append(mk('b',null,'ໄຟລ໌ອັດຕະໂນມັດ'),mk('b',null,!r?'…':r.todo?'ຕ້ອງເບິ່ງ '+r.todo+' ›':'›'),
+  mk('small',null,!r?'ກຳລັງໂຫຼດ':r.err?'ໂຫຼດບໍ່ໄດ້ ກົດເພື່ອລອງໃໝ່':r.late?'Mac ຍັງບໍ່ໄດ້ກວດໄຟລ໌':'ບັນທຶກແລ້ວມື້ນີ້ '+r.ok+(r.lost?' · ຍັງບໍ່ໄດ້ກວດ '+r.lost:''))); b.onclick=()=>{ flDay=''; openFiles(); }; return b; }
+const flDlg=mk('dialog','hn'), flB=mk('div','hn-body'); flDlg.setAttribute('aria-labelledby','hnF');
+{ const h=mk('div','hn-head'), t=mk('div'), h2=mk('h2',null,'ໄຟລ໌ອັດຕະໂນມັດ'); h2.id='hnF'; t.append(h2,mk('small',null,'ກວດຈາກໄຟລ໌ປາຍທາງແທ້ · ເຈົ້າຂອງເບິ່ງໄດ້ຄົນດຽວ')); h.append(t,btn('ປິດ','',()=>flDlg.close())); flDlg.append(h,flB); }
+flDlg.addEventListener('close',()=>{ flRun++; flB.textContent=''; const o=body.querySelector('.hn-fl'); if(o) o.focus({preventScroll:true}); });
+async function openFiles(){ const n=++flRun; flB.textContent=''; for(let i=0;i<4;i++) flB.append(mk('div','hn-sk')); if(!flDlg.open) flDlg.showModal();
+  const r=await flRead(); if(n!==flRun) return; flSum(r); if(!r.err){ drawFiles(r,flDay||r.today); return; }
+  const out=await loggedOut(); if(n!==flRun) return; flB.textContent='';
+  flB.append(odMsg(out?'ໝົດເວລາເຂົ້າລະບົບ. ເຂົ້າໃໝ່ ແລ້ວເປີດອີກຄັ້ງ.':odWhy(r.err)||'ໂຫຼດສະຖານະໄຟລ໌ບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.',true),out?btn('ເຂົ້າລະບົບໃໝ່','primary',()=>location.reload()):btn('ລອງໃໝ່','primary',()=>openFiles())); }
+function drawFiles(r,day,f){ flDay=day; flB.textContent=''; flDlg.scrollTo(0,0); const L=r.all.filter(x=>x.day===day), old=r.all.filter(x=>x.todo&&x.day<day), go=(d,k)=>drawFiles(r,d,k);
+  const nav=mk('div','hn-days'), pv=btn('‹','',()=>go(shiftDay(day,-1),0)), nx=btn('›','',()=>go(shiftDay(day,1),1)), t=mk('div'); pv.setAttribute('aria-label','ມື້ກ່ອນ'); nx.setAttribute('aria-label','ມື້ຕໍ່ໄປ'); pv.disabled=day<=shiftDay(r.today,-4); nx.disabled=day>=r.today;
+  t.setAttribute('role','status'); t.append(mk('b',null,WD[new Date(day).getUTCDay()]+' '+dm(day)),mk('small',null,day===r.today?'ມື້ນີ້':'ເບິ່ງຍ້ອນຫຼັງໄດ້ 5 ມື້')); nav.append(pv,t,nx); flB.append(nav);
+  if(f!=null) ([pv,nx][f].disabled?[pv,nx][1-f]:[pv,nx][f]).focus({preventScroll:true});
+  const chk=r.checked?'ກວດຫຼ້າສຸດ '+fmtStamp(r.checked):''; flB.append(r.late?odMsg('⚠ Mac ບໍ່ໄດ້ກວດໄຟລ໌ເກີນ 90 ນາທີແລ້ວ ສະຖານະອາດເກົ່າ. ກວດວ່າ Mac ເປີດຢູ່. '+chk):mk('small',null,chk));
+  if(old.length) flB.append(btn('⚠ ມື້ກ່ອນຍັງຕ້ອງເບິ່ງ '+old.length+' ໄຟລ໌ · ເປີດ '+dm(old[0].day),'',()=>go(old[0].day,1)));
+  [['ຕ້ອງເບິ່ງ',L.filter(x=>x.todo)],['ໄຟລ໌ອື່ນ',L.filter(x=>!x.todo)]].forEach(([h,l])=>{ if(!l.length) return; flB.append(mk('b',null,h+' '+l.length));
+    l.forEach(x=>{ const j=FJ[x.job], e=mk('div','hn-p'), a=mk('div'), c=mk('div'); a.append(mk('b',null,x.due?hm(x.due):'–'));
+      c.append(mk('b',null,j.t)); const to=x.file||j.to; if(to) c.append(mk('small',null,'→ '+to)); c.append(mk('div',flBad(x)||x.s==='lost'?'late':null,(x.s==='ok'?'✓ ':flBad(x)?'✕ ':'')+(x.s==='idle'&&j.idle||FS[x.s])+(x.s==='ok'&&x.at?' '+fmtStamp(x.at):'')));
+      if(x.todo) c.append(mk('div','hn-note','ຕ້ອງເຮັດ: '+(x.s==='early'?j.early:j.fix)(x.day))); else if(flBad(x)) c.append(mk('small',null,'ຮອບຕໍ່ມາມີຜົນແລ້ວ ເບິ່ງມື້ຫຼ້າສຸດ')); if(flBad(x)&&x.at) c.append(mk('small',null,'ໄຟລ໌ປ່ຽນຄັ້ງສຸດທ້າຍ '+fmtStamp(x.at))); e.append(a,c); flB.append(e); }); }); }
 
 /* ----- ຄຳສັ່ງ Claude (ເຈົ້າຂອງເທົ່ານັ້ນ) ----- ອ່ານ lgx_orders ຜ່ານ RLS · ຂຽນຜ່ານ RPC lgx_order ເທົ່ານັ້ນ (supabase/lgx_orders.sql) · ວຽກ hana-order-queue ໃນ Mac ເປັນຜູ້ເຮັດ */
 const OS={new:'ຢູ່ໃນຄິວ',answered:'ຕອບແລ້ວ ຢູ່ໃນຄິວ',working:'ກຳລັງເຮັດ',needs_owner:'ລໍຖ້າທ່ານ',done:'ແລ້ວ',failed:'ບໍ່ສຳເລັດ',cancelled:'ຍົກເລີກແລ້ວ'}, odIn=(L,...k)=>L.filter(o=>k.includes(o.status));
@@ -6935,7 +6979,7 @@ function drawReturn(){ const c=cur, d=c.d, set=mk('fieldset'), leg=mk('legend',n
   acts.append(back,ok); sb0.append(head('ສົ່ງກັບແກ້ '+d.no),mk('div',null,(d.party||'–')+' · '+money(d)),set,lab); if(d.sigs&&d.sigs[FD_MGR]) sb0.append(mk('div','hn-note','ລາຍເຊັນຜູ້ຈັດການຈະຖືກຖອນອອກ. ແກ້ແລ້ວ ຜູ້ຈັດການຕ້ອງເຊັນໃໝ່.')); sb0.append(say,acts); draw(); sheet.scrollTo(0,0); set.querySelector('input').focus(); }
 window.LGX.signDoc=(id,pay)=>{ if(canSee()) openDoc(id,undefined,!!pay); else toast('ຕຳແໜ່ງຂອງທ່ານເຊັນຊ່ອງນີ້ບໍ່ໄດ້'); };
 
-session.then(u=>{ odRestore(u.id); sub.textContent=u.name||u.username||''; document.body.append(fab,chat,sheet,hrDlg,odDlg); let t=null;
+session.then(u=>{ odRestore(u.id); sub.textContent=u.name||u.username||''; document.body.append(fab,chat,sheet,hrDlg,flDlg,odDlg); let t=null;
   const upd=()=>{ t=null; const see=canSee(), n=see?waiting().length:0; if(fab.hidden===see) fab.hidden=!see; fab.style.display=see?'':'none'; if(cnt.textContent!==String(n)){ cnt.textContent=n; cnt.hidden=!n; fab.setAttribute('aria-label','ຮານາ: '+n+' ໃບ ລໍຖ້າເຊັນ'); } };
   new MutationObserver(()=>{ if(!t) t=setTimeout(upd,200); }).observe(document.querySelector('main')||document.body,{childList:true,subtree:true}); upd(); });
 })();
