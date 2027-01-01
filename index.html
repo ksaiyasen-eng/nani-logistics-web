@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-5RoQMZzcznnQyMHa28JnH4bho2x89th5KdGdxT2b+SI=' 'sha256-Ic7dMF5SPD4NRXA8ArQIKkBINahvWjnjLI8RFez9KhQ=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="7755efbc1a96"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ojoDekRUJpfqRRQEVYlEkm1/00PdUchpv/4yjeB9pIU=' 'sha256-Gr5H4eeFfO9+TRXfdYXUdCx/y+IUePXowNOXyUqZ7Ow=' 'sha256-Ic7dMF5SPD4NRXA8ArQIKkBINahvWjnjLI8RFez9KhQ=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="9ec202087126"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -29,7 +29,7 @@ function showLogin(){ const o=overlay(`<h2 style="margin:0 0 4px"><svg viewBox="
 function showNoAccess(email){ const o=overlay(`<h2 style="margin:0 0 8px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;color:var(--brand,#ea580c)"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg>ລໍຖ້າສິດ</h2><p style="color:var(--muted,#475569)">ບັນຊີ ${esc(email)} ຍັງບໍ່ໄດ້ຮັບສິດເຂົ້າລະບົບ ກະລຸນາແຈ້ງແອັດມິນ</p><button id="lgxOut" style="${BTN}">ອອກຈາກລະບົບ</button>`); o.querySelector('#lgxOut').onclick=logout; }
 function showError(){ const o=overlay(`<h2 style="margin:0 0 8px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;color:var(--brand,#ea580c)"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>ເຊື່ອມຕໍ່ບໍ່ໄດ້</h2><p style="color:var(--muted,#475569)">ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່</p><button id="lgxRe" style="${BTN}">ລອງໃໝ່</button>`); o.querySelector('#lgxRe').onclick=()=>location.reload(); }
 const wipeCache=()=>new Promise(res=>{ try{ const r=indexedDB.deleteDatabase('lgx-cache'); r.onsuccess=r.onerror=r.onblocked=()=>res(); }catch(_){ res(); } });
-async function logout(){ try{ await sb.auth.signOut(); }catch(_){} try{ localStorage.clear(); }catch(_){} await wipeCache(); location.reload(); } // ລ້າງຂໍ້ມູນໃນເຄື່ອງ ບໍ່ໃຫ້ຄົນຖັດໄປເຫັນ
+async function logout(){ try{ await sb.auth.signOut(); }catch(_){} try{ localStorage.clear(); sessionStorage.removeItem('lgx.od'); }catch(_){} await wipeCache(); location.reload(); } // ລ້າງຂໍ້ມູນໃນເຄື່ອງ ບໍ່ໃຫ້ຄົນຖັດໄປເຫັນ
 
 const whenBody=fn=>document.body?fn():document.addEventListener('DOMContentLoaded',fn);
 const session=(async()=>{ try{ const {data:{session:s}}=await sb.auth.getSession(); if(!s){ whenBody(showLogin); return NEVER; }
@@ -6725,7 +6725,8 @@ body:has(.modal:not([hidden]),dialog[open]) .hn-fab{display:none}
 .hn-days{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;text-align:center} .hn-days small{display:block;color:var(--muted)} .hn-days .btn{min-width:48px}
 .hn-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .hn-tile{display:grid;gap:2px;justify-items:center;align-content:center;min-height:76px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:inherit;font:inherit;font-size:14px;cursor:pointer;overflow-wrap:anywhere} .hn-tile b{font-size:26px;line-height:1.3} .hn-tile[aria-pressed=true]{border:2px solid var(--brand);background:var(--chip)}
 .hn-tb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums} .hn-tb th,.hn-tb td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:400} .hn-tb :is(th,td):first-child{text-align:left} .hn-tb tr:last-child>*{font-weight:700}
-.hn-p{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums} .hn-p>div{overflow-wrap:anywhere} .hn-p small{display:block;color:var(--muted);font-size:13px} .hn-p .late{color:var(--warn);font-weight:700}`; document.head.append(css);
+.hn-p{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums} .hn-p>div{overflow-wrap:anywhere} .hn-p small{display:block;color:var(--muted);font-size:13px} .hn-p .late{color:var(--warn);font-weight:700}
+.hn-f{display:grid;gap:6px;font-weight:700} .hn-f textarea{width:100%;font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:1px solid var(--muted);border-radius:10px;background:var(--surface);color:var(--text)} .hn-t{white-space:pre-wrap;overflow-wrap:anywhere} .hn-clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}`; document.head.append(css);
 
 const isOwner=()=>myRole==='admin'; // isAdminUser ເປັນ true ສຳລັບ ຜູ້ຈັດການ/ຜອ. ນຳ
 const canSee=()=>['admin','director','txmgr'].includes(myRole), slotOf=d=>fdMgrOk(d)?'dir':'mgr', label=s=>s==='mgr'?FD_MGR:DIR;
@@ -6739,13 +6740,13 @@ const fab=mk('button','hn-fab'), cnt=mk('span','hn-n'); fab.type='button'; fab.i
 const chat=mk('dialog','hn'), body=mk('div','hn-body'), sub=mk('small'); let shown=PAGE, done=[];
 chat.setAttribute('aria-labelledby','hnT');
 { const h=mk('div','hn-head'), t=mk('div'), h2=mk('h2',null,'ຮານາ'); h2.id='hnT'; t.append(h2,sub); h.innerHTML=FACE; h.append(t,btn('ປິດ','',()=>chat.close())); chat.append(h,body); }
-function drawChat(){ const L=waiting(); body.textContent=''; if(isOwner()) body.append(hrRow());
+function drawChat(){ const L=waiting(); body.textContent=''; if(isOwner()) body.append(hrRow(),odRow());
   done.forEach(x=>{ if(x.why){ body.append(mk('div','hn-say','↩ ສົ່ງກັບແກ້ແລ້ວ '+x.no+' · ເຫດຜົນ: '+x.why)); return; } const b=mk('div','hn-say ok','✓ ເຊັນແລ້ວ '+x.no+' · '+label(x.slot)+' · '+fmtStamp(x.g.at)); b.append(sigPic(x.g.path)); body.append(b); });
   if(!L.length){ body.append(mk('div','hn-say','ບໍ່ມີເອກະສານລໍຖ້າທ່ານເຊັນ ✓')); return; }
   const s=mk('div','hn-say'); s.append(mk('b',null,'ມີ '+L.length+' ໃບ ລໍຖ້າທ່ານເຊັນ'),mk('div',null,'ລວມ '+fmt(L.reduce((a,d)=>a+Math.round(fdTot(d).total),0))+' ກີບ · ກົດເປີດເທື່ອລະໃບ')); body.append(s);
   L.slice(0,shown).forEach(d=>{ const r=mk('button','hn-row'); r.type='button'; r.dataset.id=d.id; r.append(mk('b',null,d.no),mk('b',null,money(d)),mk('span',null,d.party||'–'),mk('small',null,days(d)?'ຄ້າງ '+days(d)+' ມື້':'ມື້ນີ້'),mk('small',null,FD[d.type].n),mk('small',null,slotOf(d)==='mgr'?'ກວດຜ່ານ':'ອະນຸມັດ')); r.onclick=()=>openDoc(d.id); body.append(r); });
   if(L.length>shown) body.append(btn('ເບິ່ງເພີ່ມ ('+(L.length-shown)+')','',()=>{ shown+=PAGE; drawChat(); })); }
-fab.onclick=()=>{ shown=PAGE; done=[]; hrNow=null; drawChat(); chat.showModal(); if(isOwner()) hrToday(); };
+fab.onclick=()=>{ shown=PAGE; done=[]; hrNow=null; drawChat(); chat.showModal(); if(isOwner()){ odSum=null; odRedraw(); hrToday(); odLoad(); } };
 
 /* ----- ພະນັກງານມື້ນີ້ (ເຈົ້າຂອງເທົ່ານັ້ນ) ----- ອ່ານຜ່ານ RPC lgx_hr_day ເທົ່ານັ້ນ (supabase/lgx_hr_day.sql) · ບໍ່ເກັບຊື່ໄວ້ໃນເຄື່ອງ */
 const WD=['ວັນອາທິດ','ວັນຈັນ','ວັນອັງຄານ','ວັນພຸດ','ວັນພະຫັດ','ວັນສຸກ','ວັນເສົາ'], HALF={am:'ເຄິ່ງມື້ເຊົ້າ',pm:'ເຄິ່ງມື້ບ່າຍ'}, dm=k=>+k.slice(8)+'/'+ +k.slice(5,7);
@@ -6782,6 +6783,65 @@ function drawHr(r){ const k=r.date, add=(...x)=>hrB.append(...x), G=['came','lea
       c.append(mk('div',null,x.name),mk('small',null,x.dept||'')); if(x.late) c.append(mk('small','late','ມາຊ້າ '+x.late+' ນາທີ')); if(v) c.append(mk('small',null,v.name+(v.half?' '+HALF[v.half]:'')+' · '+dm(v.from)+(v.to!==v.from?' ຫາ '+dm(v.to):''))); e.append(a,c); s.append(e); }); add(s); });
   if(!calm&&(!hrPick||hrPick==='none')&&of('none').length) add(mk('small',null,'ບໍ່ມີການສະແກນ ບໍ່ໄດ້ໝາຍຄວາມວ່າຂາດວຽກ ອາດລືມສະແກນ ຫຼື ອອກໄປສົ່ງນ້ຳກ່ອນ'));
   if(!calm&&(!hrPick||hrPick==='came')&&r.start) add(mk('small',null,'ມາຊ້າ = ຫຼັງ '+r.start+(r.grace?' ເກີນ '+r.grace+' ນາທີ':'')+' ຕາມແອັບ HR')); }
+
+/* ----- ຄຳສັ່ງ Claude (ເຈົ້າຂອງເທົ່ານັ້ນ) ----- ອ່ານ lgx_orders ຜ່ານ RLS · ຂຽນຜ່ານ RPC lgx_order ເທົ່ານັ້ນ (supabase/lgx_orders.sql) · ວຽກ hana-order-queue ໃນ Mac ເປັນຜູ້ເຮັດ */
+const OS={new:'ຢູ່ໃນຄິວ',answered:'ຕອບແລ້ວ ຢູ່ໃນຄິວ',working:'ກຳລັງເຮັດ',needs_owner:'ລໍຖ້າທ່ານ',done:'ແລ້ວ',failed:'ບໍ່ສຳເລັດ',cancelled:'ຍົກເລີກແລ້ວ'}, odIn=(L,...k)=>L.filter(o=>k.includes(o.status));
+let odUser=null, odSum=null, odBeat=null, odSeq=0, odRun=0, odBusy=false, odText='', odTried={}, odAns={}; // odText / odAns = ຂໍ້ຄວາມທີ່ຍັງບໍ່ທັນສົ່ງ · odTried = ຂໍ້ຄວາມ → id ທີ່ລອງສົ່ງແລ້ວ ແຕ່ບໍ່ຮູ້ຜົນ
+// ຮ່າງຢູ່ຄົບ ເຖິງຕ້ອງເຂົ້າລະບົບໃໝ່ · ອອກຈາກລະບົບ = ລຶບ (shim.js)
+const odKeep=()=>{ try{ sessionStorage.setItem('lgx.od',JSON.stringify({u:odUser,t:odText,i:odTried,a:odAns})); }catch(_){} };
+const odRestore=u=>{ odUser=u; try{ const k=JSON.parse(sessionStorage.getItem('lgx.od')); if(k&&k.u===odUser){ odText=String(k.t||''); odTried=k.i||{}; odAns=k.a||{}; } }catch(_){} };
+// ຄຳສັ່ງທີ່ບໍ່ຮູ້ຜົນ ຢູ່ໃນລາຍການແລ້ວ = ສົ່ງສຳເລັດ: ລຶບຮ່າງ ບໍ່ໃຫ້ສົ່ງຊ້ຳ
+const odSettle=L=>{ Object.entries(odTried).forEach(([t,id])=>{ if(L.some(o=>o.id===id)){ delete odTried[t]; if(odText.trim()===t) odText=''; } }); odKeep(); };
+const odTry=async f=>{ try{ const r=await f(); return r.error?{err:r.error}:{d:r.data}; }catch(e){ return {err:e}; } };
+async function odRead(){ const q=()=>sb.from('lgx_orders').select('id,no,text,status,question,approve,reply,result,talk,created,updated').order('no',{ascending:false});
+  const [a,c,b]=await Promise.all([odTry(()=>q().limit(50)),odTry(()=>q().in('status',['new','answered','working','needs_owner'])), // ທີ່ຍັງບໍ່ຈົບ: ເອົາໝົດ ເຖິງເກົ່າ
+    odTry(()=>sb.from('lgx_order_beat').select('at').maybeSingle())]);
+  const e=a.err||b.err||c.err; if(e||!Array.isArray(a.d)||!Array.isArray(c.d)) return {err:e||{}}; a.d=[...new Map([...a.d,...c.d].map(o=>[o.id,o])).values()]; odBeat=b.d&&b.d.at; odSettle(a.d); return {L:a.d.sort((x,y)=>y.no-x.no)}; }
+function odCount(r){ odSeq++; const L=r.L||[], day=Date.now()-864e5; odSum=r.err?{err:1}:{ask:odIn(L,'needs_owner').length,run:odIn(L,'new','answered','working').length,bad:odIn(L,'failed').filter(o=>Date.parse(o.updated)>day).length}; odRedraw(); }
+async function odLoad(){ const n=++odSeq, r=await odRead(); if(n===odSeq) odCount(r); }
+function odRedraw(){ const o=body.querySelector('.hn-od'); if(o){ const f=document.activeElement===o, n=odRow(); o.replaceWith(n); if(f) n.focus(); } }
+function odRow(){ const r=odSum, b=mk('button','hn-row hn-od'); b.type='button'; b.append(mk('b',null,'ຄຳສັ່ງ Claude'),mk('b',null,!r?'…':r.ask?'ລໍຖ້າທ່ານ '+r.ask+' ›':'›'),mk('small',null,!r?'ກຳລັງໂຫຼດ':r.err?'ໂຫຼດບໍ່ໄດ້ ກົດເພື່ອລອງໃໝ່':[r.run&&'ຢູ່ກັບ Claude '+r.run,r.bad&&'ບໍ່ສຳເລັດ '+r.bad].filter(Boolean).join(' · ')||'ສັ່ງວຽກ ຫຼື ເບິ່ງຜົນ')); b.onclick=()=>openOrders(); return b; }
+const odDlg=mk('dialog','hn'), odB=mk('div','hn-body'); odDlg.setAttribute('aria-labelledby','hnO');
+{ const h=mk('div','hn-head'), t=mk('div'), h2=mk('h2',null,'ຄຳສັ່ງ Claude'); h2.id='hnO'; t.append(h2,mk('small',null,'ເຈົ້າຂອງສັ່ງໄດ້ຄົນດຽວ')); h.append(t,btn('ປິດ','',()=>{ if(!odBusy) odDlg.close(); })); odDlg.append(h,odB); }
+odDlg.addEventListener('cancel',e=>{ if(odBusy) e.preventDefault(); }); odDlg.addEventListener('close',()=>{ odRun++; odB.textContent=''; const o=body.querySelector('.hn-od'); if(o) o.focus({preventScroll:true}); });
+const odWhy=e=>/forbidden|permission/.test(e.message||'')?'ໜ້ານີ້ເປີດໃຫ້ສະເພາະເຈົ້າຂອງ.':['PGRST202','PGRST205','42P01'].includes(e.code)?'ໜ້ານີ້ຍັງບໍ່ເປີດໃຊ້.':'';
+const odMsg=(t,bad)=>{ const n=mk('div','hn-note'+(bad?' bad':''),t); n.setAttribute('role',bad?'alert':'status'); return n; };
+const odPage=()=>{ odRun++; odB.textContent=''; odDlg.scrollTo(0,0); };
+async function openOrders(msg,show){ odPage(); const n=odRun; for(let i=0;i<4;i++) odB.append(mk('div','hn-sk')); if(!odDlg.open) odDlg.showModal();
+  const r=await odRead(); if(n!==odRun) return; odCount(r);
+  if(r.err){ const out=await loggedOut(); if(n!==odRun) return; odB.textContent=''; if(msg) odB.append(odMsg(msg)); odB.append(odMsg(out?'ໝົດເວລາເຂົ້າລະບົບ. ເຂົ້າໃໝ່ ແລ້ວເປີດອີກຄັ້ງ.':odWhy(r.err)||'ໂຫຼດຄຳສັ່ງບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.',true),out?btn('ເຂົ້າລະບົບໃໝ່','primary',()=>location.reload()):btn('ລອງໃໝ່','primary',()=>openOrders(msg,show))); return; }
+  const one=show&&r.L.find(o=>o.id===show); if(one) drawOrder(one,msg); else drawOrders(r.L,msg); }
+// ຄິວຖືກກວດທຸກ 30 ນາທີ 07:00–21:00 (ເວລາລາວ): ບໍ່ມີການກວດເກີນ 90 ນາທີ = Mac ອາດປິດ ຫຼື ວຽກຄ້າງ
+const odStale=()=>{ const h=new Date(Date.now()+7*36e5), m=h.getUTCHours()*60+h.getUTCMinutes(); return m>=510&&m<=1260&&(!odBeat||Date.now()-Date.parse(odBeat)>90*6e4); };
+const odQueue=()=>odStale()?'⚠ Mac ຍັງບໍ່ໄດ້ກວດຄິວ'+(odBeat?' ຕັ້ງແຕ່ '+fmtStamp(odBeat):'')+'. ຄຳສັ່ງຍັງຢູ່ຄົບ ແຕ່ຍັງບໍ່ເລີ່ມ. ກວດວ່າ Mac ແລະ ແອັບ Claude ເປີດຢູ່.':'Claude ໃນ Mac ກວດຄິວທຸກ 30 ນາທີ 07:00–21:00'+(odBeat?' · ກວດຫຼ້າສຸດ '+fmtStamp(odBeat):'');
+function drawOrders(L,msg){ odPage(); if(msg) odB.append(odMsg(msg)); odB.append(btn('+ ສັ່ງວຽກໃໝ່','primary',()=>drawOrderForm()),odStale()?odMsg(odQueue()):mk('small',null,odQueue()));
+  if(!L.length) odB.append(mk('div','hn-say','ຍັງບໍ່ມີຄຳສັ່ງ. ບອກວຽກໜຶ່ງເລື່ອງ ແລ້ວ Claude ໃນ Mac ຈະເຮັດໃຫ້.'));
+  [['ລໍຖ້າທ່ານ',odIn(L,'needs_owner')],['ຢູ່ກັບ Claude',odIn(L,'working','answered','new')],['ຈົບແລ້ວ',odIn(L,'done','failed','cancelled')]].forEach(([t,l])=>{ if(!l.length) return; odB.append(mk('b',null,t+' '+l.length));
+    l.forEach(o=>{ const r=mk('button','hn-row'); r.type='button'; r.dataset.no=o.no; r.append(mk('span','hn-clip',o.text),mk('b',null,OS[o.status]),mk('small',null,'#'+o.no+' · '+fmtStamp(o.created))); r.onclick=()=>openOrders('',o.id); odB.append(r); }); }); }
+// ສົ່ງ / ຕອບ / ຍົກເລີກ: ຂໍ້ຄວາມຢູ່ຄົບຈົນກວ່າເຊີບເວີຮັບ · ກົດຊ້ຳໃຊ້ id ເດີມ ຈຶ່ງບໍ່ເປັນ 2 ຄຳສັ່ງ
+async function odDo(act,id,text,seen,ui,done){ if(odBusy) return; odBusy=true; ui(); const r=await odTry(()=>sb.rpc('lgx_order',{p_act:act,p_id:id,p_text:text,p_seen:seen})), e=r.err; odBusy=false;
+  if(!e&&r.d){ done(r.d); return; }
+  if(e&&/changed|not_found/.test(e.message||'')){ openOrders('ຄຳສັ່ງນີ້ປ່ຽນສະຖານະແລ້ວ. ກວດກ່ອນກົດໃໝ່.',id); return; }
+  ui(await loggedOut()?'ໝົດເວລາເຂົ້າລະບົບ. ຂໍ້ຄວາມຍັງຢູ່. ກັບຄືນ ແລ້ວເຂົ້າລະບົບໃໝ່.':e&&odWhy(e)||(e&&/bad_input/.test(e.message||'')?'ຂໍ້ຄວາມສັ້ນ ຫຼື ຍາວເກີນໄປ.':'ຍັງບໍ່ຮູ້ວ່າສົ່ງແລ້ວຫຼືບໍ່. ຂໍ້ຄວາມຍັງຢູ່. ກວດອິນເຕີເນັດ ແລ້ວກົດອີກຄັ້ງ.')); }
+function odField(label,val,on){ const l=mk('label','hn-f'), t=mk('textarea'); t.rows=4; t.maxLength=1000; t.value=val; t.oninput=()=>on(t.value); l.append(mk('span',null,label),t); return [l,t]; }
+function drawOrderForm(){ odPage(); let warned=''; const say=mk('small'), acts=mk('div','hn-acts'); say.setAttribute('role','status');
+  const [f,t]=odField('ໃຫ້ Claude ເຮັດຫຍັງ?',odText,v=>{ odText=v; odKeep(); ui(); });
+  const back=btn('ກັບຄືນ','',()=>openOrders()), ok=btn('ສົ່ງໃຫ້ Claude','primary',()=>{ const v=odText.trim(), other=Object.keys(odTried).filter(t=>t!==v);
+    if(other.length&&warned!==v){ warned=v; ui('ຄຳສັ່ງກ່ອນໜ້ານີ້ອາດເຂົ້າຄິວແລ້ວ. ກົດກັບຄືນເພື່ອກວດລາຍການ ຫຼື ກົດສົ່ງອີກຄັ້ງ ເພື່ອສົ່ງເປັນຄຳສັ່ງໃໝ່.'); return; }
+    other.forEach(t=>delete odTried[t]); const id=odTried[v]||(odTried[v]=crypto.randomUUID()); odKeep(); odDo('send',id,v,null,ui,o=>{ delete odTried[v]; odText=''; odKeep(); openOrders(o.status==='new'?'ສົ່ງເຂົ້າຄິວແລ້ວ':'ຄຳສັ່ງນີ້ສົ່ງໄປກ່ອນແລ້ວ. ສະຖານະ: '+OS[o.status],id); }); }); ok.style.gridColumn='auto';
+  const ui=m=>{ t.disabled=back.disabled=odBusy; ok.disabled=odBusy||odText.trim().length<3; ok.textContent=odBusy?'ກຳລັງສົ່ງ…':'ສົ່ງໃຫ້ Claude'; say.textContent=m||(odBusy?'':odText.trim().length<3?'ຂຽນກ່ອນວ່າໃຫ້ເຮັດຫຍັງ':odQueue()); say.className=m?'hn-note bad':''; };
+  acts.append(back,ok); odB.append(f,mk('div','hn-note','ເລື່ອງເງິນ, ສົ່ງຂໍ້ຄວາມຫາຄົນອື່ນ, ຂຶ້ນເວັບ ຫຼື ແກ້ຂໍ້ມູນຈິງ: Claude ຈະຢຸດຂໍອະນຸມັດກ່ອນ. ຢ່າໃສ່ລະຫັດຜ່ານ ຫຼື ເລກບັນຊີເຕັມ.'),say,acts); ui(); t.focus(); }
+function drawOrder(o,msg){ odPage(); const add=(...x)=>odB.append(...x), box=(t,v)=>{ if(!v) return; const d=mk('div','hn-say'); d.append(mk('b',null,t),mk('div','hn-t',v)); add(d); }, h=mk('div','hn-line'), wait=['new','answered'].includes(o.status), ask=o.status==='needs_owner';
+  if(msg) add(odMsg(msg)); h.append(mk('b',null,'#'+o.no+' · '+fmtStamp(o.created)),mk('b',null,OS[o.status])); add(h,mk('div','hn-t',o.text)); (o.talk||[]).forEach(x=>{ box('Claude ຖາມ',x.q); box('ທ່ານຕອບ',x.a); });
+  box(o.approve?'Claude ຂໍອະນຸມັດ':'Claude ຖາມ',o.question); box('ທ່ານຕອບ',o.reply); if(['done','failed'].includes(o.status)) box(o.status==='done'?'ຜົນວຽກ':'ຍ້ອນຫຍັງບໍ່ສຳເລັດ',o.result);
+  if(wait) add(odStale()?odMsg(odQueue()):mk('small',null,odQueue())); if(o.status==='working') add(mk('small',null,'Claude ເລີ່ມເຮັດແລ້ວ ຍົກເລີກຢູ່ໜ້ານີ້ບໍ່ໄດ້ · ອັບເດດ '+fmtStamp(o.updated)));
+  if(ask&&o.approve) add(odMsg('ອະນຸມັດຢູ່ໜ້ານີ້ບໍ່ໄດ້. ເປີດແຊັດ Claude ໃນ Mac ແລ້ວພິມວ່າ: ເປີດຄຳສັ່ງ Hana #'+o.no));
+  const say=mk('small'), acts=mk('div','hn-acts'), back=btn('ກັບຄືນ','',()=>openOrders()); say.setAttribute('role','status'); acts.append(back); let t=null, ok=null, x=null, sure=false;
+  const ui=m=>{ back.disabled=odBusy; if(x){ x.disabled=odBusy; x.textContent=sure?'ຢືນຢັນຍົກເລີກ':'ຍົກເລີກຄຳສັ່ງ'; } if(t){ t.disabled=odBusy; ok.disabled=odBusy||!t.value.trim(); } say.textContent=m||(odBusy?'ກຳລັງສົ່ງ…':sure?'ກົດອີກຄັ້ງ ເພື່ອຍົກເລີກຄຳສັ່ງນີ້':''); say.className=m?'hn-note bad':''; };
+  if(ask&&!o.approve){ const [f,a]=odField('ຄຳຕອບຂອງທ່ານ',odAns[o.id]&&odAns[o.id].q===o.question?odAns[o.id].t:'',v=>{ odAns[o.id]={q:o.question,t:v}; odKeep(); ui(); }); t=a; add(f); ok=btn('ສົ່ງຄຳຕອບ','primary',()=>odDo('answer',o.id,t.value.trim(),o.question,ui,()=>{ delete odAns[o.id]; odKeep(); openOrders('ສົ່ງຄຳຕອບແລ້ວ',o.id); })); acts.prepend(ok); }
+  if(wait||ask){ x=btn('','',()=>{ if(!sure){ sure=true; ui(); return; } odDo('cancel',o.id,null,null,ui,()=>openOrders('ຍົກເລີກແລ້ວ',o.id)); }); acts.append(x); }
+  if(['failed','cancelled'].includes(o.status)) acts.append(btn('ສັ່ງອີກຄັ້ງ','',()=>{ if(odText.trim()&&odText!==o.text&&!sure){ sure=true; ui('ມີຂໍ້ຄວາມທີ່ຍັງບໍ່ທັນສົ່ງ. ກົດອີກຄັ້ງ ເພື່ອໃຊ້ຄຳສັ່ງນີ້ແທນ.'); return; } odText=o.text; odKeep(); drawOrderForm(); }));
+  if(acts.children.length===1) back.style.gridColumn='1/-1'; add(say,acts); ui(); }
 
 /* ----- ໜ້າຕ່າງເຊັນ ----- */
 const sheet=mk('dialog','hn hn-sheet'), sb0=mk('div','hn-body'); sheet.setAttribute('aria-labelledby','hnS'); sheet.append(sb0);
@@ -6873,7 +6933,7 @@ function drawReturn(){ const c=cur, d=c.d, set=mk('fieldset'), leg=mk('legend',n
   acts.append(back,ok); sb0.append(head('ສົ່ງກັບແກ້ '+d.no),mk('div',null,(d.party||'–')+' · '+money(d)),set,lab); if(d.sigs&&d.sigs[FD_MGR]) sb0.append(mk('div','hn-note','ລາຍເຊັນຜູ້ຈັດການຈະຖືກຖອນອອກ. ແກ້ແລ້ວ ຜູ້ຈັດການຕ້ອງເຊັນໃໝ່.')); sb0.append(say,acts); draw(); sheet.scrollTo(0,0); set.querySelector('input').focus(); }
 window.LGX.signDoc=(id,pay)=>{ if(canSee()) openDoc(id,undefined,!!pay); else toast('ຕຳແໜ່ງຂອງທ່ານເຊັນຊ່ອງນີ້ບໍ່ໄດ້'); };
 
-session.then(u=>{ sub.textContent=u.name||u.username||''; document.body.append(fab,chat,sheet,hrDlg); let t=null;
+session.then(u=>{ odRestore(u.id); sub.textContent=u.name||u.username||''; document.body.append(fab,chat,sheet,hrDlg,odDlg); let t=null;
   const upd=()=>{ t=null; const see=canSee(), n=see?waiting().length:0; if(fab.hidden===see) fab.hidden=!see; fab.style.display=see?'':'none'; if(cnt.textContent!==String(n)){ cnt.textContent=n; cnt.hidden=!n; fab.setAttribute('aria-label','ຮານາ: '+n+' ໃບ ລໍຖ້າເຊັນ'); } };
   new MutationObserver(()=>{ if(!t) t=setTimeout(upd,200); }).observe(document.querySelector('main')||document.body,{childList:true,subtree:true}); upd(); });
 })();
