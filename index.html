@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-2m9oaCD+kjmxxOinDH4YxRpRiCGaqnFq6wrMosZs1oI=' 'sha256-Ic7dMF5SPD4NRXA8ArQIKkBINahvWjnjLI8RFez9KhQ=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="00125e94a0a2"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
+<html lang="lo"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZc92TXbtNOdq/ZyhH+AWQo2lfZfMiLhf7YWeBqAsIo=' 'sha256-5RoQMZzcznnQyMHa28JnH4bho2x89th5KdGdxT2b+SI=' 'sha256-Ic7dMF5SPD4NRXA8ArQIKkBINahvWjnjLI8RFez9KhQ=' 'sha256-HvBgznNIiGNupYbOEQ00fWY+Fzo4MRqTIGIS5MQ+yM4=' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/ https://cdn.sheetjs.com/xlsx-0.20.3/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://sfwsedtxdlummiqblufq.supabase.co wss://sfwsedtxdlummiqblufq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="lgx-build" content="7755efbc1a96"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#e8692e">
 <meta name="robots" content="noindex"><title>Nani Logistics</title>
 <style>#fuScanBox{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -6721,8 +6721,13 @@ body:has(.modal:not([hidden]),dialog[open]) .hn-fab{display:none}
 .hn-tick{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer} .hn-tick input{width:24px;height:24px;min-height:0;flex:none}
 .hn-pad{display:block;width:100%;aspect-ratio:3/1;border:2px dashed var(--muted);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair} .hn-pad.off{opacity:.35;pointer-events:none}
 .hn-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px} .hn-acts .primary{grid-column:1/-1;min-height:48px} .hn .btn:disabled{opacity:.5;cursor:not-allowed}
-.hn-sk{height:18px;border-radius:6px;background:var(--chip);animation:hnsk 1.2s ease-in-out infinite alternate} @keyframes hnsk{to{opacity:.45}} @media (prefers-reduced-motion:reduce){.hn-sk{animation:none}}`; document.head.append(css);
+.hn-sk{height:18px;border-radius:6px;background:var(--chip);animation:hnsk 1.2s ease-in-out infinite alternate} @keyframes hnsk{to{opacity:.45}} @media (prefers-reduced-motion:reduce){.hn-sk{animation:none}}
+.hn-days{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;text-align:center} .hn-days small{display:block;color:var(--muted)} .hn-days .btn{min-width:48px}
+.hn-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .hn-tile{display:grid;gap:2px;justify-items:center;align-content:center;min-height:76px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:inherit;font:inherit;font-size:14px;cursor:pointer;overflow-wrap:anywhere} .hn-tile b{font-size:26px;line-height:1.3} .hn-tile[aria-pressed=true]{border:2px solid var(--brand);background:var(--chip)}
+.hn-tb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums} .hn-tb th,.hn-tb td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:400} .hn-tb :is(th,td):first-child{text-align:left} .hn-tb tr:last-child>*{font-weight:700}
+.hn-p{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums} .hn-p>div{overflow-wrap:anywhere} .hn-p small{display:block;color:var(--muted);font-size:13px} .hn-p .late{color:var(--warn);font-weight:700}`; document.head.append(css);
 
+const isOwner=()=>myRole==='admin'; // isAdminUser ເປັນ true ສຳລັບ ຜູ້ຈັດການ/ຜອ. ນຳ
 const canSee=()=>['admin','director','txmgr'].includes(myRole), slotOf=d=>fdMgrOk(d)?'dir':'mgr', label=s=>s==='mgr'?FD_MGR:DIR;
 const isMine=d=>fdApprType(d.type)&&d.status==='draft'&&!fdRet(d)&&(slotOf(d)==='mgr'?fdCanMgr():fdCanDir());
 const waiting=()=>fdocs.filter(isMine).sort((a,b)=>String(a.date).localeCompare(String(b.date))||a.id-b.id);
@@ -6734,18 +6739,54 @@ const fab=mk('button','hn-fab'), cnt=mk('span','hn-n'); fab.type='button'; fab.i
 const chat=mk('dialog','hn'), body=mk('div','hn-body'), sub=mk('small'); let shown=PAGE, done=[];
 chat.setAttribute('aria-labelledby','hnT');
 { const h=mk('div','hn-head'), t=mk('div'), h2=mk('h2',null,'ຮານາ'); h2.id='hnT'; t.append(h2,sub); h.innerHTML=FACE; h.append(t,btn('ປິດ','',()=>chat.close())); chat.append(h,body); }
-function drawChat(){ const L=waiting(); body.textContent='';
+function drawChat(){ const L=waiting(); body.textContent=''; if(isOwner()) body.append(hrRow());
   done.forEach(x=>{ if(x.why){ body.append(mk('div','hn-say','↩ ສົ່ງກັບແກ້ແລ້ວ '+x.no+' · ເຫດຜົນ: '+x.why)); return; } const b=mk('div','hn-say ok','✓ ເຊັນແລ້ວ '+x.no+' · '+label(x.slot)+' · '+fmtStamp(x.g.at)); b.append(sigPic(x.g.path)); body.append(b); });
   if(!L.length){ body.append(mk('div','hn-say','ບໍ່ມີເອກະສານລໍຖ້າທ່ານເຊັນ ✓')); return; }
   const s=mk('div','hn-say'); s.append(mk('b',null,'ມີ '+L.length+' ໃບ ລໍຖ້າທ່ານເຊັນ'),mk('div',null,'ລວມ '+fmt(L.reduce((a,d)=>a+Math.round(fdTot(d).total),0))+' ກີບ · ກົດເປີດເທື່ອລະໃບ')); body.append(s);
   L.slice(0,shown).forEach(d=>{ const r=mk('button','hn-row'); r.type='button'; r.dataset.id=d.id; r.append(mk('b',null,d.no),mk('b',null,money(d)),mk('span',null,d.party||'–'),mk('small',null,days(d)?'ຄ້າງ '+days(d)+' ມື້':'ມື້ນີ້'),mk('small',null,FD[d.type].n),mk('small',null,slotOf(d)==='mgr'?'ກວດຜ່ານ':'ອະນຸມັດ')); r.onclick=()=>openDoc(d.id); body.append(r); });
   if(L.length>shown) body.append(btn('ເບິ່ງເພີ່ມ ('+(L.length-shown)+')','',()=>{ shown+=PAGE; drawChat(); })); }
-fab.onclick=()=>{ shown=PAGE; done=[]; drawChat(); chat.showModal(); };
+fab.onclick=()=>{ shown=PAGE; done=[]; hrNow=null; drawChat(); chat.showModal(); if(isOwner()) hrToday(); };
+
+/* ----- ພະນັກງານມື້ນີ້ (ເຈົ້າຂອງເທົ່ານັ້ນ) ----- ອ່ານຜ່ານ RPC lgx_hr_day ເທົ່ານັ້ນ (supabase/lgx_hr_day.sql) · ບໍ່ເກັບຊື່ໄວ້ໃນເຄື່ອງ */
+const WD=['ວັນອາທິດ','ວັນຈັນ','ວັນອັງຄານ','ວັນພຸດ','ວັນພະຫັດ','ວັນສຸກ','ວັນເສົາ'], HALF={am:'ເຄິ່ງມື້ເຊົ້າ',pm:'ເຄິ່ງມື້ບ່າຍ'}, dm=k=>+k.slice(8)+'/'+ +k.slice(5,7);
+const shiftDay=(k,n)=>new Date(Date.parse(k)+n*864e5).toISOString().slice(0,10), nOf=(r,g)=>r.staff.filter(x=>x.grp===g).length, offWord=r=>'ວັນພັກ'+(r.holiday?': '+r.holiday:'');
+const hrName={came:()=>'ມາແລ້ວ',leave:()=>'ລາພັກ',none:r=>r.date===r.today?'ຍັງບໍ່ສະແກນ':'ບໍ່ມີການສະແກນ'};
+async function hrRead(k){ let q; try{ q=await sb.rpc('lgx_hr_day',k?{p_date:k}:{}); }catch(e){ q={error:e}; } return q.error||!q.data||!Array.isArray(q.data.staff)?{err:q.error||{}}:q.data; }
+let hrNow=null, hrSeq=0, hrRun=0, hrPick='', hrK=null; // hrNow = ຍອດມື້ນີ້ ສຳລັບແຖວໃນແຊັດ (ບໍ່ເກັບຊື່)
+const hrSum=r=>{ hrSeq++; hrNow=r.err?{err:1}:{date:r.date,today:r.today,day_off:r.day_off,holiday:r.holiday,all:r.staff.length,came:nOf(r,'came'),leave:nOf(r,'leave'),none:nOf(r,'none')}; };
+async function hrToday(){ const n=++hrSeq, r=await hrRead(); if(n!==hrSeq) return; hrSum(r); hrRedraw(); }
+function hrRedraw(){ const o=body.querySelector('.hn-hr'); if(o){ const f=document.activeElement===o, n=hrRow(); o.replaceWith(n); if(f) n.focus(); } }
+function hrRow(){ const r=hrNow, b=mk('button','hn-row hn-hr'); b.type='button'; b.append(mk('b',null,'ພະນັກງານມື້ນີ້'),mk('b',null,!r?'…':r.err?'›':r.day_off?'ວັນພັກ ›':r.came+'/'+r.all+' ›'),
+  mk('small',null,!r?'ກຳລັງໂຫຼດ':r.err?'ໂຫຼດບໍ່ໄດ້ ກົດເພື່ອລອງໃໝ່':r.day_off?r.holiday||'':'ລາພັກ '+r.leave+' · '+hrName.none(r)+' '+r.none)); b.onclick=()=>{ hrPick=''; openHr(null); }; return b; }
+const hrDlg=mk('dialog','hn'), hrB=mk('div','hn-body'); hrDlg.setAttribute('aria-labelledby','hnH');
+{ const h=mk('div','hn-head'), h2=mk('h2',null,'ພະນັກງານ'), t=mk('div'); h2.id='hnH'; t.append(h2,mk('small',null,'ຈາກແອັບ HR · ເຈົ້າຂອງເບິ່ງໄດ້ຄົນດຽວ')); h.append(t,btn('ປິດ','',()=>hrDlg.close())); hrDlg.append(h,hrB); }
+hrDlg.addEventListener('close',()=>{ hrRun++; hrB.textContent=''; hrRedraw(); const o=body.querySelector('.hn-hr'); if(o) o.focus({preventScroll:true}); });
+async function openHr(k){ const n=++hrRun; hrK=k; hrB.textContent=''; for(let i=0;i<4;i++) hrB.append(mk('div','hn-sk')); if(!hrDlg.open) hrDlg.showModal();
+  const r=await hrRead(k); if(n!==hrRun) return;
+  if(!r.err){ if(r.date===r.today) hrSum(r); drawHr(r); return; }
+  const out=await loggedOut(); if(n!==hrRun) return; hrB.textContent='';
+  const m=mk('div','hn-note bad',out?'ໝົດເວລາເຂົ້າລະບົບ. ເຂົ້າໃໝ່ ແລ້ວເປີດອີກຄັ້ງ.':r.err.code==='PGRST202'?'ໜ້ານີ້ຍັງບໍ່ເປີດໃຊ້.':r.err.code==='42501'?'ໜ້ານີ້ເປີດໃຫ້ສະເພາະເຈົ້າຂອງ.':'ໂຫຼດຂໍ້ມູນ HR ບໍ່ໄດ້ ຈຶ່ງຍັງບໍ່ຮູ້ວ່າໃຜມາ. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.'); m.setAttribute('role','alert'); hrB.append(m,out?btn('ເຂົ້າລະບົບໃໝ່','primary',()=>location.reload()):btn('ລອງໃໝ່','primary',()=>openHr(hrK))); }
+function drawHr(r){ const k=r.date, add=(...x)=>hrB.append(...x), G=['came','leave','none'], of=g=>r.staff.filter(x=>x.grp===g), calm=!!r.day_off; hrB.textContent='';
+  const nav=mk('div','hn-days'), pv=btn('‹','',()=>openHr(shiftDay(k,-1))), nx=btn('›','',()=>openHr(shiftDay(k,1))), t=mk('div'); pv.setAttribute('aria-label','ມື້ກ່ອນ'); nx.setAttribute('aria-label','ມື້ຕໍ່ໄປ'); pv.disabled=k<=shiftDay(r.today,-31); nx.disabled=k>=r.today; // ເຊີບເວີໃຫ້ຍ້ອນຫຼັງ 31 ມື້
+  t.setAttribute('role','status'); t.append(mk('b',null,WD[new Date(k).getUTCDay()]+' '+dm(k)),mk('small',null,k===r.today?'ມື້ນີ້':'ຂໍ້ມູນໝົດມື້')); nav.append(pv,t,nx); add(nav);
+  if(k!==r.today) add(btn('ກັບມາມື້ນີ້','',()=>openHr(null)));
+  if(calm) add(mk('div','hn-say ok',offWord(r)+' · ບໍ່ນັບວ່າໃຜຂາດວຽກ'));
+  else { const T=mk('div','hn-tiles'); T.setAttribute('role','group'); T.setAttribute('aria-label','ເລືອກເບິ່ງສະເພາະກຸ່ມ');
+    G.forEach((g,i)=>{ const b=mk('button','hn-tile'); b.type='button'; b.setAttribute('aria-pressed',hrPick===g); b.append(mk('b',null,of(g).length),mk('span',null,hrName[g](r))); b.onclick=()=>{ hrPick=hrPick===g?'':g; const y=hrDlg.scrollTop; drawHr(r); hrDlg.scrollTop=y; hrB.querySelectorAll('.hn-tile')[i].focus({preventScroll:true}); }; T.append(b); }); add(T);
+    const tb=mk('table','hn-tb'), tr=(el,c)=>{ const e=mk('tr'); c.forEach((v,i)=>{ const q=mk(i&&el!=='th'?'td':'th',null,v); q.scope=i?'col':'row'; if(el==='th') q.scope='col'; e.append(q); }); tb.append(e); };
+    tr('th',['ພະແນກ','ມາ','ລາ','ບໍ່ສະແກນ','ລວມ']); const ln=(n,l)=>tr('td',[n,...G.map(g=>l.filter(x=>x.grp===g).length),l.length]);
+    [...new Set(r.staff.map(x=>x.dept||'ບໍ່ລະບຸ'))].sort().forEach(d=>ln(d,r.staff.filter(x=>(x.dept||'ບໍ່ລະບຸ')===d))); ln('ທັງໝົດ',r.staff); add(tb); }
+  if(r.leave_pending) add(mk('div','hn-note','ຄຳຂໍລາລໍຖ້າຕັດສິນ '+r.leave_pending+' ຄຳຂໍ · ຕັດສິນໃນແອັບ HR'));
+  (calm?['came']:hrPick?[hrPick]:G).forEach(g=>{ const l=of(g); if(!l.length) return; const s=mk('div'); s.append(mk('b',null,(calm?'ສະແກນໃນວັນພັກ':hrName[g](r))+' '+l.length+' ຄົນ'));
+    l.forEach(x=>{ const e=mk('div','hn-p'), a=mk('div'), c=mk('div'), v=x.leave; a.append(mk('b',null,g==='came'?x.in||'–':g==='leave'?'ລາ':'–')); if(g==='came') a.append(mk('small',null,x.out?'ອອກ '+x.out:k===r.today?'ຍັງບໍ່ອອກ':'ບໍ່ສະແກນອອກ'));
+      c.append(mk('div',null,x.name),mk('small',null,x.dept||'')); if(x.late) c.append(mk('small','late','ມາຊ້າ '+x.late+' ນາທີ')); if(v) c.append(mk('small',null,v.name+(v.half?' '+HALF[v.half]:'')+' · '+dm(v.from)+(v.to!==v.from?' ຫາ '+dm(v.to):''))); e.append(a,c); s.append(e); }); add(s); });
+  if(!calm&&(!hrPick||hrPick==='none')&&of('none').length) add(mk('small',null,'ບໍ່ມີການສະແກນ ບໍ່ໄດ້ໝາຍຄວາມວ່າຂາດວຽກ ອາດລືມສະແກນ ຫຼື ອອກໄປສົ່ງນ້ຳກ່ອນ'));
+  if(!calm&&(!hrPick||hrPick==='came')&&r.start) add(mk('small',null,'ມາຊ້າ = ຫຼັງ '+r.start+(r.grace?' ເກີນ '+r.grace+' ນາທີ':'')+' ຕາມແອັບ HR')); }
 
 /* ----- ໜ້າຕ່າງເຊັນ ----- */
 const sheet=mk('dialog','hn hn-sheet'), sb0=mk('div','hn-body'); sheet.setAttribute('aria-labelledby','hnS'); sheet.append(sb0);
 let cur=null, busy=false; // cur = {id, d, ver, slot, path} ໃບທີ່ກຳລັງເບິ່ງ
-sheet.addEventListener('cancel',e=>{ if(busy) e.preventDefault(); }); sheet.addEventListener('close',()=>{ if(sheet.open) return; /* close ມາຊ້າ ຫຼັງເປີດໃບໃໝ່ແລ້ວ */ cur=null; drawChat(); chat.scrollTo(0,0); const n=body.querySelector('.hn-row'); if(n) n.focus({preventScroll:true}); });
+sheet.addEventListener('cancel',e=>{ if(busy) e.preventDefault(); }); sheet.addEventListener('close',()=>{ if(sheet.open) return; /* close ມາຊ້າ ຫຼັງເປີດໃບໃໝ່ແລ້ວ */ cur=null; drawChat(); chat.scrollTo(0,0); const n=body.querySelector('.hn-row[data-id]'); if(n) n.focus({preventScroll:true}); });
 const saving=id=>{ if(saveTimer) saveNow(); const k='fdoc_items/'+id; return !!(sync.inflight[k]||sync.pending[k]); }; // ເຄື່ອງນີ້ຍັງສົ່ງການແກ້ຂອງໃບນີ້ບໍ່ແລ້ວ
 const head=t=>{ const h=mk('h2',null,t); h.id='hnS'; h.style.cssText='margin:0;font-size:20px'; h.tabIndex=-1; return h; };
 function stop(msg,...acts){ sb0.textContent=''; const n=mk('div','hn-note bad',msg); n.setAttribute('role','alert'); const a=mk('div','hn-acts'); a.append(...acts,btn('ປິດ','',()=>sheet.close())); sb0.append(head('ເຊັນເອກະສານ'),n,a); }
@@ -6832,7 +6873,7 @@ function drawReturn(){ const c=cur, d=c.d, set=mk('fieldset'), leg=mk('legend',n
   acts.append(back,ok); sb0.append(head('ສົ່ງກັບແກ້ '+d.no),mk('div',null,(d.party||'–')+' · '+money(d)),set,lab); if(d.sigs&&d.sigs[FD_MGR]) sb0.append(mk('div','hn-note','ລາຍເຊັນຜູ້ຈັດການຈະຖືກຖອນອອກ. ແກ້ແລ້ວ ຜູ້ຈັດການຕ້ອງເຊັນໃໝ່.')); sb0.append(say,acts); draw(); sheet.scrollTo(0,0); set.querySelector('input').focus(); }
 window.LGX.signDoc=(id,pay)=>{ if(canSee()) openDoc(id,undefined,!!pay); else toast('ຕຳແໜ່ງຂອງທ່ານເຊັນຊ່ອງນີ້ບໍ່ໄດ້'); };
 
-session.then(u=>{ sub.textContent=u.name||u.username||''; document.body.append(fab,chat,sheet); let t=null;
+session.then(u=>{ sub.textContent=u.name||u.username||''; document.body.append(fab,chat,sheet,hrDlg); let t=null;
   const upd=()=>{ t=null; const see=canSee(), n=see?waiting().length:0; if(fab.hidden===see) fab.hidden=!see; fab.style.display=see?'':'none'; if(cnt.textContent!==String(n)){ cnt.textContent=n; cnt.hidden=!n; fab.setAttribute('aria-label','ຮານາ: '+n+' ໃບ ລໍຖ້າເຊັນ'); } };
   new MutationObserver(()=>{ if(!t) t=setTimeout(upd,200); }).observe(document.querySelector('main')||document.body,{childList:true,subtree:true}); upd(); });
 })();
